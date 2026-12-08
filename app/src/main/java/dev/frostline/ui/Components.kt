@@ -73,8 +73,9 @@ fun TemperatureControl(tempC: Int, onChange: (Int) -> Unit, modifier: Modifier =
 }
 
 @Composable
-fun MethodSelector(method: Method, onChange: (Method) -> Unit, modifier: Modifier = Modifier) {
-    val options = listOf(Method.FIH_TABLE to "FIH table", Method.ICAO_FORMULA to "ICAO formula")
+fun MethodSelector(method: Method, onChange: (Method) -> Unit, modifier: Modifier = Modifier, options: List<Method> = Method.entries) {
+    val labels = mapOf(Method.FIH_TABLE to "FIH table", Method.ICAO_FORMULA to "ICAO", Method.CENOR to "CENOR")
+    val options = options.map { it to if (options.size == 2 && it == Method.ICAO_FORMULA) "ICAO formula" else labels.getValue(it) }
     SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
         options.forEachIndexed { i, (m, label) ->
             SegmentedButton(

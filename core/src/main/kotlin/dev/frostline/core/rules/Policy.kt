@@ -31,7 +31,28 @@ data class ApproachFacts(
 
 data class Decision(val scope: Scope, val reasons: List<String>)
 
+/** The rule book an approach is flown under. */
+enum class Rules(val label: String) {
+    /** AFMAN 11-202V3 Table 4.4, on FAA charts. */
+    AFMAN("AFMAN 11-202V3 Table 4.4"),
+    /** CENOR FLIP Vol 1, Altitude Correction, on CENOR charts. */
+    CENOR("CENOR FLIP Altitude Correction"),
+}
+
 object Policy {
+
+    /**
+     * CENOR: at an aerodrome temperature of 0°C or colder, every procedure altitude below the
+     * transition level, the MSA and the emergency safe altitude are corrected, and ATC is told.
+     */
+    fun decideCenor(tempC: Int): Decision {
+        val t = Calculator.temp(tempC)
+        if (tempC > 0) return Decision(Scope.NONE, listOf("$t is warmer than 0°C: CENOR requires no correction."))
+        return Decision(Scope.ALL, listOf(
+            "$t is 0°C or colder: correct every procedure altitude below the transition level, the MSA and the emergency safe altitude.",
+            "Tell ATC the correction is applied, and the amount or the new altitude.",
+        ))
+    }
 
     fun decide(tempC: Int, facts: ApproachFacts): Decision {
         val t = Calculator.temp(tempC)

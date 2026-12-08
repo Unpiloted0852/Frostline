@@ -6,6 +6,7 @@ import kotlin.math.ceil
 enum class Method(val label: String) {
     FIH_TABLE("FIH table"),
     ICAO_FORMULA("ICAO formula"),
+    CENOR("CENOR"),
 }
 
 /** One published altitude to correct. Temperature is the one reported at the altimeter setting source. */
@@ -14,6 +15,8 @@ data class CalcInput(
     val sourceElevationFt: Int,
     val publishedFt: Int,
     val method: Method,
+    /** A DA or MDA: CENOR rounds every other altitude to fly up to the next 100 ft, but not these. */
+    val isMinimum: Boolean = false,
 )
 
 /**
@@ -26,8 +29,10 @@ data class Calculation(
     val correctionFt: Int,
     val steps: List<String>,
     val problem: String? = null,
+    /** The altitude to fly when the method rounds it further than published + correction (CENOR). */
+    val flownFt: Int? = null,
 ) {
-    val correctedFt: Int get() = input.publishedFt + correctionFt
+    val correctedFt: Int get() = flownFt ?: (input.publishedFt + correctionFt)
 }
 
 object Calculator {
@@ -41,6 +46,7 @@ object Calculator {
         return when (input.method) {
             Method.FIH_TABLE -> table(input, height, heightStep)
             Method.ICAO_FORMULA -> formula(input, height, heightStep)
+            Method.CENOR -> cenor(input, height, heightStep)
         }
     }
 
@@ -85,6 +91,30 @@ object Calculator {
         steps += "${ft(input.publishedFt)} + ${ft(rounded)} = ${ft(input.publishedFt + rounded)} ft"
         return Calculation(input, height, rounded, steps)
     }
+
+    private fun cenor(input: CalcInput, height: Int, heightStep: String): Calculation {
+        val t = input.tempC
+        val steps = mutableListOf(heightStep)
+        if (t > CenorTable.WARMEST) {
+            steps += "${temp(t)} is warmer than 0°C: CENOR requires no correction."
+            return Calculation(input, height, 0, steps)
+        }
+        val lookup = CenorTable.lookup(t, input.sourceElevationFt, height)
+        steps += lookup.steps
+        val correction = roundUpTo(lookup.correction, 20)
+        steps += "Rounded up to the next 20 ft: ${ft(correction)} ft"
+        val sum = input.publishedFt + correction
+        if (input.isMinimum) {
+            steps += "${ft(input.publishedFt)} + ${ft(correction)} = ${ft(sum)} ft (a DA/MDA is not rounded further)"
+            return Calculation(input, height, correction, steps)
+        }
+        val flown = roundUpTo(sum.toDouble(), 100)
+        steps += if (flown == sum) "${ft(input.publishedFt)} + ${ft(correction)} = ${ft(sum)} ft"
+        else "${ft(input.publishedFt)} + ${ft(correction)} = ${ft(sum)} ft, flown as ${ft(flown)} ft (next 100 ft up; a DA/MDA would stay ${ft(sum)})"
+        return Calculation(input, height, correction, steps, flownFt = flown)
+    }
+
+    fun roundUpTo(feet: Double, step: Int): Int = (ceil(feet / step - 1e-9) * step).toInt()
 
     /** AFMAN 11-202V3 para 4.52.1: corrections are rounded up to the nearest 10 ft. */
     fun roundUpTo10(feet: Double): Int = (ceil(feet / 10.0 - 1e-9) * 10).toInt()

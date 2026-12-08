@@ -112,7 +112,7 @@ object Annotator {
         return labels
     }
 
-    private fun inPlace(a: PlannedAltitude) = a.role == Role.MINIMUM ||
+    private fun inPlace(a: PlannedAltitude) = a.role == Role.MINIMUM || a.found.inTable ||
         a.found.kind == dev.frostline.core.chart.AltitudeKind.NOTE || a.found.kind == dev.frostline.core.chart.AltitudeKind.EMERGENCY_SAFE
 
     /** From the label's nearest edge midpoint to the altitude's nearest edge midpoint. */

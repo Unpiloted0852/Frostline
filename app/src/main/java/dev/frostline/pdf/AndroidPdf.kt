@@ -9,7 +9,12 @@ import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.tom_roush.pdfbox.cos.COSArray
+import com.tom_roush.pdfbox.cos.COSDictionary
+import com.tom_roush.pdfbox.cos.COSName
+import com.tom_roush.pdfbox.cos.COSStream
 import com.tom_roush.pdfbox.pdmodel.PDDocument
+import dev.frostline.core.chart.MacGlyphOrder
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
 import com.tom_roush.pdfbox.text.PDFTextStripper
@@ -32,8 +37,12 @@ object AndroidPdf {
     const val RASTER_SCALE = 4f
 
     /** The text layer of the first page. Empty for charts whose lettering is drawn as outlines. */
-    fun read(file: File): ChartPage = PDDocument.load(file).use { doc ->
-        val page = doc.getPage(0)
+    fun read(file: File): ChartPage = PDDocument.load(file).use { doc -> readPage(doc, 0) }
+
+    /** The text layer of page [index] (0-based) of an open document, its fonts repaired first. */
+    fun readPage(doc: PDDocument, index: Int): ChartPage {
+        val page = doc.getPage(index)
+        repairFonts(doc, page.resources?.cosObject)
         val glyphs = mutableListOf<Glyph>()
         val stripper = object : PDFTextStripper() {
             override fun processTextPosition(text: TextPosition) {
@@ -44,10 +53,44 @@ object AndroidPdf {
                 glyphs += Glyph(text.unicode ?: "", m.translateX, m.translateY, a / len, b / len, len, text.widthDirAdj)
             }
         }
-        stripper.startPage = 1; stripper.endPage = 1
+        stripper.startPage = index + 1; stripper.endPage = index + 1
         stripper.getText(doc)
-        ChartPage(page.mediaBox.width, page.mediaBox.height, glyphs)
+        return ChartPage(page.mediaBox.width, page.mediaBox.height, glyphs)
     }
+
+    /**
+     * Gives CENOR's Arial CID fonts the ToUnicode map they lack (see [MacGlyphOrder]). Must run
+     * before PDFBox builds the page's fonts. The same code as the desktop reader the tests use.
+     */
+    fun repairFonts(doc: PDDocument, resources: COSDictionary?, seen: MutableSet<COSDictionary> = mutableSetOf()) {
+        if (resources == null || !seen.add(resources)) return
+        (resources.getDictionaryObject(COSName.FONT) as? COSDictionary)?.let { fonts ->
+            for (key in fonts.keySet()) {
+                val f = fonts.getDictionaryObject(key) as? COSDictionary ?: continue
+                if (f.getCOSName(COSName.SUBTYPE) != COSName.TYPE0 || f.containsKey(COSName.TO_UNICODE)) continue
+                if (!MacGlyphOrder.applies(f.getNameAsString(COSName.BASE_FONT) ?: "")) continue
+                val descendant = (f.getDictionaryObject(COSName.DESCENDANT_FONTS) as? COSArray)?.getObject(0) as? COSDictionary ?: continue
+                if (descendant.containsKey(COSName.CID_TO_GID_MAP) && descendant.getDictionaryObject(COSName.CID_TO_GID_MAP) != COSName.IDENTITY) continue
+                val cmap = doc.document.createCOSStream()
+                cmap.createOutputStream().use { it.write(MacGlyphOrder.toUnicodeCMap().toByteArray(Charsets.US_ASCII)) }
+                f.setItem(COSName.TO_UNICODE, cmap)
+            }
+        }
+        (resources.getDictionaryObject(COSName.XOBJECT) as? COSDictionary)?.let { xs ->
+            for (key in xs.keySet()) (xs.getDictionaryObject(key) as? COSStream)?.let { x ->
+                repairFonts(doc, x.getDictionaryObject(COSName.RESOURCES) as? COSDictionary, seen)
+            }
+        }
+    }
+
+    /** Renders page [index] of a multi-page PDF at [scale] pixels per point, on white. */
+    fun renderPage(renderer: PdfRenderer, index: Int, scale: Float): Bitmap =
+        renderer.openPage(index).use { page ->
+            val bmp = Bitmap.createBitmap((page.width * scale).toInt().coerceAtLeast(1), (page.height * scale).toInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+            bmp.eraseColor(Color.WHITE)
+            page.render(bmp, null, AMatrix().apply { setScale(scale, scale) }, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+            bmp
+        }
 
     /** Renders page 1 to a bitmap at [scale] pixels per point, on white. */
     fun render(file: File, scale: Float): Bitmap {

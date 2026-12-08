@@ -4,6 +4,11 @@ import dev.frostline.core.chart.ChartPage
 import dev.frostline.core.chart.ChartRaster
 import dev.frostline.core.chart.Glyph
 import dev.frostline.core.plan.Label
+import dev.frostline.core.chart.MacGlyphOrder
+import org.apache.pdfbox.cos.COSArray
+import org.apache.pdfbox.cos.COSDictionary
+import org.apache.pdfbox.cos.COSName
+import org.apache.pdfbox.cos.COSStream
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPageContentStream
 import org.apache.pdfbox.pdmodel.font.PDType1Font
@@ -23,6 +28,7 @@ object DesktopPdf {
 
     fun read(file: File): ChartPage = PDDocument.load(file).use { doc ->
         val page = doc.getPage(0)
+        repairFonts(doc, page.resources?.cosObject)
         val glyphs = mutableListOf<Glyph>()
         val stripper = object : PDFTextStripper() {
             override fun processTextPosition(text: TextPosition) {
@@ -36,6 +42,28 @@ object DesktopPdf {
         stripper.startPage = 1; stripper.endPage = 1
         stripper.getText(doc)
         ChartPage(page.mediaBox.width, page.mediaBox.height, glyphs)
+    }
+
+    /** Gives CENOR's Arial CID fonts the ToUnicode map they lack (see [MacGlyphOrder]). */
+    fun repairFonts(doc: PDDocument, resources: COSDictionary?, seen: MutableSet<COSDictionary> = mutableSetOf()) {
+        if (resources == null || !seen.add(resources)) return
+        (resources.getDictionaryObject(COSName.FONT) as? COSDictionary)?.let { fonts ->
+            for (key in fonts.keySet()) {
+                val f = fonts.getDictionaryObject(key) as? COSDictionary ?: continue
+                if (f.getCOSName(COSName.SUBTYPE) != COSName.TYPE0 || f.containsKey(COSName.TO_UNICODE)) continue
+                if (!MacGlyphOrder.applies(f.getNameAsString(COSName.BASE_FONT) ?: "")) continue
+                val descendant = (f.getDictionaryObject(COSName.DESCENDANT_FONTS) as? COSArray)?.getObject(0) as? COSDictionary ?: continue
+                if (descendant.containsKey(COSName.CID_TO_GID_MAP) && descendant.getDictionaryObject(COSName.CID_TO_GID_MAP) != COSName.IDENTITY) continue
+                val cmap = doc.document.createCOSStream()
+                cmap.createOutputStream().use { it.write(MacGlyphOrder.toUnicodeCMap().toByteArray(Charsets.US_ASCII)) }
+                f.setItem(COSName.TO_UNICODE, cmap)
+            }
+        }
+        (resources.getDictionaryObject(COSName.XOBJECT) as? COSDictionary)?.let { xs ->
+            for (key in xs.keySet()) (xs.getDictionaryObject(key) as? COSStream)?.let { x ->
+                repairFonts(doc, x.getDictionaryObject(COSName.RESOURCES) as? COSDictionary, seen)
+            }
+        }
     }
 
     fun annotate(source: File, labels: List<Label>, out: File) {

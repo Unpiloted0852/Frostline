@@ -8,6 +8,8 @@ altitudes; get the corrected altitudes with the work shown. Choose the method:
 - **FIH table**: the DoD Flight Information Handbook chart, read the way AFMAN 11-202V3 does it
   (colder row, next column up, whole 5,000 ft blocks first, corrections rounded up to 10 ft).
 - **ICAO formula**: ICAO Doc 8168 / ESDU 77022, solved exactly and rounded up to 10 ft.
+- **CENOR**: the CENOR FLIP Altitude Correction Chart, interpolated the way its worked example does
+  (corrections rounded up to 20 ft, altitudes to fly up to the next 100 ft except a DA/MDA).
 
 **Approaches.** Pick an airport and an approach. Frostline downloads the FAA's coded procedures (CIFP)
 and the chart (d-TPP) for the current 28-day cycle, reads every altitude on the chart, works out which
@@ -16,7 +18,19 @@ intermediate altitudes, snowflake airports, remote altimeter notes), and draws t
 the chart in red. A list beside it says why each altitude is or isn't corrected, and which ones to tell
 ATC about.
 
+**CENOR (Europe).** Switch the Approaches tab to CENOR and choose the volumes you fly from:
+Belgium, Denmark, the Netherlands and Norway; Germany; the Czech Republic and Poland. Frostline downloads
+the current CENOR FLIP edition from the German Military AIS, keeps each approach chart, and corrects
+them under CENOR's rule: at 0°C or colder, every procedure altitude below the transition level, the MSA
+and the emergency safe altitude, with ATC told.
+
 Charts whose lettering is drawn as outlines are read with on-device text recognition.
+
+A new CENOR edition comes out every eight weeks. Frostline checks for it twice a day on Wi-Fi and
+downloads the volumes you use; a new edition fetched early waits on the phone and takes over on its
+effective date. An edition past the end date on its cover is flagged, even offline. Turn the automatic
+update off under Downloads & history, where you can also see what's stored, remove volumes or saved
+charts, and clear the airport search history.
 
 Always check the result against the chart. You are responsible for the altitudes you fly.
 
@@ -36,4 +50,6 @@ The app checks for new versions itself (button in the top bar).
 tested on the desktop with Apache PDFBox; `app` is the Compose UI with PDFBox-Android, PdfRenderer and
 ML Kit text recognition.
 
-Data: FAA CIFP and d-TPP (public domain). 14 CFR 95 Subpart B mountainous areas.
+Data: FAA CIFP and d-TPP (public domain). 14 CFR 95 Subpart B mountainous areas. CENOR FLIP charts are
+downloaded by the app from the German Military AIS onto your phone; they are subject to the CENOR
+nations' copyright and are not part of this repository.

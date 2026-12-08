@@ -89,6 +89,8 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // Fetches a new CENOR edition in the background, on Wi-Fi.
+    implementation("androidx.work:work-runtime-ktx:2.11.2")
     // Reads chart text and writes the annotated PDF (Android port of Apache PDFBox).
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     // On-device OCR for charts whose lettering is drawn as outlines (no text layer). Bundled model:

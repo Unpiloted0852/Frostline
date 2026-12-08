@@ -98,6 +98,8 @@ import dev.frostline.data.ChartEntry
 import dev.frostline.data.ChartResult
 import dev.frostline.data.ChartWork
 import dev.frostline.data.FaaData
+import dev.frostline.data.CenorData
+import dev.frostline.core.rules.Rules
 import dev.frostline.data.OpenChart
 import kotlinx.coroutines.delay
 
@@ -108,7 +110,11 @@ private enum class SourceChoice { FIELD, REMOTE, OTHER }
 @Composable
 fun ChartScreen(
     faa: FaaData,
-    cycle: Cycle,
+    cenor: CenorData,
+    /** The FAA cycle, for an FAA chart. */
+    cycle: Cycle?,
+    /** The CENOR edition, for a CENOR chart. */
+    cenorEdition: String?,
     entry: AirportEntry,
     chart: ChartEntry,
     tempC: Int,
@@ -136,7 +142,8 @@ fun ChartScreen(
 
     LaunchedEffect(chart) {
         try {
-            val o = ChartWork.open(faa, cycle, entry, chart, context.cacheDir)
+            val o = if (cenorEdition != null) ChartWork.openCenor(cenor, cenorEdition, entry, chart, context.cacheDir)
+            else ChartWork.open(faa, cycle!!, entry, chart, context.cacheDir)
             if (o.fieldElevationFt == null) choice = SourceChoice.OTHER
             open = o
         } catch (e: Exception) {
@@ -145,13 +152,16 @@ fun ChartScreen(
     }
 
     val o = open
+    val isCenor = o?.rules == Rules.CENOR
+    // FAA charts are worked with the FIH table or the ICAO formula; CENOR's own method is for CENOR charts.
+    val chartMethod = if (method == Method.CENOR) Method.FIH_TABLE else method
     val source: AltimeterSource? = when {
         o == null -> null
         choice == SourceChoice.FIELD -> o.fieldElevationFt?.let { AltimeterSource(entry.ident, it, false) }
         choice == SourceChoice.REMOTE -> remote?.let { AltimeterSource(it.first, it.second, true) }
         else -> otherElevation.toIntOrNull()?.let { AltimeterSource("Other source", it, true) }
     }
-    val input = source?.let { PlanInput(tempC, method, it, choice == SourceChoice.REMOTE, mountainousOverride, highOverride) }
+    val input = source?.let { PlanInput(tempC, chartMethod, it, choice == SourceChoice.REMOTE, mountainousOverride, highOverride, o?.rules ?: Rules.AFMAN) }
 
     LaunchedEffect(o, input) {
         if (o == null || input == null) return@LaunchedEffect
@@ -166,9 +176,9 @@ fun ChartScreen(
             working = false
         }
     }
-    val note = result?.reading?.remoteAltimeter
+    val note = result?.reading?.remoteAltimeter?.takeIf { cycle != null && !isCenor }
     LaunchedEffect(note?.ident) {
-        note?.ident?.let { remote = ChartWork.sourceElevation(faa, cycle, it) }
+        note?.ident?.let { id -> cycle?.let { remote = ChartWork.sourceElevation(faa, it, id) } }
     }
 
     Scaffold(
@@ -219,7 +229,14 @@ fun ChartScreen(
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
                     Column(Modifier.padding(16.dp)) {
                         TemperatureControl(tempC, onTemp)
-                        MethodSelector(method, onMethod)
+                        if (isCenor) {
+                            Text(
+                                "CENOR Altitude Correction Chart, interpolated as in CENOR's worked example. Corrections round up to 20 ft; altitudes to fly round up to the next 100 ft, except the DA/MDA.",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        } else {
+                            MethodSelector(chartMethod, onMethod, options = listOf(Method.FIH_TABLE, Method.ICAO_FORMULA))
+                        }
                         Spacer(Modifier.height(12.dp))
                         Text("Altimeter setting from", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -255,7 +272,9 @@ fun ChartScreen(
                             )
                         }
                         if (o.fieldElevationFt == null) {
-                            Text("This airport isn't in the FAA coded data and its elevation isn't printed where Frostline could read it: enter it above.",
+                            Text(
+                                if (isCenor) "Frostline couldn't read the aerodrome elevation (AD ELEV) on this chart: enter it above."
+                                else "This airport isn't in the FAA coded data and its elevation isn't printed where Frostline could read it: enter it above.",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 4.dp))
                         }
                     }
@@ -275,7 +294,14 @@ fun ChartScreen(
 
             // What Table 4.4 asks for, and the facts behind it (which the pilot can overrule)
             item {
-                DecisionCard(plan.decision.scope, plan.decision.reasons, working) {
+                DecisionCard(plan.decision.scope, plan.decision.reasons, working, plan.input.rules.label) {
+                    if (isCenor) {
+                        Text(
+                            "CENOR applies one rule to every approach: at an aerodrome temperature of 0°C or colder, correct all procedure altitudes below the transition level, the MSA and the emergency safe altitude. Field elevation: ${o.fieldElevationSource}.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        return@DecisionCard
+                    }
                     FactRow("Designated mountainous area (14 CFR 95)", plan.facts.mountainous, mountainousOverride) { mountainousOverride = it }
                     FactRow("Procedure turn or intermediate altitude 3,000 ft or more above the source", plan.facts.highIntermediate, highOverride) { highOverride = it }
                     plan.facts.snowflakeTempC?.let {
@@ -326,7 +352,8 @@ fun ChartScreen(
             }
             item {
                 Text(
-                    "Frostline reads the altitudes from the chart and checks them against the FAA's coded procedure. " +
+                    if (isCenor) "Frostline reads the altitudes from the CENOR chart. Compare the list with the chart before you fly it."
+                    else "Frostline reads the altitudes from the chart and checks them against the FAA's coded procedure. " +
                         "Compare the list with the chart before you fly it.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(top = 8.dp),
                 )
@@ -348,7 +375,7 @@ private val altitudeOrder = compareBy<PlannedAltitude>(
 )
 
 @Composable
-private fun DecisionCard(scope: Scope, reasons: List<String>, working: Boolean, facts: @Composable () -> Unit) {
+private fun DecisionCard(scope: Scope, reasons: List<String>, working: Boolean, rulesLabel: String, facts: @Composable () -> Unit) {
     var open by remember { mutableStateOf(false) }
     val (title, container, content) = when (scope) {
         Scope.ALL -> Triple("Correct all altitudes", MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer)
@@ -361,7 +388,7 @@ private fun DecisionCard(scope: Scope, reasons: List<String>, working: Boolean, 
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 if (working) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = content)
             }
-            Text("AFMAN 11-202V3 Table 4.4", style = MaterialTheme.typography.labelSmall)
+            Text(rulesLabel, style = MaterialTheme.typography.labelSmall)
             Spacer(Modifier.height(6.dp))
             reasons.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp)) }
             AnimatedVisibility(open) {

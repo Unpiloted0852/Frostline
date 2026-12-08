@@ -32,6 +32,9 @@ data class AirportEntry(
 
 data class ChartEntry(val name: String, val pdf: String)
 
+/** What an FAA cycle takes on the phone, in bytes. */
+data class FaaStorage(val dataBytes: Long, val charts: Int, val chartBytes: Long)
+
 /**
  * The FAA data Frostline works from, one 28-day cycle at a time, kept in app storage:
  *  - the CIFP (coded procedures), filtered to airports, runways, approaches and MSAs, with an index
@@ -59,6 +62,24 @@ class FaaData(context: Context) {
     }
 
     fun isInstalled(c: Cycle) = tppFile(c).exists() && cifpIndexFile(c).exists()
+
+    /** Space used by the cycle's procedure data, and by the charts saved as they were opened. */
+    fun storage(c: Cycle): FaaStorage {
+        val charts = File(dir(c), "charts").listFiles().orEmpty().filter { it.isFile && it.name.endsWith(".PDF", true) }
+        val data = dir(c).walkTopDown().filter { it.isFile }.sumOf { it.length() } - charts.sumOf { it.length() }
+        return FaaStorage(data, charts.size, charts.sumOf { it.length() })
+    }
+
+    /** Deletes the saved chart PDFs; they are fetched again when next opened. */
+    fun deleteCharts() {
+        root.listFiles()?.forEach { File(it, "charts").deleteRecursively() }
+    }
+
+    /** Deletes every cycle: procedures, chart list and saved charts. */
+    fun deleteAll() {
+        root.listFiles()?.forEach { it.deleteRecursively() }
+        airportsCache = null
+    }
 
     /**
      * Downloads and indexes a cycle. [progress] gets a phase name and 0..1.

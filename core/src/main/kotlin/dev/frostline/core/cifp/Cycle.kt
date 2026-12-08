@@ -31,6 +31,17 @@ data class Cycle(val effective: LocalDate) {
     companion object {
         private val EPOCH = LocalDate.of(2026, 1, 22)
 
+        /** The cycle named [ident] ("2612"), or null if it isn't one. */
+        fun of(ident: String): Cycle? {
+            if (!Regex("""\d{4}""").matches(ident)) return null
+            val year = 2000 + ident.take(2).toInt()
+            val n = ident.drop(2).toInt()
+            var first = on(LocalDate.of(year, 1, 1))
+            if (first.effective.year < year) first = first.next()
+            val c = Cycle(first.effective.plusDays(28L * (n - 1)))
+            return c.takeIf { it.ident == ident }
+        }
+
         /** The cycle in effect on [date] (charts change at 0901Z on the effective date; a day's precision is enough here). */
         fun on(date: LocalDate): Cycle {
             val days = date.toEpochDay() - EPOCH.toEpochDay()

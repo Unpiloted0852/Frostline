@@ -86,8 +86,11 @@ fun CalculatorScreen(prefs: Prefs, tempC: Int, onTemp: (Int) -> Unit, method: Me
                     Spacer(Modifier.height(8.dp))
                     MethodSelector(method, onMethod)
                     Text(
-                        if (method == Method.FIH_TABLE) "DoD FIH chart, read the way AFMAN 11-202V3 does it: colder row, next column up, 5,000 ft blocks first."
-                        else "ICAO Doc 8168 / ESDU 77022 formula, solved exactly, rounded up to 10 ft.",
+                        when (method) {
+                            Method.FIH_TABLE -> "DoD FIH chart, read the way AFMAN 11-202V3 does it: colder row, next column up, 5,000 ft blocks first."
+                            Method.ICAO_FORMULA -> "ICAO Doc 8168 / ESDU 77022 formula, solved exactly, rounded up to 10 ft."
+                            Method.CENOR -> "CENOR FLIP Altitude Correction Chart, interpolated as in its worked example. Correction up to the next 20 ft; altitude to fly up to the next 100 ft (a DA/MDA is not rounded further)."
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 6.dp),
@@ -149,7 +152,12 @@ private fun AltitudeRow(text: String, onText: (String) -> Unit, onFocused: () ->
                                 color = if (calc.correctionFt > 0) CorrectionRed else MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                if (calc.correctionFt > 0) "+${Calculator.ft(calc.correctionFt)} ft" else "no correction",
+                                when {
+                                    calc.correctionFt <= 0 -> "no correction"
+                                    calc.flownFt != null && calc.flownFt != calc.input.publishedFt + calc.correctionFt ->
+                                        "+${Calculator.ft(calc.correctionFt)} ft, up to 100"
+                                    else -> "+${Calculator.ft(calc.correctionFt)} ft"
+                                },
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -163,6 +171,7 @@ private fun AltitudeRow(text: String, onText: (String) -> Unit, onFocused: () ->
                     addAll(calc.steps)
                     if (other != null && other.problem == null) {
                         val name = if (other.input.method == Method.FIH_TABLE) "FIH table" else "ICAO formula"
+                        // (CENOR is compared with the FIH table.)
                         add("")
                         add("$name for comparison: +${Calculator.ft(other.correctionFt)} → ${Calculator.ft(other.correctedFt)} ft")
                     }

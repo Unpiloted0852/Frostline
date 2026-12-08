@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug builds only: dumps what text recognition reads off a PDF, for desktop tests. -->
+        <activity android:name="dev.frostline.OcrDumpActivity" android:exported="true" />
+    </application>
+</manifest>

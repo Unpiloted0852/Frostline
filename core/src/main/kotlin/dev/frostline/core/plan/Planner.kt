@@ -15,6 +15,7 @@ import dev.frostline.core.rules.ApproachFacts
 import dev.frostline.core.rules.Decision
 import dev.frostline.core.rules.Fact
 import dev.frostline.core.rules.Policy
+import dev.frostline.core.rules.Rules
 import dev.frostline.core.rules.Scope
 
 /** Where an altitude on the chart belongs, as far as Frostline can tell. */
@@ -29,6 +30,8 @@ enum class Role(val label: String) {
     MSA("Minimum safe altitude"),
     EMERGENCY_SAFE("Emergency safe altitude"),
     NOTE("Note"),
+    /** On a chart without coded data (CENOR): an altitude read off the chart. */
+    CHARTED("Chart altitude"),
     UNKNOWN("Not in coded data"),
 }
 
@@ -44,6 +47,8 @@ data class PlanInput(
     /** User overrides for the Table 4.4 facts; null keeps Frostline's own finding. */
     val mountainousOverride: Boolean? = null,
     val highIntermediateOverride: Boolean? = null,
+    /** The rule book: AFMAN for FAA charts, CENOR for CENOR charts (which always use the CENOR formula). */
+    val rules: Rules = Rules.AFMAN,
 )
 
 data class PlannedAltitude(
@@ -103,15 +108,16 @@ object Planner {
             highIntermediate = input.highIntermediateOverride?.let { Fact(it, "set by you") } ?: highIntermediate,
             snowflakeTempC = reading.snowflakeTempC,
         )
-        val decision = Policy.decide(input.tempC, facts)
+        val cenor = input.rules == Rules.CENOR
+        val decision = if (cenor) Policy.decideCenor(input.tempC) else Policy.decide(input.tempC, facts)
 
-        val msaValues = matchingMsas(reading, msas).flatMap { m -> m.sectors.map { it.altitudeFt } }.toSet()
+        val msaValues = matchingMsas(reading, msas).flatMap { m -> m.sectors.map { it.altitudeFt } }.toSet() + reading.msaFt
         val warnings = mutableListOf<String>()
-        if (!hasCoded) warnings += "This chart has no FAA coded data (CIFP), so every altitude was read from the chart itself. Check the list against the chart."
+        if (!hasCoded && !cenor) warnings += "This chart has no FAA coded data (CIFP), so every altitude was read from the chart itself. Check the list against the chart."
 
         val note = reading.remoteAltimeter
         val planned = reading.altitudes.distinctBy { Triple(it.feet, it.box.x.toInt(), it.box.y.toInt()) }.map { a ->
-            val role = roleOf(a, coded, msaValues)
+            val role = roleOf(a, coded, msaValues).let { if (cenor && it == Role.UNKNOWN) Role.CHARTED else it }
             var base = a.feet
             if (input.applyRemoteNote && note != null) {
                 when (a.kind) {
@@ -120,7 +126,11 @@ object Planner {
                     else -> {}
                 }
             }
-            plannedAltitude(a, role, base, coded, decision.scope, input)
+            val ta = reading.transitionAltitudeFt
+            if (cenor && ta != null && base > ta && role != Role.MSA && role != Role.EMERGENCY_SAFE && role != Role.MINIMUM) {
+                PlannedAltitude(a, role, base, null,
+                    "Above the transition altitude (TA ${Calculator.ft(ta)}): CENOR corrects altitudes below the transition level.", false)
+            } else plannedAltitude(a, role, base, coded, decision.scope, input)
         }
         return Plan(input, facts, decision, planned, hasCoded, warnings)
     }
@@ -144,14 +154,18 @@ object Planner {
             }
             Scope.ALL -> {}
         }
-        val calc = Calculator.calculate(CalcInput(input.tempC, input.source.elevationFt, base, input.method))
+        val cenor = input.rules == Rules.CENOR
+        val method = if (cenor) Method.CENOR else input.method
+        val calc = Calculator.calculate(CalcInput(input.tempC, input.source.elevationFt, base, method, isMinimum = role == Role.MINIMUM))
         val why = when {
+            cenor -> "CENOR: all altitudes are corrected."
             scope == Scope.ALL -> "All altitudes are corrected."
             role == Role.MINIMUM || role == Role.INSIDE_FAF -> "Inside the FAF."
             height < 1000 -> "Less than 1000 ft above the altimeter source."
             else -> "Segment not known from coded data, so corrected to be safe."
         }
-        val advise = calc.correctionFt > 0 && role != Role.MINIMUM && role != Role.INSIDE_FAF
+        // AFMAN 4.51.5: outside the final segment. CENOR: whenever a correction is applied.
+        val advise = calc.correctionFt > 0 && role != Role.MINIMUM && (cenor || role != Role.INSIDE_FAF)
         return PlannedAltitude(a, role, base, calc, why, advise)
     }
 

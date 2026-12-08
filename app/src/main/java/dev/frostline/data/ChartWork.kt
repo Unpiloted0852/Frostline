@@ -19,6 +19,8 @@ import dev.frostline.core.plan.PlanInput
 import dev.frostline.core.plan.Planner
 import dev.frostline.core.rules.Fact
 import dev.frostline.core.rules.MountainousAreas
+import dev.frostline.core.rules.Rules
+import dev.frostline.core.chart.CenorPlates
 import dev.frostline.pdf.AndroidPdf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -26,7 +28,8 @@ import java.io.File
 
 /** One approach chart opened for correction: everything that doesn't change with the inputs. */
 class OpenChart(
-    val cycle: Cycle,
+    /** The FAA cycle; null for a CENOR chart. */
+    val cycle: Cycle?,
     val entry: AirportEntry,
     val chart: ChartEntry,
     val pdf: File,
@@ -44,10 +47,14 @@ class OpenChart(
     val fieldElevationSource: String,
     val mountainous: Fact,
     private val workDir: File,
+    /** The rule book: AFMAN for FAA charts, CENOR for CENOR charts. */
+    val rules: Rules = Rules.AFMAN,
+    /** Threshold and touchdown zone elevations printed on the chart (CENOR has no coded data). */
+    val printedElevations: Set<Int> = emptySet(),
 ) {
     val runways get() = airport?.runways.orEmpty()
 
-    fun outFile(input: PlanInput) = File(workDir, "${chart.pdf.removeSuffix(".PDF").removeSuffix(".pdf")}_${input.tempC}_${input.method.name}_${input.source.elevationFt}${if (input.applyRemoteNote) "R" else ""}.pdf")
+    fun outFile(input: PlanInput) = File(workDir, "${if (rules == Rules.CENOR) "cenor_" else ""}${chart.pdf.removeSuffix(".PDF").removeSuffix(".pdf")}_${input.tempC}_${input.method.name}_${input.source.elevationFt}${if (input.applyRemoteNote) "R" else ""}.pdf")
 }
 
 /** The chart worked for one set of inputs. */
@@ -95,11 +102,32 @@ object ChartWork {
         OpenChart(cycle, entry, chart, pdf, airport, approaches, page, raster, original, ocr, elev, elevSource, mountainous, work)
     }
 
+    /** A CENOR approach chart: no coded data; elevations and title come from the plate itself. */
+    suspend fun openCenor(data: CenorData, edition: String, entry: AirportEntry, chart: ChartEntry, cacheDir: File): OpenChart = withContext(Dispatchers.Default) {
+        val pdf = data.plateFile(edition, chart)
+        var page = AndroidPdf.read(pdf)
+        val rasterBitmap = AndroidPdf.render(pdf, AndroidPdf.RASTER_SCALE)
+        val raster = AndroidPdf.raster(rasterBitmap, page.height)
+        val ocr = page.glyphs.count { it.text.isNotBlank() } < 300
+        if (ocr) page = AndroidPdf.ocr(rasterBitmap, page)
+        val plate = CenorPlates.describe(page)
+        val (indexElev, indexOthers) = data.plateInfo(edition, chart)
+        val elev = plate?.elevationFt ?: indexElev
+        val work = File(cacheDir, "charts").apply { mkdirs() }
+        OpenChart(
+            null, entry, chart, pdf, null, emptyList(), page, raster, rasterBitmap, ocr,
+            elev, if (elev != null) "\"AD ELEV $elev\" on the chart" else "not found",
+            Fact(null, "not used by CENOR"), work, Rules.CENOR, (plate?.elevations ?: indexOthers),
+        )
+    }
+
     suspend fun evaluate(open: OpenChart, input: PlanInput): ChartResult = withContext(Dispatchers.Default) {
         val a = open.airport
         val context = ChartContext(
             sourceElevationFt = input.source.elevationFt,
+            cenor = open.rules == Rules.CENOR,
             elevations = buildSet {
+                addAll(open.printedElevations)
                 a?.runways?.forEach { add(it.thresholdElevationFt) }
                 open.fieldElevationFt?.let { add(it) }
                 add(input.source.elevationFt)
@@ -125,6 +153,8 @@ object ChartWork {
                     minimums == 0 -> add(
                         "Frostline could not find the DA/MDA in this chart's minimums. Correct them by hand or with the calculator.")
                 }
+                if (open.rules == Rules.CENOR) add(
+                    "CENOR charts have no coded data to check against: every altitude was read from the chart itself. Check the list against the chart.")
                 if (open.ocr) add("This chart's lettering is drawn as outlines, so Frostline read it with text recognition and treats every altitude as a minimum (no \"at or below\" ceilings). Check every value against the chart.")
             }
             p.copy(warnings = extra + p.warnings)

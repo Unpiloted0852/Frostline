@@ -25,7 +25,23 @@ class Prefs(context: Context) {
 
     var recentAirports: List<String>
         get() = (p.getString("recent", "") ?: "").split(',').filter { it.isNotBlank() }
-        set(v) = p.edit().putString("recent", v.take(8).joinToString(",")).apply()
+        set(v) = p.edit().putString("recent", v.take(20).joinToString(",")).apply()
+
+    /** The Approaches tab's chart source: false for FAA, true for CENOR. */
+    var cenorSource: Boolean
+        get() = p.getBoolean("cenor_source", false)
+        set(v) = p.edit().putBoolean("cenor_source", v).apply()
+
+    var cenorVolumes: Set<String>
+        get() = (p.getString("cenor_volumes", "I") ?: "").split(',').filter { it.isNotBlank() }.toSet()
+        set(v) = p.edit().putString("cenor_volumes", v.sorted().joinToString(",")).apply()
+
+    /** Download a new CENOR edition in the background, on Wi-Fi. */
+    var cenorAutoUpdate: Boolean
+        get() = p.getBoolean("cenor_auto_update", true)
+        set(v) = p.edit().putBoolean("cenor_auto_update", v).apply()
 
     fun touchAirport(ident: String) { recentAirports = listOf(ident) + recentAirports.filter { it != ident } }
+    fun forgetAirport(ident: String) { recentAirports = recentAirports.filter { it != ident } }
+    fun clearRecentAirports() { recentAirports = emptyList() }
 }
