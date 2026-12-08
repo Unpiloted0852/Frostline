@@ -33,6 +33,7 @@ object ChartSamples {
         Sample("00914TY3.PDF", "KNID", "TACAN Y RWY 03"),
         Sample("05889LDE.PDF", "KASE", "LOC/DME-E"),
         Sample("05889RF.PDF", "KASE", "RNAV (GPS)-F"),
+        Sample("05619RB.PDF", "PAPG", "RNAV (GPS)-B"),
     )
 
     val airports: Map<String, Airport> by lazy {

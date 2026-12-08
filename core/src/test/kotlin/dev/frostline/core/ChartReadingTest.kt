@@ -57,6 +57,13 @@ class ChartReadingTest {
         assertTrue(r.plan.altitudes.filter { it.role == Role.MINIMUM }.all { it.corrected })
     }
 
+    @Test fun `PAPG RNAV-B - runway size in the airport sketch is not an altitude`() {
+        val r = ChartSamples.run(sample("05619RB.PDF"), tempC = -20)
+        // "6400 X 150" along runway 5-23: the X is drawn, so 6400 and 150 are separate text.
+        assertTrue(r.reading.altitudes.none { it.feet == 6400 })
+        assertTrue(r.reading.altitudes.any { it.feet == 5600 })
+    }
+
     @Test fun `KATW ILS OR LOC RWY 30 - visibility fraction drawn apart from the minimum`() {
         val r = ChartSamples.run(sample("05216IL30.PDF"), tempC = -20)
         val mins = r.plan.altitudes.filter { it.role == Role.MINIMUM }

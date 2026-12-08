@@ -897,3 +897,58 @@ SUSAP KNIDK2GRW14    0090141400 N35415553W117413551               02203000052200
 SUSAP KNIDK2GRW21    0100002080 N35414544W117410874               02201000057200V                                          710882506
 SUSAP KNIDK2GRW26    0111992560 N35405888W117405346               02232000046200V                                          710892410
 SUSAP KNIDK2GRW32    0090143200 N35403532W117404785               02241000050200V                                          710901703
+SCAND PAPGPA IPSG  PA011050 ITW                    IPSGN56480257W132553891E0210001700     NARPETERSBURG JAMES A JOHNS      003481703
+SCANP PAPGPAAPSG     0     064YHN56480530W132564640E021000113         1800018000C    MNAR    PETERSBURG JAMES A JOHNSON    115621202
+SCANP PAPGPACATVOW PA0    W     N57035212W133260256                       E0175     NAR           ATVOW                    115632609
+SCANP PAPGPACCUPUP PA0    W     N56560196W132541032                       E0175     NAR           CUPUP                    115642605
+SCANP PAPGPACHAART PA0    W     N56590606W132530108                       E0176     NAR           HAART                    115652609
+SCANP PAPGPACJERDU PA0    R     N57093542W132520648                       E0176     NAR           JERDU                    115662605
+SCANP PAPGPACJOHBU PA0    W     N56495674W132553016                       E0175     NAR           JOHBU                    115672605
+SCANP PAPGPACMELZI PA0    W     N56540247W132543649                       E0175     NAR           MELZI                    115682605
+SCANP PAPGPACREZTO PA0    W     N57010157W132543649                       E0176     NAR           REZTO                    115692605
+SCANP PAPGPACSANDI PA0    R     N57043723W132525485                       E0176     NAR           SANDI                    115702605
+SCANP PAPGPACTUCOD PA0    R     N56580957W132535740                       E0175     NAR           TUCOD                    115712605
+SCANP PAPGPACWAKEV PA0    W     N56471698W132560494                       E0175     NAR           WAKEV                    115722605
+SCANP PAPGPACWEBUP PA0    R     N56520093W132545655                       E0175     NAR           WEBUP                    115732605
+SCANP PAPGPACYAWTO PA0    W     N57030343W133104326                       E0175     NAR           YAWTO                    115742609
+SCANP PAPGPACZABLO PA0    R     N57015743W132532067                       E0176     NAR           ZABLO                    115752605
+SCANP PAPGPADHAART14RW05  010         0        VA                     0497        + 00613     18000       PAPG  PAPA       115762609
+SCANP PAPGPADHAART14RW05  020HAARTPAPC0EE  L   DF                                 + 03200                                  115772609
+SCANP PAPGPADHAART16ZARUT 010HAARTPAPC0E       IF                                             18000                        115782609
+SCANP PAPGPADHAART16ZARUT 020YAWTOPAPC0E       TF                                                                          115792609
+SCANP PAPGPADHAART16ZARUT 030ATVOWPAPC0E       TF                                                                          115802609
+SCANP PAPGPADHAART16ZARUT 040ZARUTPAEA0EE      TF                                                                          115812609
+SCANP PAPGPAFLDA-D AUNEKY 010UNEKYPAEA0E  A    IF                                             18000                 0 DC   115822312
+SCANP PAPGPAFLDA-D AUNEKY 020JERDUPAPC0EE BR   AF LVD PA      349604223350    D   + 08000                           0 DC   115832312
+SCANP PAPGPAFLDA-D AZARUT 010ZARUTPAEA0E  A    IF                                             18000                 0 DC   115842312
+SCANP PAPGPAFLDA-D AZARUT 020UNEKYPAEA0E   R   AF LVD PA      335004223064    D   + 10000                           0 DC   115852409
+SCANP PAPGPAFLDA-D AZARUT 030JERDUPAPC0EE BR   AF LVD PA      349604223350    D   + 08000                           0 DC   115862409
+SCANP PAPGPAFLDA-D X      010JERDUPAPC0E  I    IF IPSGPA      34400217        PI  + 08000     18000                 0 DC   115872312
+SCANP PAPGPAFLDA-D X      011SANDIPAPC0E       CF IPSGPA      3440016716400050PI  + 06000                           0 DC   115882312
+SCANP PAPGPAFLDA-D X      012ZABLOPAPC0E       CF IPSGPA      3440014016400027PI  + 05200                           0 DC   115892312
+SCANP PAPGPAFLDA-D X      020TUCODPAPC0E  F    CF IPSGPA      3440010216400038PI  + 04100                 LVD   PAD 0 DC   115901310
+SCANP PAPGPAFLDA-D X      030WEBUPPAPC0EY M    CF IPSGPA      3440004016400062PI    03080              000          0 DC   115912312
+SCANP PAPGPAFLDA-D X      040         0  M     CA                     1640        + 00513                           0 DC   115921202
+SCANP PAPGPAFLDA-D X      050         0        VA                     1170        + 04000                           0 DC   115931307
+SCANP PAPGPAFLDA-D X      060LVD  PAD 0VY      CF LVD PA      0000000019900191D   + 07000                           0 DC   115942409
+SCANP PAPGPAFLDA-D X      070LVD  PAD 0VE  R   HM                     3083T010    + 07000                           0 DC   115951307
+SCANP PAPGPAFRNV-B ALVD   010LVD  PAD 0V       IF                                             18000                 B PC   115962312
+SCANP PAPGPAFRNV-B ALVD   020REZTOPAPC0EY   010TF                                 + 05600                           B PC   115972312
+SCANP PAPGPAFRNV-B ALVD   030REZTOPAPC0EE AR   HF                     12400040    + 05600          175              B-PC   115982312
+SCANP PAPGPAFRNV-B AZARUT 010ZARUTPAEA0E       IF                                             18000                 B PC   115992312
+SCANP PAPGPAFRNV-B AZARUT 020REZTOPAPC0EY   010TF                                 + 05600                           B PC   116002312
+SCANP PAPGPAFRNV-B AZARUT 030REZTOPAPC0EE AR   HF                     12400040    + 05600          175              B-PC   116012312
+SCANP PAPGPAFRNV-B R      010REZTOPAPC0E  I    IF                                 + 05600     18000                 B PC   116022312
+SCANP PAPGPAFRNV-B R      011CUPUPPAPC0E    010TF                                 + 04100                           B PC   116032312
+SCANP PAPGPAFRNV-B R      020MELZIPAPC0E  F 010TF                                 + 03500                 JOHBU PAPCB PC   116042312
+SCANP PAPGPAFRNV-B R      030JOHBUPAPC0EY M 031TF                                   03080              000          B PC   116052312
+SCANP PAPGPAFRNV-B R      040         0  M     CA                     1658        + 00513                           B PC   116062312
+SCANP PAPGPAFRNV-B R      050WAKEVPAPC0E    010DF                                                                   B PC   116072312
+SCANP PAPGPAFRNV-B R      060LVD  PAD 0VY   010TF                                 + 06000                           B PC   116082312
+SCANP PAPGPAFRNV-B R      070LVD  PAD 0VE  R   HM                     30030060    + 06000                           B PC   116092312
+SCANP PAPGPAGRW05    0064000500 N56475490W132574069         +0033000113000045150V                                          116102609
+SCANP PAPGPAGRW23    0064002300 N56481440W132555896               00106040050150DIPSGA                                     116111208
+SCANP PAPGPAIIPSGA   011050RW23 N56480245W1325534641640                   6878-    0500   E0210                            116122312
+SCANP PAPGPASJOHBUPAPC                0   18018011025                                                                  M   116131310
+SCANP PAPGPASLVD  PAD                 0   045135040251353150542531504504825                                            M   116141307
+SCANP PAPGPASPAPG PAPA                0   18018010025                                                                  M   116152609

@@ -141,7 +141,7 @@ object ChartReader {
             if (whole != null) {
                 val g = whole.groups[1]!!
                 val v = g.value.replace(",", "").toInt()
-                if (!inHeader && acceptStandalone(v, run, context) && tableRows.none { onSameRow(it, run) }) {
+                if (!inHeader && acceptStandalone(v, run, context) && tableRows.none { onSameRow(it, run) } && !isRunwaySize(run, runs)) {
                     found += ChartAltitude(v, AltitudeKind.CHARTED, run.box(g.range.first, g.range.last + 1), trimmed)
                 }
                 continue
@@ -217,6 +217,27 @@ object ChartReader {
         if (v % 100 == 0) return true
         // Profile-view step-downs (KNID TACAN Y RWY 3: 3260) are in the large profile type.
         return v % 20 == 0 && run.size >= 6.8f
+    }
+
+    /**
+     * "6400 X 150" beside a runway in the airport sketch: the length, an "X" (often drawn, not
+     * text) and the width follow on the same slanted line. A number with a runway width or an "X"
+     * just after it along its own line is a runway size, not an altitude.
+     */
+    private fun isRunwaySize(run: TextRun, runs: List<TextRun>): Boolean {
+        val last = run.glyphs.last()
+        val endX = last.x + last.dirX * last.advance
+        val endY = last.y + last.dirY * last.advance
+        return runs.any { o ->
+            if (o === run) return@any false
+            val t = o.text.trim()
+            if (!Regex("""^(?:[xX×]\s*)?\d{2,3}$|^[xX×]$""").matches(t)) return@any false
+            if (abs(o.dirX - run.dirX) > 0.05f || abs(o.dirY - run.dirY) > 0.05f) return@any false
+            val dx = o.first.x - endX; val dy = o.first.y - endY
+            val along = dx * run.dirX + dy * run.dirY
+            val across = -dx * run.dirY + dy * run.dirX
+            along in 0f..4f * run.size && abs(across) < 0.5f * run.size
+        }
     }
 
     /**
