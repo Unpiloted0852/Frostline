@@ -192,14 +192,7 @@ fun ChartScreen(
                 },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
                 actions = {
-                    result?.let { r ->
-                        IconButton(onClick = {
-                            val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", r.annotatedPdf)
-                            val send = Intent(Intent.ACTION_SEND).setType("application/pdf").putExtra(Intent.EXTRA_STREAM, uri)
-                                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                            context.startActivity(Intent.createChooser(send, "Share corrected chart"))
-                        }) { Icon(Icons.Default.Share, "Share the corrected chart") }
-                    }
+                    result?.let { r -> IconButton(onClick = { shareChart(context, r) }) { Icon(Icons.Default.Share, "Share the corrected chart") } }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
             )
@@ -328,8 +321,13 @@ fun ChartScreen(
                     ) {
                         Box {
                             ChartImage(bmp, Modifier.fillMaxWidth().aspectRatio(bmp.width.toFloat() / bmp.height))
-                            FilledTonalIconButton(onClick = { fullScreen = true }, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)) {
-                                Icon(Icons.Default.OpenInFull, "Full screen")
+                            Row(Modifier.align(Alignment.TopEnd).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilledTonalIconButton(onClick = { shareChart(context, r) }) {
+                                    Icon(Icons.Default.Share, "Share the corrected chart")
+                                }
+                                FilledTonalIconButton(onClick = { fullScreen = true }) {
+                                    Icon(Icons.Default.OpenInFull, "Full screen")
+                                }
                             }
                         }
                     }
@@ -532,3 +530,11 @@ private fun ChartViewer(bitmap: Bitmap, onClose: () -> Unit) {
 
 private fun clamp(o: Offset, scale: Float, w: Float, h: Float) =
     Offset(o.x.coerceIn(w - w * scale, 0f), o.y.coerceIn(h - h * scale, 0f))
+
+/** Sends the corrected chart's PDF to another app. */
+private fun shareChart(context: android.content.Context, r: ChartResult) {
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", r.annotatedPdf)
+    val send = Intent(Intent.ACTION_SEND).setType("application/pdf").putExtra(Intent.EXTRA_STREAM, uri)
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    context.startActivity(Intent.createChooser(send, "Share corrected chart"))
+}

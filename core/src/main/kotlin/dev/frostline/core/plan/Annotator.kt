@@ -46,12 +46,16 @@ object Annotator {
         // Minimums and notes: written in place of the original, which the review list keeps.
         for (a in corrected.filter { inPlace(it) }) {
             val text = a.correctedFt!!.toString()
-            val orig = a.found.box
-            val size = orig.ascent / 0.72f
+            val found = a.found.box
+            val size = found.ascent / 0.72f
+            // Cover the digits as printed, not as the text layer or recognition placed them.
+            val orig = raster?.inkSpan(found, size)?.let { (s0, s1) ->
+                found.copy(x = found.x + found.dirX * s0, y = found.y + found.dirY * s0, length = s1 - s0)
+            } ?: found
             val natural = text.length * DIGIT_EM * size
             // Never wider than the original: the "-" or "/" after a minimum must stay visible.
             val scale = minOf(1f, orig.length / natural)
-            labels += Label(text, orig.copy(length = orig.length), size, a, replaces = true, horizontalScale = scale)
+            labels += Label(text, orig, size, a, replaces = true, horizontalScale = scale)
         }
         for (a in corrected.filterNot { inPlace(it) }) {
             val text = a.correctedFt!!.toString()

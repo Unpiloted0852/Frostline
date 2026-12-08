@@ -111,7 +111,8 @@ object ChartReader {
     // "1075-½": the visibility after the dash may be a fraction drawn as its own glyph, apart from the
     // run, so a run that ends at the dash is a minimum too.
     private val minimumRegex = Regex("""^\s*[•∙·*#]?\s*(\d{3,5})\s*[-–‐−/]\s*(?:\d|[½¼¾⅛⅜⅝⅞]|NA|$)""")
-    private val noteRegex = Regex("""(?i)\b(?:to|at|maintain)\s+(\d{1,2},\d{3}|\d{3,5})\b(?![.,]\d)""")
+    // "to 3000ft.": CENOR sometimes sets the unit hard against the number.
+    private val noteRegex = Regex("""(?i)\b(?:to|at|maintain)\s+(\d{1,2},\d{3}|\d{3,5})(?:\b|(?=ft\b))(?![.,]\d)""")
     private val safeAltRegex = Regex("""(?i)SAFE\s+ALT(?:ITUDE)?\s+\d+\s*NM\s+(\d{1,2},?\d{3})""")
     private val notAnAltitudeBefore = Regex("""(?i)(?:\bDA|\bMDA|\bDH|\bRVR|visibility|max(?:imum)?(?:\s+holding)?\s+alt(?:itude)?|\bcrs|\bheading|\bradial)\s*(?:to|at)?\s*$""")
     private val notAnAltitudeAfter = Regex("""(?i)^\s*(?:feet|ft\b|°|nm\b|dme\b|knots|kts|fpm|%|sm\b|mile)""")
@@ -125,6 +126,12 @@ object ChartReader {
     private val numbersRegex = Regex("""\d{1,2},\d{3}|\d{3,5}""")
     /** CENOR obstacle and spot heights are 4.4 pt; altitudes are 6 pt and up. */
     private const val CENOR_MIN_ALTITUDE_SIZE = 5.2f
+
+    /** What the obstacle symbol comes out as. */
+    private val OBSTACLE_MARKS = setOf("A", "Ä", "Â", "À", "Á", "Å", "Λ", "ʌ", "Ʌ", "∧", "^", "K", "⋀", "▲")
+
+    /** A visibility at the end of a piece of text: "1.2", "- 0.8/550", "2,3". */
+    private val visibilityEnd = Regex("""(?:^|[\s-])\d[.,]\d{1,2}(?:/\d{2,4})?\s*$""")
     private val decisionAltitudeLine = Regex("""(?i)ILS|LPV|VNAV|GLS|RNP|PAR|\bDA\b""")
 
     fun read(page: ChartPage, context: ChartContext, raster: ChartRaster? = null): ChartReading {
@@ -180,7 +187,8 @@ object ChartReader {
                     found += ChartAltitude(v, kind, run.box(g.range.first, g.range.last + 1), trimmed, line)
                     continue
                 }
-                if (context.cenor && (run.size < CENOR_MIN_ALTITUDE_SIZE || airspaceLimit(run, runs))) continue
+                if (context.cenor && (run.size < CENOR_MIN_ALTITUDE_SIZE || airspaceLimit(run, runs) ||
+                        obstacleMarked(run, runs) || followsVisibility(run, runs))) continue
                 // CENOR has no coded data to vouch for 750 or 1930; a bar under or over it does (checked below).
                 val barred = context.cenor && !inHeader && v % 10 == 0 && v > maxOf(360, context.sourceElevationFt) &&
                     v !in context.elevations && !acceptStandalone(v, run, context)
@@ -219,7 +227,9 @@ object ChartReader {
                 if (notAnAltitudeBefore.containsMatchIn(prefix)) continue
                 val after = text.substring(g.range.last + 1)
                 // CENOR spells out the unit: "Climb straight ahead to 1300 ft", "climbing to 2800 ft".
-                val climbFeet = context.cenor && climbToFeet.containsMatchIn(text.substring(0, g.range.first)) && Regex("""(?i)^\s*ft\b""").containsMatchIn(after)
+                // The "climb" may be on the line above: "At 1 DME climb on Track 092°" / "outbound to 3000ft.".
+                val climbFeet = context.cenor && Regex("""(?i)^\s*ft\b""").containsMatchIn(after) &&
+                    (climbToFeet.containsMatchIn(text.substring(0, g.range.first)) || climbToFeet.containsMatchIn("${before.orEmpty()} ${text.substring(0, g.range.first)}"))
                 if (!climbFeet && notAnAltitudeAfter.containsMatchIn(after)) continue
                 val alt = ChartAltitude(v, AltitudeKind.NOTE, run.box(g.range.first, g.range.last + 1), trimmed)
                 found += alt; noteSpans[alt] = run to g.range
@@ -354,6 +364,33 @@ object ChartReader {
         }
     }
 
+    /**
+     * An obstacle or spot height: the obstacle symbol stands just left of the number. Text
+     * recognition reads the symbol as a lone letter ("Ä 1700", "A 889", "K 388"); in a text layer it
+     * is a single symbol glyph.
+     */
+    private fun obstacleMarked(run: TextRun, runs: List<TextRun>): Boolean {
+        if (!run.isHorizontal) return false
+        return runs.any { o ->
+            if (o === run || !o.isHorizontal || o.text.trim().length != 1 || o.text.trim() !in OBSTACLE_MARKS) return@any false
+            val end = o.glyphs.last().x + o.glyphs.last().advance
+            abs(o.first.y - run.first.y) < 0.4f * run.size && run.first.x - end in (-0.3f * run.size)..(1.0f * run.size)
+        }
+    }
+
+    /**
+     * The height above touchdown in a CENOR minimums box: "710 - 1.2 420 (500-1.2/1.5)". It follows
+     * the visibility on the same line; it's a height, not an altitude, and isn't corrected.
+     */
+    private fun followsVisibility(run: TextRun, runs: List<TextRun>): Boolean {
+        if (!run.isHorizontal) return false
+        return runs.any { o ->
+            if (o === run || !o.isHorizontal || !visibilityEnd.containsMatchIn(o.text)) return@any false
+            val end = o.glyphs.last().x + o.glyphs.last().advance
+            abs(o.first.y - run.first.y) < 0.4f * run.size && run.first.x - end in (-0.3f * run.size)..(1.2f * run.size)
+        }
+    }
+
     /** A "- 5.0 …" visibility starting just after [run] on its baseline. */
     private fun minimumTailAfter(run: TextRun, runs: List<TextRun>): Boolean {
         if (!run.isHorizontal) return false
@@ -368,7 +405,11 @@ object ChartReader {
 
     /** Numbers in a row labelled "ALT" or "Altitude" at its left, as in a DME/altitude table. */
     private fun altitudeRow(run: TextRun, runs: List<TextRun>): Boolean {
-        if (!run.isHorizontal || !Regex("""^[\s\d,]+$""").matches(run.text) || !numbersRegex.containsMatchIn(run.text)) return false
+        if (!run.isHorizontal || !numbersRegex.containsMatchIn(run.text)) return false
+        // Text recognition may join the first value to its label ("ALTITUDE 660").
+        if (Regex("""(?i)^\s*ALT(?:ITUDE)?[\s|:]+[\s\d,]+$""").matches(run.text)) return true
+        // ...or read a box edge after a value as a letter ("980o").
+        if (!Regex("""^[\s\d,]+[oOlI|]?\s*$""").matches(run.text)) return false
         return runs.any { l ->
             l !== run && l.isHorizontal && altitudeRowLabel.containsMatchIn(l.text) && l.first.x < run.first.x &&
                 run.first.x - l.first.x < 40f * run.size && abs(l.first.y - run.first.y) < 0.6f * run.size

@@ -31,8 +31,9 @@ class OcrDumpActivity : Activity() {
                     PdfRenderer(fd).use { r ->
                         for (i in (first - 1) until minOf(last, r.pageCount)) {
                             val size = r.openPage(i).use { it.width.toFloat() to it.height.toFloat() }
-                            val bmp = AndroidPdf.renderPage(r, i, 2f)
-                            val page = AndroidPdf.ocr(bmp, ChartPage(size.first, size.second, emptyList()), 2f)
+                            val scale = intent.getFloatExtra("scale", 2f)
+                            val bmp = AndroidPdf.renderPage(r, i, scale)
+                            val page = AndroidPdf.ocr(bmp, ChartPage(size.first, size.second, emptyList()), scale)
                             bmp.recycle()
                             for (g in page.glyphs) w.write("${i + 1}\t${g.text}\t${g.x}\t${g.y}\t${g.dirX}\t${g.dirY}\t${g.size}\t${g.advance}\n")
                             w.flush()

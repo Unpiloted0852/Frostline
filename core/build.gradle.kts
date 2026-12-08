@@ -28,5 +28,6 @@ tasks.withType<Test>().configureEach {
     System.getProperty("cenor.mins")?.let { systemProperty("cenor.mins", it) }
     System.getProperty("cenor.page")?.let { systemProperty("cenor.page", it) }
     System.getProperty("cenor.words")?.let { systemProperty("cenor.words", it) }
+    System.getProperty("cenor.glyphs")?.let { systemProperty("cenor.glyphs", it) }
     System.getProperty("cenor.debug")?.let { systemProperty("cenor.debug", it) }
 }

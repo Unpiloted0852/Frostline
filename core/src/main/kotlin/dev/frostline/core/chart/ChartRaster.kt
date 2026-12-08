@@ -106,6 +106,45 @@ class ChartRaster(
     }
 
     /**
+     * Where a number's ink really runs along its line: the cluster of inked columns (digits sit
+     * closer together than a word space) that the box [b] overlaps, from start to end along it.
+     * Text recognition's boxes can sit a point or so off the printed digits; a patch drawn from the
+     * box would leave a sliver of the original showing. Null if the ink doesn't look like one number.
+     */
+    fun inkSpan(b: OrientedBox, size: Float): Pair<Float, Float>? {
+        val step = 1f / scale
+        val from = -0.8f * size
+        val cols = ((b.length + 1.6f * size) / step).toInt()
+        val inked = BooleanArray(cols) { i ->
+            val a = from + i * step
+            var u = 0.08f * size; var hit = false
+            while (u <= 0.68f * size) { if (isInk(at(b, a, u))) { hit = true; break }; u += step }
+            hit
+        }
+        val gap = (0.17f * size / step).toInt().coerceAtLeast(1)
+        val clusters = mutableListOf<Pair<Float, Float>>()
+        var i = 0
+        while (i < cols) {
+            if (!inked[i]) { i++; continue }
+            val s0 = i; var last = i; var j = i
+            while (j < cols && j - last <= gap) { if (inked[j]) last = j; j++ }
+            clusters += (from + s0 * step) to (from + (last + 1) * step)
+            i = last + 1
+        }
+        // Clusters the box reaches into by more than a sliver belong to the number.
+        val mine = clusters.indices.filter { minOf(clusters[it].second, b.length) - maxOf(clusters[it].first, 0f) > 0.15f * size }
+        if (mine.isEmpty()) return null
+        var first = mine.first()
+        // A "1" leading the number can stand a little apart ("1 240"); the "-" after it must not be taken.
+        while (first > 0 && clusters[first].first - clusters[first - 1].second < 0.35f * size &&
+            clusters[first - 1].second - clusters[first - 1].first < 0.4f * size) first--
+        val lo = clusters[first].first; val hi = clusters[mine.last()].second
+        val width = hi - lo
+        // A little beyond the inked columns: the glyphs' anti-aliased edges are lighter than "ink".
+        return if (width in 0.6f * b.length..2.2f * b.length) (lo - 0.08f * size) to (hi + 0.04f * size) else null
+    }
+
+    /**
      * The visible word nearest to where the text layer says it is. FAA charts carry an invisible text
      * layer over outlined lettering, and its spacing drifts from the lettering along a long line, so
      * a number in a note is found by its ink: clusters of inked columns separated by word gaps.

@@ -61,7 +61,8 @@ class TextRun(val glyphs: List<Glyph>, val text: String, private val glyphOf: In
     val dirX get() = first.dirX
     val dirY get() = first.dirY
     val size get() = glyphs.maxOf { it.size }
-    val isHorizontal get() = abs(dirY) < 0.02f && dirX > 0
+    // Up to about 3°: text recognition reports a level line slightly tilted.
+    val isHorizontal get() = abs(dirY) < 0.05f && dirX > 0
 
     /** Box covering characters [start, end) of [text]. */
     fun box(start: Int, end: Int): OrientedBox {
