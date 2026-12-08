@@ -49,11 +49,20 @@ const val MAX_TEMP = 15
 
 /** Temperature in whole degrees: a big readout, ± buttons for the last degree, a slider to get close. */
 @Composable
-fun TemperatureControl(tempC: Int, onChange: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun TemperatureControl(
+    tempC: Int,
+    onChange: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    /** Something quiet beside the label, such as fetching the airfield's METAR. */
+    labelAction: (@Composable () -> Unit)? = null,
+) {
     Column(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Reported temperature", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Reported temperature", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    labelAction?.invoke()
+                }
                 Text(
                     Calculator.temp(tempC),
                     style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.SemiBold),

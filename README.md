@@ -16,7 +16,7 @@ and the chart (d-TPP) for the current 28-day cycle, reads every altitude on the 
 ones AFMAN 11-202V3 Table 4.4 requires you to correct at that temperature (mountainous areas, high
 intermediate altitudes, snowflake airports, remote altimeter notes), and draws the corrected values on
 the chart in red. A list beside it says why each altitude is or isn't corrected, and which ones to tell
-ATC about.
+ATC about. Tap METAR beside the temperature to take it from the airfield's latest METAR.
 
 **CENOR (Europe).** Switch the Approaches tab to CENOR and choose the volumes you fly from:
 Belgium, Denmark, the Netherlands and Norway; Germany; the Czech Republic and Poland. Frostline downloads
@@ -52,4 +52,4 @@ ML Kit text recognition.
 
 Data: FAA CIFP and d-TPP (public domain). 14 CFR 95 Subpart B mountainous areas. CENOR FLIP charts are
 downloaded by the app from the German Military AIS onto your phone; they are subject to the CENOR
-nations' copyright and are not part of this repository.
+nations' copyright and are not part of this repository. METARs from the Aviation Weather Center (aviationweather.gov).

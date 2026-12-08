@@ -96,6 +96,10 @@ import dev.frostline.core.rules.Scope
 import dev.frostline.data.AirportEntry
 import dev.frostline.data.ChartEntry
 import dev.frostline.data.ChartResult
+import dev.frostline.data.Metar
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import androidx.compose.ui.draw.clip
 import dev.frostline.data.ChartWork
 import dev.frostline.data.FaaData
 import dev.frostline.data.CenorData
@@ -221,7 +225,46 @@ fun ChartScreen(
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
                     Column(Modifier.padding(16.dp)) {
-                        TemperatureControl(tempC, onTemp)
+                        var metar by remember { mutableStateOf<String?>(null) }
+                        var metarError by remember { mutableStateOf(false) }
+                        var fetching by remember { mutableStateOf(false) }
+                        val scope = rememberCoroutineScope()
+                        val station = entry.icao.ifBlank { null }
+                        TemperatureControl(tempC, onTemp, labelAction = station?.let { icao ->
+                            {
+                                // Rarely needed, so a small link rather than a button.
+                                Text(
+                                    if (fetching) "· …" else "· METAR",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier
+                                        .padding(start = 4.dp)
+                                        .clip(MaterialTheme.shapes.extraSmall)
+                                        .clickable(enabled = !fetching) {
+                                            fetching = true
+                                            scope.launch {
+                                                try {
+                                                    val m = Metar.temperature(icao)
+                                                    onTemp(m.tempC.coerceIn(MIN_TEMP, MAX_TEMP))
+                                                    val old = if (m.ageMinutes > 90) " · ${m.ageMinutes / 60} h old" else ""
+                                                    metar = "$icao METAR ${m.time}: ${Calculator.temp(m.tempC)}$old"
+                                                    metarError = m.ageMinutes > 90
+                                                } catch (e: Exception) {
+                                                    metar = e.message ?: "No METAR for $icao"
+                                                    metarError = true
+                                                } finally {
+                                                    fetching = false
+                                                }
+                                            }
+                                        }
+                                        .padding(horizontal = 4.dp, vertical = 2.dp),
+                                )
+                            }
+                        })
+                        metar?.let {
+                            Text(it, style = MaterialTheme.typography.labelSmall,
+                                color = if (metarError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                         if (isCenor) {
                             Text(
                                 "CENOR Altitude Correction Chart, interpolated as in CENOR's worked example. Corrections round up to 20 ft; altitudes to fly round up to the next 100 ft, except the DA/MDA.",
