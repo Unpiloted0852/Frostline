@@ -22,6 +22,19 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.composed
+import kotlinx.coroutines.delay
+import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -103,4 +116,21 @@ fun Tag(text: String, container: Color = MaterialTheme.colorScheme.secondaryCont
 @Composable
 fun Dot(color: Color) {
     Surface(color = color, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.size(8.dp)) {}
+}
+
+/**
+ * Keeps a text field in sight above the keyboard: while it has focus, it scrolls itself into view
+ * each time the keyboard's height changes (the keyboard slides in after the field gets focus).
+ */
+fun Modifier.keepVisibleWhileTyping(): Modifier = composed {
+    val requester = remember { BringIntoViewRequester() }
+    var focused by remember { mutableStateOf(false) }
+    val keyboard = WindowInsets.ime.getBottom(LocalDensity.current)
+    LaunchedEffect(focused, keyboard) {
+        if (!focused || keyboard == 0) return@LaunchedEffect
+        // Let the list shrink for the keyboard first; a newer height cancels this and starts again.
+        delay(120)
+        requester.bringIntoView()
+    }
+    bringIntoViewRequester(requester).onFocusEvent { focused = it.isFocused }
 }

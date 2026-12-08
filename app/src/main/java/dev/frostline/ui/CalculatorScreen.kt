@@ -7,11 +7,18 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.focus.onFocusChanged
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -51,8 +58,13 @@ fun CalculatorScreen(prefs: Prefs, tempC: Int, onTemp: (Int) -> Unit, method: Me
     val altitudes = remember { mutableStateListOf(*prefs.calcAltitudes.toTypedArray()) }
     fun saveAlts() { prefs.calcAltitudes = altitudes.toList() }
 
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
     LazyColumn(
-        Modifier.fillMaxSize(),
+        state = listState,
+        // Edge to edge, the window doesn't shrink for the keyboard: make room for it here so the
+        // field being typed in scrolls into view above it.
+        modifier = Modifier.fillMaxSize().consumeWindowInsets(contentPadding).imePadding(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = contentPadding.calculateTopPadding() + 8.dp, bottom = contentPadding.calculateBottomPadding() + 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -69,7 +81,7 @@ fun CalculatorScreen(prefs: Prefs, tempC: Int, onTemp: (Int) -> Unit, method: Me
                         suffix = { Text("ft") },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next),
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.keepVisibleWhileTyping().fillMaxWidth(),
                     )
                     Spacer(Modifier.height(8.dp))
                     MethodSelector(method, onMethod)
@@ -89,6 +101,9 @@ fun CalculatorScreen(prefs: Prefs, tempC: Int, onTemp: (Int) -> Unit, method: Me
             AltitudeRow(
                 text = text,
                 onText = { altitudes[i] = it.filter(Char::isDigit).take(5); saveAlts() },
+                // Item 0 is the conditions card, 1 the section label: row i is item 2 + i. Wait for
+                // the keyboard to open, then put the row at the top, clear of it.
+                onFocused = { scope.launch { delay(350); listState.animateScrollToItem(2 + i) } },
                 onRemove = if (altitudes.size > 1) ({ altitudes.removeAt(i); saveAlts() }) else null,
                 calc = sourceFt?.let { s -> text.toIntOrNull()?.let { Calculator.calculate(CalcInput(tempC, s, it, method)) } },
                 other = sourceFt?.let { s -> text.toIntOrNull()?.let { Calculator.calculate(CalcInput(tempC, s, it, if (method == Method.FIH_TABLE) Method.ICAO_FORMULA else Method.FIH_TABLE)) } },
@@ -108,7 +123,7 @@ fun CalculatorScreen(prefs: Prefs, tempC: Int, onTemp: (Int) -> Unit, method: Me
 }
 
 @Composable
-private fun AltitudeRow(text: String, onText: (String) -> Unit, onRemove: (() -> Unit)?, calc: Calculation?, other: Calculation?) {
+private fun AltitudeRow(text: String, onText: (String) -> Unit, onFocused: () -> Unit, onRemove: (() -> Unit)?, calc: Calculation?, other: Calculation?) {
     var open by remember { mutableStateOf(false) }
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
         Column(Modifier.clickable(enabled = calc != null) { open = !open }.padding(12.dp)) {
@@ -120,7 +135,7 @@ private fun AltitudeRow(text: String, onText: (String) -> Unit, onRemove: (() ->
                     suffix = { Text("ft") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.width(140.dp),
+                    modifier = Modifier.width(140.dp).onFocusChanged { if (it.isFocused) onFocused() },
                 )
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {

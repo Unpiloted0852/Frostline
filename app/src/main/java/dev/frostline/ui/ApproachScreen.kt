@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -78,7 +80,7 @@ fun ApproachScreen(
     val pad = PaddingValues(start = 16.dp, end = 16.dp, top = contentPadding.calculateTopPadding() + 8.dp, bottom = contentPadding.calculateBottomPadding() + 24.dp)
 
     if (installed == null || installed.effective < current.effective) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = pad, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.fillMaxSize().consumeWindowInsets(contentPadding).imePadding(), contentPadding = pad, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { DataCard(faa, installed, current, onInstalled) }
             if (installed != null) item { Text("You can keep using cycle ${installed.ident} until you update, but those charts are out of date.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
             if (installed != null) item { AirportBrowser(airports, prefs, query, { query = it }, selected, { selected = it }, { c -> selected?.let { onOpen(installed, it, c) } }) }
@@ -86,7 +88,7 @@ fun ApproachScreen(
         return
     }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = pad, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().consumeWindowInsets(contentPadding).imePadding(), contentPadding = pad, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text(
                 "FAA cycle ${installed.ident} · effective ${DATE.format(installed.effective)} to ${DATE.format(installed.expires.minusDays(1))}",
@@ -188,7 +190,7 @@ private fun AirportBrowser(
             placeholder = { Text("Airport: KATW, Appleton, Aspen…") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, imeAction = ImeAction.Search),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.keepVisibleWhileTyping().fillMaxWidth(),
         )
         val q = query.trim().uppercase()
         val results = remember(q, airports) {

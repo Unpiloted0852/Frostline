@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -206,7 +208,9 @@ fun ChartScreen(
         }
 
         LazyColumn(
-            Modifier.fillMaxSize(),
+            // Edge to edge, the window doesn't shrink for the keyboard: make room for it here so
+            // the field being typed in scrolls into view above it.
+            Modifier.fillMaxSize().consumeWindowInsets(padding).imePadding(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -241,7 +245,7 @@ fun ChartScreen(
                                 suffix = { Text("ft") },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.keepVisibleWhileTyping().fillMaxWidth(),
                             )
                         }
                         if (choice == SourceChoice.REMOTE && note != null) {
