@@ -38,7 +38,12 @@ object Annotator {
     private const val CLEAR = 0.02f
     private const val NEAR_INK = 0.12f
 
-    fun layout(plan: Plan, runs: List<TextRun>, page: ChartPage, raster: ChartRaster?): List<Label> {
+    /**
+     * [recognised]: the chart's text came from text recognition, whose boxes can sit a little off the
+     * printed numbers. A real text layer's boxes are exact and are used as they are: an FAA minimum's
+     * "-2" or "/24" is set hard against it and must stay visible.
+     */
+    fun layout(plan: Plan, runs: List<TextRun>, page: ChartPage, raster: ChartRaster?, recognised: Boolean = false): List<Label> {
         val runBoxes = runs.map { it.box() }
         val labels = mutableListOf<Label>()
 
@@ -49,9 +54,12 @@ object Annotator {
             val found = a.found.box
             val size = found.ascent / 0.72f
             // Cover the digits as printed, not as the text layer or recognition placed them.
-            val orig = raster?.inkSpan(found, size)?.let { (s0, s1) ->
+            val orig = raster?.takeIf { recognised }?.inkSpan(found, size)?.let { (s0, s1) ->
                 found.copy(x = found.x + found.dirX * s0, y = found.y + found.dirY * s0, length = s1 - s0)
-            } ?: found
+            }
+            // A text layer's box runs to the last digit's advance, past its ink: in "1075/24" the
+            // slash already starts there.
+                ?: found.copy(length = found.length - 0.06f * size)
             val natural = text.length * DIGIT_EM * size
             // Never wider than the original: the "-" or "/" after a minimum must stay visible.
             val scale = minOf(1f, orig.length / natural)

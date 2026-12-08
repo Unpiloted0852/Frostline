@@ -42,7 +42,7 @@ class CenorOcrPlan {
         val plan = Planner.plan(reading, emptyList(), emptyList(), Fact(null, ""), PlanInput(-30, Method.FIH_TABLE, AltimeterSource(plate.icao, e, false), rules = Rules.CENOR))
         plan.altitudes.forEach { println("PLAN ${it.found.feet} ${it.role} -> ${it.correctedFt} | ${it.why}") }
         val out = File(System.getProperty("java.io.tmpdir"), "cenor_ocr_p${p}_corr.pdf")
-        DesktopPdf.annotate(single, Annotator.layout(plan, reading.runs, page, raster), out)
+        DesktopPdf.annotate(single, Annotator.layout(plan, reading.runs, page, raster, recognised = true), out)
         DesktopPdf.renderPng(out, File(System.getProperty("java.io.tmpdir"), "cenor_ocr_p$p.png"), 200f)
     }
 }

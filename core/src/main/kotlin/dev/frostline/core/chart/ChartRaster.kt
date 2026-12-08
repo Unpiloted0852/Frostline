@@ -141,7 +141,8 @@ class ChartRaster(
         val lo = clusters[first].first; val hi = clusters[mine.last()].second
         val width = hi - lo
         // A little beyond the inked columns: the glyphs' anti-aliased edges are lighter than "ink".
-        return if (width in 0.6f * b.length..2.2f * b.length) (lo - 0.08f * size) to (hi + 0.04f * size) else null
+        // Never far past the box's end: a "-2" or "/24" set close after the number must stay visible.
+        return if (width in 0.6f * b.length..2.2f * b.length) (lo - 0.08f * size) to minOf(hi + 0.04f * size, b.length + 0.35f * size) else null
     }
 
     /**

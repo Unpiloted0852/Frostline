@@ -162,7 +162,7 @@ object ChartWork {
         if (dev.frostline.BuildConfig.DEBUG) {
             reading.altitudes.forEach { android.util.Log.d("FrostlineRead", "${it.feet} ${it.kind} ${it.rule} '${it.context}'") }
         }
-        val labels = Annotator.layout(plan, reading.runs, open.page, open.raster)
+        val labels = Annotator.layout(plan, reading.runs, open.page, open.raster, recognised = open.ocr)
         val out = open.outFile(input)
         AndroidPdf.annotate(open.pdf, labels, out)
         val bmp = AndroidPdf.render(out, DISPLAY_SCALE)

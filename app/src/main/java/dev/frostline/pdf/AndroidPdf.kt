@@ -190,7 +190,8 @@ object AndroidPdf {
                     cs.transform(Matrix(b.dirX, b.dirY, -b.dirY, b.dirX, b.x, b.y))
                     cs.setNonStrokingColor(1f, 1f, 1f)
                     val pad = if (l.replaces) 0.25f else 0.6f
-                    cs.addRect(-pad, -b.descent - pad, b.length + 2 * pad, b.ascent + b.descent + 2 * pad)
+                    // Over an original, nothing past its last digit: a "/24" or "-2" may start right there.
+                    cs.addRect(-pad, -b.descent - pad, b.length + if (l.replaces) pad else 2 * pad, b.ascent + b.descent + 2 * pad)
                     cs.fill()
                     cs.setNonStrokingColor(RED[0], RED[1], RED[2])
                     cs.beginText()
