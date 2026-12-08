@@ -1,0 +1,27 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+// Pure Kotlin: the correction math, the rules, the CIFP reader and the chart reader.
+// Everything here runs and is tested on the desktop JVM; the Android app only adds UI and I/O.
+plugins {
+    id("org.jetbrains.kotlin.jvm")
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+kotlin {
+    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+}
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+    // Desktop PDF reader for tests only; the app uses the Android port of the same library.
+    testImplementation("org.apache.pdfbox:pdfbox:2.0.32")
+}
+
+// Opt-in sweep over a folder of charts: ./gradlew :core:test --tests '*ChartSweep*' -Dsweep.dir=...
+tasks.withType<Test>().configureEach {
+    System.getProperty("sweep.dir")?.let { systemProperty("sweep.dir", it) }
+}

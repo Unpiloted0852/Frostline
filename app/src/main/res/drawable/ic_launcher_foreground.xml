@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M54.00,50.00 L54.00,30.00 M54.00,39.00 L58.24,34.76 M54.00,39.00 L49.76,34.76 M54.00,34.00 L56.83,31.17 M54.00,34.00 L51.17,31.17 M54.00,50.00 L36.68,40.00 M44.47,44.50 L42.92,38.70 M44.47,44.50 L38.68,46.05 M40.14,42.00 L39.11,38.14 M40.14,42.00 L36.28,43.04 M54.00,50.00 L36.68,60.00 M44.47,55.50 L38.68,53.95 M44.47,55.50 L42.92,61.30 M40.14,58.00 L36.28,56.96 M40.14,58.00 L39.11,61.86 M54.00,50.00 L54.00,70.00 M54.00,61.00 L49.76,65.24 M54.00,61.00 L58.24,65.24 M54.00,66.00 L51.17,68.83 M54.00,66.00 L56.83,68.83 M54.00,50.00 L71.32,60.00 M63.53,55.50 L65.08,61.30 M63.53,55.50 L69.32,53.95 M67.86,58.00 L68.89,61.86 M67.86,58.00 L71.72,56.96 M54.00,50.00 L71.32,40.00 M63.53,44.50 L69.32,46.05 M63.53,44.50 L65.08,38.70 M67.86,42.00 L71.72,43.04 M67.86,42.00 L68.89,38.14"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="3"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M30,80 L78,72"
+        android:strokeColor="#FFFF5A4E" android:strokeWidth="3.2" android:strokeLineCap="round" />
+</vector>

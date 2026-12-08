@@ -1,0 +1,899 @@
+SUSAP KASEK2AASE     0     080YHN39131876W106520564E009007838         1800018000C    MNAR    ASPEN-PITKIN COUNTY/SARDY FLD 241422308
+SUSAP KASEK2CALLIX K20    W     N39202249W106530347                       E0084     NAR           ALLIX                    241432605
+SUSAP KASEK2CBIGLP K20    W     N39181047W106391146                       E0083     NAR           BIGLP                    241442605
+SUSAP KASEK2CBOYET K20    W     N39171675W106532482                       E0084     NAR           BOYET                    241452605
+SUSAP KASEK2CBURRD K20    W     N38570965W108073353                       E0089     NAR           BURRD                    241462605
+SUSAP KASEK2CDUUMB K20    W     N39061102W107361253                       E0087     NAR           DUUMB                    241472605
+SUSAP KASEK2CERRDA K20    W     N38320161W110051335                       E0097     NAR           ERRDA                    241482605
+SUSAP KASEK2CHEPEB K20    W     N39225214W106531903                       E0084     NAR           HEPEB                    241492605
+SUSAP KASEK2CLLAXX K20    W     N38163380W108374626                       E0091     NAR           LLAXX                    241502605
+SUSAP KASEK2CLOYYD K20    W     N39094125W107241319                       E0086     NAR           LOYYD                    241512605
+SUSAP KASEK2CMAFMU K20    W     N39152320W106523241                       E0084     NAR           MAFMU                    241522605
+SUSAP KASEK2CPEEDY K20    W     N38062936W109134299                       E0093     NAR           PEEDY                    241532605
+SUSAP KASEK2CPRTTY K20    W     N38481103W108380740                       E0091     NAR           PRTTY                    241542605
+SUSAP KASEK2CRUEDI K20    W     N39225075W106413254                       E0083     NAR           RUEDI                    241552605
+SUSAP KASEK2CSLAPE K20    W     N39084111W109273094                       E0095     NAR           SLAPE                    241562605
+SUSAP KASEK2CSLIPY K20    W     N37481409W109273808                       E0094     NAR           SLIPY                    241572504
+SUSAP KASEK2CSNMAS K20    W     N39091393W106524676                       E0084     NAR           SNMAS                    241582605
+SUSAP KASEK2CTREEI K20    W     N39124867W106372395                       E0083     NAR           TREEI                    241592605
+SUSAP KASEK2CTRRBO K20    W     N37381357W108371643                       E0090     NAR           TRRBO                    241602605
+SUSAP KASEK2DASPE7 TRW33  010         0        CA                     3306        + 08238     18000                        241611608
+SUSAP KASEK2DASPE7 TRW33  020         0 E      VM                     3480                                                 241621608
+SUSAP KASEK2DASPE7 VALS   010KASE K2PA0A       IF                                             18000                        241631608
+SUSAP KASEK2DASPE7 VALS   020ALS  K2D 0VE      DF                                                                          241641608
+SUSAP KASEK2DASPE7 VBRK   010KASE K2PA0A       IF                                             18000                        241651608
+SUSAP KASEK2DASPE7 VBRK   020BRK  K2D 0VE      DF                                                                          241661608
+SUSAP KASEK2DASPE7 VDBL   010KASE K2PA0A       IF                                             18000                        241671608
+SUSAP KASEK2DASPE7 VDBL   020DBL  K2D 0VE      DF                                                                          241681608
+SUSAP KASEK2DASPE7 VDVV   010KASE K2PA0A       IF                                             18000                        241691608
+SUSAP KASEK2DASPE7 VDVV   020DVV  K2D 0VE      DF                                                                          241701608
+SUSAP KASEK2DASPE7 VEKR   010KASE K2PA0A       IF                                             18000                        241711608
+SUSAP KASEK2DASPE7 VEKR   020EKR  K2D 0VE      DF                                                                          241721608
+SUSAP KASEK2DASPE7 VFQF   010KASE K2PA0A       IF                                             18000                        241731608
+SUSAP KASEK2DASPE7 VFQF   020FQF  K2D 0VE      DF                                                                          241741608
+SUSAP KASEK2DASPE7 VHBU   010KASE K2PA0A       IF                                             18000                        241751608
+SUSAP KASEK2DASPE7 VHBU   020HBU  K2D 0VE      DF                                                                          241761608
+SUSAP KASEK2DASPE7 VJNC   010KASE K2PA0A       IF                                             18000                        241771608
+SUSAP KASEK2DASPE7 VJNC   020JNC  K2D 0VE      DF                                                                          241781608
+SUSAP KASEK2DASPE7 VMTJ   010KASE K2PA0A       IF                                             18000                        241791608
+SUSAP KASEK2DASPE7 VMTJ   020MTJ  K2D 0VE      DF                                                                          241801608
+SUSAP KASEK2DASPE7 VPUB   010KASE K2PA0A       IF                                             18000                        241811608
+SUSAP KASEK2DASPE7 VPUB   020PUB  K2D 0VE      DF                                                                          241821608
+SUSAP KASEK2DASPE7 VRIL   010KASE K2PA0A       IF                                             18000                        241831608
+SUSAP KASEK2DASPE7 VRIL   020RIL  K2D 0VE      DF                                                                          241841608
+SUSAP KASEK2DASPE7 VRLG   010KASE K2PA0A       IF                                             18000                        241851608
+SUSAP KASEK2DASPE7 VRLG   020RLG  K2D 0VE      DF                                                                          241861608
+SUSAP KASEK2DASPE7 VSXW   010KASE K2PA0A       IF                                             18000                        241871608
+SUSAP KASEK2DASPE7 VSXW   020SXW  K2D 0VE      DF                                                                          241881608
+SUSAP KASEK2DLINDZ12RW33  010         0        VA                     3430        + 09100     18000       DBL   K2D        241892405
+SUSAP KASEK2DLINDZ12RW33  020         0        VI                     2730                                                 241902405
+SUSAP KASEK2DLINDZ12RW33  030LINDZK2EA0EE      CF TDD K3      2352332430300080D   + 16000                                  241912405
+SUSAP KASEK2DLINDZ13DBL   010LINDZK2EA0E       IF                                             18000                        241922405
+SUSAP KASEK2DLINDZ13DBL   020DBL  K2D 0VE      TF                                                                          241932405
+SUSAP KASEK2DLINDZ13EKR   010LINDZK2EA0E       IF                                             18000                        241942405
+SUSAP KASEK2DLINDZ13EKR   020SLOLMK2EA0E       TF                                                                          241952405
+SUSAP KASEK2DLINDZ13EKR   030RIL  K2D 0V       TF                                                                          241962405
+SUSAP KASEK2DLINDZ13EKR   040EKR  K2D 0VE      TF                                                                          241972405
+SUSAP KASEK2DLINDZ13JNC   010LINDZK2EA0E       IF                                             18000                        241982405
+SUSAP KASEK2DLINDZ13JNC   020SLOLMK2EA0E       TF                                                                          241992405
+SUSAP KASEK2DLINDZ13JNC   030PACESK2EA0E       TF                                                                          242002405
+SUSAP KASEK2DLINDZ13JNC   040JNC  K2D 0VE      TF                                                                          242012405
+SUSAP KASEK2DLINDZ13RIL   010LINDZK2EA0E       IF                                             18000                        242022405
+SUSAP KASEK2DLINDZ13RIL   020SLOLMK2EA0E       TF                                                                          242032405
+SUSAP KASEK2DLINDZ13RIL   030RIL  K2D 0VE      TF                                                                          242042405
+SUSAP KASEK2DLINDZ13RLG   010LINDZK2EA0E       IF                                             18000                        242052405
+SUSAP KASEK2DLINDZ13RLG   020SXW  K2D 0V       TF                                                                          242062405
+SUSAP KASEK2DLINDZ13RLG   030JESIEK2EA0E       TF                                                                          242072405
+SUSAP KASEK2DLINDZ13RLG   040RLG  K2D 0VE      TF                                                                          242082405
+SUSAP KASEK2DPITKN54RW33  010BOYETK2PC0EY      DF                                 + 09400     18000210    KASE  K2PA -     242092405
+SUSAP KASEK2DPITKN54RW33  020LINDZK2EA0E       TF                                                                          242102405
+SUSAP KASEK2DPITKN54RW33  030GLENOK2EA0EE      TF                                                                          242112405
+SUSAP KASEK2DPITKN56NOVJO 010GLENOK2EA0E       IF                                             18000                        242122405
+SUSAP KASEK2DPITKN56NOVJO 020SLOLMK2EA0E       TF                                 B FL19015000                             242132405
+SUSAP KASEK2DPITKN56NOVJO 030NOVJOK2EA0EE      TF                                                                          242142405
+SUSAP KASEK2DPITKN56PACES 010GLENOK2EA0E       IF                                             18000                        242152405
+SUSAP KASEK2DPITKN56PACES 020SLOLMK2EA0E       TF                                 B FL19015000                             242162405
+SUSAP KASEK2DPITKN56PACES 030PACESK2EA0EE      TF                                                                          242172405
+SUSAP KASEK2DSARDD32RW33  010         0        VA                     3430        + 09100     18000                        242181307
+SUSAP KASEK2DSARDD32RW33  020         0        VI                     2730                                                 242191307
+SUSAP KASEK2DSARDD32RW33  030LINDZK2EA0E       CF TDD K3      2352332430000070D   + 16000                                  242201307
+SUSAP KASEK2DSARDD32RW33  040LINDZK2EA0EE  L   HA                     0642T015    + 16000                                  242211307
+SUSAP KASEK2EHAREI14CUTTZ 010CUTTZK2EA0E       IF                                 B FL260FL24018000                        242222504
+SUSAP KASEK2EHAREI14CUTTZ 020DUMBRK2EA0EE      TF                                 B FL210FL190     280                     242232504
+SUSAP KASEK2EHAREI14MMUTT 010MMUTTK2EA0E       IF                                             18000                        242242504
+SUSAP KASEK2EHAREI14MMUTT 020CUTTZK2EA0E       TF                                 B FL260FL240                             242252504
+SUSAP KASEK2EHAREI14MMUTT 030DUMBRK2EA0EE      TF                                 B FL210FL190     280                     242262504
+SUSAP KASEK2EHAREI15ALL   010DUMBRK2EA0E       IF                                 B FL210FL19018000280                     242272504
+SUSAP KASEK2EHAREI15ALL   020HAREIK2EA0E       TF                                   17000          250                     242282504
+SUSAP KASEK2EHAREI15ALL   030TREEIK2PC0E       TF                                   16000          230                     242292504
+SUSAP KASEK2EHAREI15ALL   040BIGLPK2PC0E       TF                                   15000          220                     242302504
+SUSAP KASEK2EHAREI15ALL   050RUEDIK2PC0EY      TF                                   14000          210                     242312504
+SUSAP KASEK2EHAREI15ALL   060RUEDIK2PC0EE      FM GCC K1      181230233000    D                                            242322504
+SUSAP KASEK2ELOYYD14ERRDA 010ERRDAK2PC0E       IF                                             18000                        242332504
+SUSAP KASEK2ELOYYD14ERRDA 020PRTTYK2PC0EE      TF                                                                          242342504
+SUSAP KASEK2ELOYYD14HYPPE 010HYPPEK2EA0E       IF                                             18000                        242352504
+SUSAP KASEK2ELOYYD14HYPPE 020SLAPEK2PC0E       TF                                                                          242362504
+SUSAP KASEK2ELOYYD14HYPPE 030PRTTYK2PC0EE      TF                                                                          242372504
+SUSAP KASEK2ELOYYD14LLAXX 010LLAXXK2PC0E       IF                                             18000                        242382504
+SUSAP KASEK2ELOYYD14LLAXX 020PRTTYK2PC0EE      TF                                                                          242392504
+SUSAP KASEK2ELOYYD14PEEDY 010PEEDYK2PC0E       IF                                             18000                        242402504
+SUSAP KASEK2ELOYYD14PEEDY 020PRTTYK2PC0EE      TF                                                                          242412504
+SUSAP KASEK2ELOYYD14SLAPE 010SLAPEK2PC0E       IF                                             18000                        242422504
+SUSAP KASEK2ELOYYD14SLAPE 020PRTTYK2PC0EE      TF                                                                          242432504
+SUSAP KASEK2ELOYYD14SLIPY 010SLIPYK2PC0E       IF                                             18000                        242442504
+SUSAP KASEK2ELOYYD14SLIPY 020PEEDYK2PC0E       TF                                                                          242452504
+SUSAP KASEK2ELOYYD14SLIPY 030PRTTYK2PC0EE      TF                                                                          242462504
+SUSAP KASEK2ELOYYD14TRRBO 010TRRBOK2PC0E       IF                                             18000                        242472504
+SUSAP KASEK2ELOYYD14TRRBO 020LLAXXK2PC0E       TF                                                                          242482504
+SUSAP KASEK2ELOYYD14TRRBO 030PRTTYK2PC0EE      TF                                                                          242492504
+SUSAP KASEK2ELOYYD15ALL   010PRTTYK2PC0E       IF                                             18000                        242502504
+SUSAP KASEK2ELOYYD15ALL   020BURRDK2PC0E       TF                                 B FL290FL230                             242512504
+SUSAP KASEK2ELOYYD15ALL   030DUUMBK2PC0E       TF                                                                          242522504
+SUSAP KASEK2ELOYYD15ALL   040LOYYDK2PC0E       TF                                   FL200          250                     242532504
+SUSAP KASEK2ELOYYD15ALL   050SNMASK2PC0E       TF                                 + 17000          230                     242542504
+SUSAP KASEK2ELOYYD15ALL   060BIGLPK2PC0E       TF                                   15000          220                     242552504
+SUSAP KASEK2ELOYYD15ALL   070RUEDIK2PC0EY      TF                                   14000          210                     242562504
+SUSAP KASEK2ELOYYD15ALL   080RUEDIK2PC0EE      FM GCC K1      181230233000    D                                            242572504
+SUSAP KASEK2EMMARY14DORPH 010DORPHK2EA0E       IF                                             18000                        242582504
+SUSAP KASEK2EMMARY14DORPH 020CBAASK2EA0E       TF                                                                          242592504
+SUSAP KASEK2EMMARY14DORPH 030BBEERK2EA0E       TF                                                                          242602504
+SUSAP KASEK2EMMARY14DORPH 040FLOWSK2EA0E       TF                                                                          242612504
+SUSAP KASEK2EMMARY14DORPH 050LYKKEK2EA0E       TF                                                                          242622504
+SUSAP KASEK2EMMARY14DORPH 060WIINEK2EA0E       TF                                 B FL270FL240     280                     242632504
+SUSAP KASEK2EMMARY14DORPH 070SWNCNK2EA0E       TF                                 B FL240FL200                             242642504
+SUSAP KASEK2EMMARY14DORPH 080MMARYK2EA0EE      TF                                 B FL19017000     250                     242652504
+SUSAP KASEK2EMMARY15ALL   010MMARYK2EA0E       IF                                 B FL1901700018000250                     242662504
+SUSAP KASEK2EMMARY15ALL   020WERNRK2EA0EY      TF                                   16000                                  242672504
+SUSAP KASEK2EMMARY15ALL   030WERNRK2EA0EE      FM GCC K1      181329232300    D                                            242682504
+SUSAP KASEK2FRNV-F ADBL   010DBL  K2D 0VE AR   HF                     16640080    + 13700     18000                 B PC   242692111
+SUSAP KASEK2FRNV-F R      010DBL  K2D 0V  I    IF                                 + 13700     18000                 B PC   242702111
+SUSAP KASEK2FRNV-F R      011HEPEBK2PC0E    010TF                                 + 12900                           B PC   242712111
+SUSAP KASEK2FRNV-F R      020ALLIXK2PC0E  F 010TF                                 + 12200                 MAFMU K2PCB PC   242722111
+SUSAP KASEK2FRNV-F R      030MAFMUK2PC0EY M 031TF                                   08772             -649          B PC   242732111
+SUSAP KASEK2FRNV-F R      040         0  M     CA                     1664        + 08238                           B PC   242742111
+SUSAP KASEK2FRNV-F R      050LINDZK2EA0E   R010DF                                                  190              B-PC   242752111
+SUSAP KASEK2FRNV-F R      060GLENOK2EA0EY   010TF                                 + 14000                           B PC   242762111
+SUSAP KASEK2FRNV-F R      070GLENOK2EA0EE  L   HM                     06720080    + 14000                           B PC   242772111
+SUSAP KASEK2GRW15    0080061510 N39135583W106522333         +2327107680000050100D                                          242782504
+SUSAP KASEK2GRW33    0080063310 N39125095W106515237         +2369907820100050100D                                          242792405
+SUSAP KASEK2SDBL  K2D                 0   0602001312520006015725                                                       M   242802405
+SUSAP KASEK2SKASE K2PA                0   18018015725                                                                  M   242812405
+SUSAP KASEK2SMAFMUK2PC                0   18018015725                                                                  M   242821310
+SUSAP KATWK5AATW     0     080YHN44152914W088310866W002000918         1800018000C    MNAR    APPLETON INTL                 269722112
+SUSAP KATWK5CAPESE K50    W     N44100344W088155568                       W0040     NAR           APESE                    269732605
+SUSAP KATWK5CAPIXE K50    C     N44040596W088385630                       W0036     NAR           APIXE                    269742201
+SUSAP KATWK5CARALE K50    W     N44203391W088454407                       W0036     NAR           ARALE                    269752403
+SUSAP KATWK5CASIGE K50    W     N44262508W088234257                       W0039     NAR           ASIGE                    269762403
+SUSAP KATWK5CCFDWT K50    W     N44101662W088162851                       W0039     NAR           CFDWT(CNF)               269772201
+SUSAP KATWK5CGAMIE K50    R     N44092364W088352057                       W0037     NAR           GAMIE                    269782304
+SUSAP KATWK5CHODNO K50    W     N44162512W088335451                       W0037     NAR           HODNO                    269792304
+SUSAP KATWK5CKOOKY K50    R     N44125469W088235808                       W0039     NAR           KOOKY                    269802605
+SUSAP KATWK5CSEMOE K50    W     N44210741W088272061                       W0038     NAR           SEMOE                    269812609
+SUSAP KATWK5CSOMBE K50    W     N44250360W088424084                       W0036     NAR           SOMBE                    269822201
+SUSAP KATWK5CSUDIE K50    W     N44143235W088125077                       W0040     NAR           SUDIE                    269832304
+SUSAP KATWK5CTIDME K50    W     N44291704W088315136                       W0038     NAR           TIDME                    269842609
+SUSAP KATWK5CTISIE K50    W     N44160414W088484683                       W0035     NAR           TISIE                    269852304
+SUSAP KATWK5CTOMBE K50    W     N44053444W088190012                       W0039     NAR           TOMBE                    269862304
+SUSAP KATWK5CTUCNY K50    W     N44173430W088294632                       W0038     NAR           TUCNY                    269872609
+SUSAP KATWK5CWUPON K50    W     N44233255W088153458                       W0040     NAR           WUPON                    269882609
+SUSAP KATWK5CWUTON K50    W     N44092938W088351678                       W0037     NAR           WUTON                    269892304
+SUSAP KATWK5CZOGLO K50    W     N44175353W088380607                       W0037     NAR           ZOGLO                    269902403
+SUSAP KATWK5CZUMUG K50    W     N44124533W088233183                       W0039     NAR           ZUMUG                    269912605
+SUSAP KATWK5FI03   AGRB   010GRB  K5D 0V       IF                                             18000                 0 NS   269921209
+SUSAP KATWK5FI03   AGRB   020APIXEK5PC0EY      TF                                 + 02900                           0 NS   269931806
+SUSAP KATWK5FI03   AGRB   030APIXEK5PC0EE AR   HF IATWK5      208101360281T010PI  + 02900                           0 NS   269941806
+SUSAP KATWK5FI03   AOSH   010OSH  K5D 0V  A    FC OSH K5      0000000031730042D   + 02900     18000                 0 NS   269952313
+SUSAP KATWK5FI03   AOSH   020APIXEK5PC0EE B    CF IATWK5      2081013631730020PI  + 02900                           0 NS   269962313
+SUSAP KATWK5FI03   I      010APIXEK5PC0E  I    IF IATWK5      20810136        PI  J 029000290018000                 0 NS   269971806
+SUSAP KATWK5FI03   I      020GAMIEK5PC0E  F    CF IATWK5      2081007702800059PI  H 0290002900            OSH   K5D 0 NS   269982105
+SUSAP KATWK5FI03   I      030RW03 K5PG0GY M    CF IATWK5      2081001502800062PI    00935             -300          0 NS   269991806
+SUSAP KATWK5FI03   I      040         0  M     CA                     0281        + 02000                           0 NS   270001806
+SUSAP KATWK5FI03   I      050         0        VI                     3100                                          0 NS   270012313
+SUSAP KATWK5FI03   I      060BECKYK5EA0EY      CF OSH K5      3550033835500170D   + 03000                           0 NS   270021806
+SUSAP KATWK5FI03   I      070BECKYK5EA0EE  R   HM                     3550T010    + 03000                           0 NS   270031806
+SUSAP KATWK5FI30   AGRB   010GRB  K5D 0V       IF                                             18000                 0 NS   270041704
+SUSAP KATWK5FI30   AGRB   020KOOKYK5PC0E       TF                                 + 02900                           0 NS   270051704
+SUSAP KATWK5FI30   AGRB   030KOOKYK5PC0EE AL   PI IAQZK5      1181006516310100PI  + 02900                           0 NS   270062313
+SUSAP KATWK5FI30   AOSH   010OSH  K5D 0V       IF                                             18000                 0 NS   270071704
+SUSAP KATWK5FI30   AOSH   020KOOKYK5PC0E       TF                                 + 02900                           0 NS   270081704
+SUSAP KATWK5FI30   AOSH   030KOOKYK5PC0EE AL   PI IAQZK5      1181006516310100PI  + 02900                           0 NS   270092313
+SUSAP KATWK5FI30   I      010CFDWTK5PC0E  I    IF IAQZK5      11800125        PI  J 029000270018000                 0 NS   270101903
+SUSAP KATWK5FI30   I      020KOOKYK5PC0E  F    CF IAQZK5      1181006529800060PI  H 0270002599        -300AQ    K5PN0 NS   270111903
+SUSAP KATWK5FI30   I      030RW30 K5PG0GY M    CF IAQZK5      1181001329800052PI    00922             -300          0 NS   270121704
+SUSAP KATWK5FI30   I      040         0  M     CA                     2981        + 02700                           0 NS   270131903
+SUSAP KATWK5FI30   I      050AQ   K5PN0NY  R   DF                                 + 02900                           0 NS   270141704
+SUSAP KATWK5FI30   I      060AQ   K5PN0NE  R   HM                     2981T010    + 02900                           0 NS   270151704
+SUSAP KATWK5FL03   AGRB   010GRB  K5D 0V       IF                                             18000                 0 NS   270161209
+SUSAP KATWK5FL03   AGRB   020APIXEK5PC0EY      TF                                 + 02900                           0 NS   270171806
+SUSAP KATWK5FL03   AGRB   030APIXEK5PC0EE AR   HF IATWK5      208101360281T010PI  + 02900                           0 NS   270181806
+SUSAP KATWK5FL03   AOSH   010OSH  K5D 0V  A    FC OSH K5      0000000031730042D   + 02900     18000                 0 NS   270192313
+SUSAP KATWK5FL03   AOSH   020APIXEK5PC0EE B    CF IATWK5      2081013631730020PI  + 02900                           0 NS   270202313
+SUSAP KATWK5FL03   L      010APIXEK5PC0E  I    IF IATWK5      20810136        PI  + 02900     18000                 0 NS   270211806
+SUSAP KATWK5FL03   L      020GAMIEK5PC0E  F    CF IATWK5      2081007702800059PI  + 02900                 OSH   K5D 0 NS   270221806
+SUSAP KATWK5FL03   L      030RW03 K5PG0GY M    CF IATWK5      2081001502800062PI    00935             -301          0 NS   270231806
+SUSAP KATWK5FL03   L      040         0  M     CA                     0281        + 02000                           0 NS   270241806
+SUSAP KATWK5FL03   L      050         0        VI                     3100                                          0 NS   270252313
+SUSAP KATWK5FL03   L      060BECKYK5EA0EY      CF OSH K5      3550033835500170D   + 03000                           0 NS   270261806
+SUSAP KATWK5FL03   L      070BECKYK5EA0EE  R   HM                     3550T010    + 03000                           0 NS   270271806
+SUSAP KATWK5FL30   AGRB   010GRB  K5D 0V       IF                                             18000                 0 NS   270281704
+SUSAP KATWK5FL30   AGRB   020KOOKYK5PC0E       TF                                 + 02900                           0 NS   270291704
+SUSAP KATWK5FL30   AGRB   030KOOKYK5PC0EE AL   PI IAQZK5      1181006516310100PI  + 02900                           0 NS   270302313
+SUSAP KATWK5FL30   AOSH   010OSH  K5D 0V       IF                                             18000                 0 NS   270311704
+SUSAP KATWK5FL30   AOSH   020KOOKYK5PC0E       TF                                 + 02900                           0 NS   270321704
+SUSAP KATWK5FL30   AOSH   030KOOKYK5PC0EE AL   PI IAQZK5      1181006516310100PI  + 02900                           0 NS   270332313
+SUSAP KATWK5FL30   L      010CFDWTK5PC0E  I    IF IAQZK5      11800125        PI  + 02900     18000                 0 NS   270341903
+SUSAP KATWK5FL30   L      020KOOKYK5PC0E  F    CF IAQZK5      1181006529800060PI  + 02700                 AQ    K5PN0 NS   270351704
+SUSAP KATWK5FL30   L      030RW30 K5PG0GY M    CF IAQZK5      1181001329800052PI    00922             -323          0 NS   270361704
+SUSAP KATWK5FL30   L      040         0  M     CA                     2981        + 02700                           0 NS   270371903
+SUSAP KATWK5FL30   L      050AQ   K5PN0NY  R   DF                                 + 02900                           0 NS   270381704
+SUSAP KATWK5FL30   L      060AQ   K5PN0NE  R   HM                     2981T010    + 02900                           0 NS   270391704
+SUSAP KATWK5FR03   AAPIXE 010APIXEK5PC0EE AR   HF                     02800040    + 02900     18000                 A JS   270401310
+SUSAP KATWK5FR03   ALIMME 010LIMMEK5EA0E  A    IF                                             18000                 A JS   270410804
+SUSAP KATWK5FR03   ALIMME 020APIXEK5PC0EE B 010TF                                 + 02900                           A JS   270422213
+SUSAP KATWK5FR03   AOSH   010OSH  K5D 0V  A    IF                                             18000                 A JS   270430804
+SUSAP KATWK5FR03   AOSH   020APIXEK5PC0EE B 010TF                                 + 02900                           A JS   270442213
+SUSAP KATWK5FR03   R      010APIXEK5PC0E  I    IF                                 + 02900     18000                 A JS   270451310
+SUSAP KATWK5FR03   R      020WUTONK5PC1E  F 010TF                                 + 02900                 RW03  K5PGA JS   270462213
+SUSAP KATWK5FR03   R      020WUTONK5PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   270471310
+SUSAP KATWK5FR03   R      030RW03 K5PG0GY M 031TF                                   00935             -300          A JS   270482213
+SUSAP KATWK5FR03   R      040         0  M     CA                     0281        + 01138                           A JS   270490804
+SUSAP KATWK5FR03   R      050ASIGEK5PC0EY   010DF                                 + 02700                           A JS   270502213
+SUSAP KATWK5FR03   R      060ASIGEK5PC0EE  R   HM                     20820050    + 02700                           A JS   270511310
+SUSAP KATWK5FR12   AARALE 010ARALEK5PC0EE AR   HF                     11800040    + 02600     18000                 A JS   270521310
+SUSAP KATWK5FR12   AGRB   010GRB  K5D 0V       IF                                             18000                 A JS   270531002
+SUSAP KATWK5FR12   AGRB   020SOMBEK5PC0E  A 010TF                                 + 02600                           A JS   270542213
+SUSAP KATWK5FR12   AGRB   030ARALEK5PC0EE B 010TF                                 + 02600                           A JS   270552213
+SUSAP KATWK5FR12   AOSH   010OSH  K5D 0V       IF                                             18000                 A JS   270561002
+SUSAP KATWK5FR12   AOSH   020TISIEK5PC0E  A 010TF                                 + 02600                           A JS   270572213
+SUSAP KATWK5FR12   AOSH   030ARALEK5PC0EE B 010TF                                 + 02600                           A JS   270582213
+SUSAP KATWK5FR12   R      010ARALEK5PC0E  I    IF                                 + 02600     18000                 A JS   270591310
+SUSAP KATWK5FR12   R      020ZOGLOK5PC1E  F 010TF                                 + 02600                 RW12  K5PGA JS   270602213
+SUSAP KATWK5FR12   R      020ZOGLOK5PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   270611310
+SUSAP KATWK5FR12   R      021HODNOK5PC0E S  031TF                                 V 0150001509        -300          A JS   270622512
+SUSAP KATWK5FR12   R      030RW12 K5PG0GY M 031TF                                   00968             -300          A JS   270632213
+SUSAP KATWK5FR12   R      040         0  M     CA                     1181        + 01118                           A JS   270641006
+SUSAP KATWK5FR12   R      050APESEK5PC0EY   010DF                                 + 02700                           A JS   270651310
+SUSAP KATWK5FR12   R      060APESEK5PC0EE  R   HM                     29830040    + 02700                           A JS   270662213
+SUSAP KATWK5FR21   AASIGE 010ASIGEK5PC0EE AR   HF                     20820040    + 02700     18000                 A JS   270672213
+SUSAP KATWK5FR21   ARABEE 010RABEEK5EA0E       IF                                             18000                 A JS   270681006
+SUSAP KATWK5FR21   ARABEE 020WUPONK5PC0E  A 010TF                                 + 03100                           A JS   270692008
+SUSAP KATWK5FR21   ARABEE 030ASIGEK5PC0EE B 010TF                                 + 02700                           A JS   270702008
+SUSAP KATWK5FR21   ATIDME 010TIDMEK5PC0E  A    IF                                             18000                 A JS   270712213
+SUSAP KATWK5FR21   ATIDME 020ASIGEK5PC0EE B 010TF                                 + 02700                           A JS   270722213
+SUSAP KATWK5FR21   R      010ASIGEK5PC0E  I    IF                                 + 02700     18000                 A JS   270731310
+SUSAP KATWK5FR21   R      020SEMOEK5PC1E  F 010TF                                 + 02700                 RW21  K5PGA JS   270742008
+SUSAP KATWK5FR21   R      020SEMOEK5PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   270751310
+SUSAP KATWK5FR21   R      021TUCNYK5PC0E S  031TF                                 V 0144001440        -300          A JS   270762008
+SUSAP KATWK5FR21   R      030RW21 K5PG0GY M 031TF                                   00924             -300          A JS   270772609
+SUSAP KATWK5FR21   R      040         0  M     CA                     2082        + 01129                           A JS   270781006
+SUSAP KATWK5FR21   R      050APIXEK5PC0EY   010DF                                 + 02900                           A JS   270791310
+SUSAP KATWK5FR21   R      060APIXEK5PC0EE  R   HM                     02800040    + 02900                           A JS   270802008
+SUSAP KATWK5FR30   AAPESE 010APESEK5PC0EE AR   HF                     29830040    + 02700     18000                 A JS   270811310
+SUSAP KATWK5FR30   AGRB   010GRB  K5D 0V       IF                                             18000                 A JS   270821002
+SUSAP KATWK5FR30   AGRB   020SUDIEK5PC0E  A 020TF                                 + 02700                           A JS   270832213
+SUSAP KATWK5FR30   AGRB   030APESEK5PC0EE B 010TF                                 + 02700                           A JS   270842213
+SUSAP KATWK5FR30   AOSH   010OSH  K5D 0V       IF                                             18000                 A JS   270851002
+SUSAP KATWK5FR30   AOSH   020TOMBEK5PC0E  A 020TF                                 + 02700                           A JS   270862213
+SUSAP KATWK5FR30   AOSH   030APESEK5PC0EE B 010TF                                 + 02700                           A JS   270872213
+SUSAP KATWK5FR30   R      010APESEK5PC0E  I    IF                                 + 02700     18000                 A JS   270881310
+SUSAP KATWK5FR30   R      020ZUMUGK5PC1E  F 010TF                                 + 02700                 RW30  K5PGA JS   270892213
+SUSAP KATWK5FR30   R      020ZUMUGK5PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   270901310
+SUSAP KATWK5FR30   R      030RW30 K5PG0GY M 031TF                                   00908             -300          A JS   270912213
+SUSAP KATWK5FR30   R      040         0  M     CA                     2982        + 01075                           A JS   270921006
+SUSAP KATWK5FR30   R      050ARALEK5PC0EY   010DF                                 + 02600                           A JS   270931310
+SUSAP KATWK5FR30   R      060ARALEK5PC0EE  R   HM                     11800040    + 02600                           A JS   270941806
+SUSAP KATWK5GRW03    0080030280 N44145612W088313426         +0234200888000047150IIATW1                                     270952112
+SUSAP KATWK5GRW12    0065021180 N44154023W088314704         +0243400918000050150R                                          270962512
+SUSAP KATWK5GRW21    0080032080 N44160708W088304586         +0231200878000047150R                                          270972609
+SUSAP KATWK5GRW30    0065022980 N44151196W088302683         +0225300858000064150IIAQZ1                                     270982112
+SUSAP KATWK5IIAQZ1   010970RW30 N44154635W0883204432981N44151273W0883041501409 09930507300W00206400859                     270992313
+SUSAP KATWK5IIATW1   010910RW03 N44161636W0883039530281N44150721W0883134501047 10000443300W00204700886                     271002313
+SUSAP KATWK5PR03   RW03 001 0000W03A0N4414561500W08831342500+023420300N4416075400W08830455300106750016000470F400500D1AAF1CD271010804
+SUSAP KATWK5PR03   RW03 002E      +02706+02706LPV       56223                                                              271022213
+SUSAP KATWK5PR12   RW12 001 0000W12A0N4415402255W08831470380+024340300N4415009960W08829557255106750768000500F400350AF10A704271032512
+SUSAP KATWK5PR12   RW12 002E      +02798+02798LPV       82716                                                              271042512
+SUSAP KATWK5PR21   RW21 001 0000W21A0N4416070810W08830458615+023120300N4414470740W08831404300106750312000465F400500414A285A271052609
+SUSAP KATWK5PR21   RW21 002E      +02676+02676LPV       93517                                                              271062213
+SUSAP KATWK5PR30   RW30 001 0000W30A0N4415119640W08830268345+022530300N4415511900W08832181600106750768000500F40035089BF45D6271071806
+SUSAP KATWK5PR30   RW30 002E      +02616+02616LPV       42517                                                              271081006
+SUSAP KATWK5SAQ   K5PN                0   1802700312527018002625                                                       M   271091704
+SUSAP KATWK5SOSH  K5D                 0   18018002725                                                                  M   271101806
+SUSAP KATWK5SRW03 K5PG                0   18018003125                                                                  M   271110804
+SUSAP KATWK5SRW12 K5PG                0   18018003125                                                                  M   271121002
+SUSAP KATWK5SRW21 K5PG                0   18018003125                                                                  M   271131006
+SUSAP KATWK5SRW30 K5PG                0   18018003125                                                                  M   271141002
+SUSAP KBILK1ABIL     0     105YHN45482826W108323676E010003662         1800018000C    MNAR    BILLINGS LOGAN INTL           340391802
+SUSAP KBILK1CBBCAT K10    W     N45530381W108253112                       E0100     NAR           BBCAT                    340402605
+SUSAP KBILK1CBEARE K10    W     N45512264W108560302                       E0102     NAR           BEARE                    340412605
+SUSAP KBILK1CBGHRN K10    W     N45142097W107510748                       E0096     NAR           BGHRN                    340422605
+SUSAP KBILK1CBYRCH K10    W     N45530908W111013733                       E0112     NAR           BYRCH                    340432605
+SUSAP KBILK1CCAPTU K10    W     N45475542W108404367                       E0101     NAR           CAPTU                    340442605
+SUSAP KBILK1CCFDSS K10    A     N45491329W108231946                       E0099     NAR           CFDSS(CNF)               340452605
+SUSAP KBILK1CCRAZI K10    W     N46114583W109440399                       E0106     NAR           CRAZI                    340462605
+SUSAP KBILK1CCUBEK K10    W     N45520118W108214440                       E0099     NAR           CUBEK                    340472605
+SUSAP KBILK1CCUSGA K10    W     N44453650W107174124                       E0093     NAR           CUSGA                    340482504
+SUSAP KBILK1CDEHLR K10    W     N45442849W108405186                       E0101     NAR           DEHLR                    340492605
+SUSAP KBILK1CDOPIC K10    W     N45401666W108182147                       E0099     NAR           DOPIC                    340502605
+SUSAP KBILK1CEDYTH K10    W     N46553040W110335644                       E0111     NAR           EDYTH                    340512605
+SUSAP KBILK1CFASOK K10    W     N45490522W108245634                       E0100     NAR           FASOK                    340522504
+SUSAP KBILK1CFSYTH K10    W     N46031899W107310923                       E0095     NAR           FSYTH                    340532605
+SUSAP KBILK1CGRYNT K10    W     N45290734W108544851                       E0102     NAR           GRYNT                    340542605
+SUSAP KBILK1CGRYZZ K10    W     N45375119W108231106                       E0099     NAR           GRYZZ                    340552605
+SUSAP KBILK1CHEXOS K10    C     N45504158W108401420                       E0101     NAR           HEXOS                    340562605
+SUSAP KBILK1CHRDIN K10    W     N45411378W108152411                       E0099     NAR           HRDIN                    340572605
+SUSAP KBILK1CHYTES K10    W     N45524890W108243975                       E0100     NAR           HYTES                    340582605
+SUSAP KBILK1CIZUFE K10    W     N45412547W108295917                       E0100     NAR           IZUFE                    340592605
+SUSAP KBILK1CJEKUG K10    W     N44182244W109454317                       E0104     NAR           JEKUG                    340602605
+SUSAP KBILK1CKROWE K10    W     N45321609W108120683                       E0098     NAR           KROWE                    340612605
+SUSAP KBILK1CKUSTR K10    W     N45563894W108012672                       E0098     NAR           KUSTR                    340622605
+SUSAP KBILK1CLATDI K10    R     N45480207W108310023                       E0100     NAR           LATDI                    340632605
+SUSAP KBILK1CLOKOW K10    W     N46281139W110571546                       E0112     NAR           LOKOW                    340642605
+SUSAP KBILK1CLRSUN K10    W     N45561939W108562005                       E0102     NAR           LRSUN                    340652605
+SUSAP KBILK1CLTTLE K10    W     N45183707W107560586                       E0096     NAR           LTTLE                    340662605
+SUSAP KBILK1CMUMEE K10    W     N45494099W108163428                       E0099     NAR           MUMEE                    340672605
+SUSAP KBILK1CMUSTY K10    R     N45472721W108231571                       E0099     NAR           MUSTY                    340682605
+SUSAP KBILK1COLOLE K10    W     N45480185W108391946                       E0101     NAR           OLOLE                    340692605
+SUSAP KBILK1CPICTO K10    C     N45462567W108245539                       E0099     NAR           PICTO                    340702605
+SUSAP KBILK1CPILLR K10    W     N45454196W108131846                       E0098     NAR           PILLR                    340712605
+SUSAP KBILK1CPOXRI K10    W     N45462121W108243974                       E0099     NAR           POXRI                    340722605
+SUSAP KBILK1CSUDSE K10    R     N45375984W108201621                       E0099     NAR           SUDSE                    340732605
+SUSAP KBILK1CSUTLE K10    R     N45434178W108151273                       E0099     NAR           SUTLE                    340742605
+SUSAP KBILK1CTOLNE K10    W     N45481438W108362935                       E0100     NAR           TOLNE                    340752605
+SUSAP KBILK1CTYMBR K10    W     N46035382W110172406                       E0109     NAR           TYMBR                    340762605
+SUSAP KBILK1CWIBON K10    C     N45525396W108481324                       E0102     NAR           WIBON                    340772605
+SUSAP KBILK1CWYLED K10    R     N45474712W108274026                       E0100     NAR           WYLED                    340782605
+SUSAP KBILK1CYEGUL K10    R     N45464821W108144431                       E0099     NAR           YEGUL                    340792605
+SUSAP KBILK1CYICUN K10    C     N45471621W108275625                       E0100     NAR           YICUN                    340802605
+SUSAP KBILK1CYIGUD K10    C     N45450982W108202542                       E0099     NAR           YIGUD                    340812605
+SUSAP KBILK1CYLSTN K10    W     N45070575W109105633                       E0102     NAR           YLSTN                    340822605
+SUSAP KBILK1CYURUB K10    W     N45471720W108491363                       E0101     NAR           YURUB                    340832605
+SUSAP KBILK1CYUTUR K10    W     N45524269W108054243                       E0098     NAR           YUTUR                    340842605
+SUSAP KBILK1CZOBUM K10    C     N45493681W108362070                       E0100     NAR           ZOBUM                    340852605
+SUSAP KBILK1EBGHRN34CUSGA 010CUSGAK1PC0E       IF                                 + 15000     18000                        340861810
+SUSAP KBILK1EBGHRN34CUSGA 020BGHRNK1PC0EE      TF                                 + 15000          270                     340872102
+SUSAP KBILK1EBGHRN35      010BGHRNK1PC0E       IF                                 + 15000     18000270                     340882102
+SUSAP KBILK1EBGHRN35      020LTTLEK1PC0E       TF                                 + 13500                                  340891810
+SUSAP KBILK1EBGHRN35      030KROWEK1PC0EE      TF                                 + 09000          250               -     340901810
+SUSAP KBILK1EBGHRN36RW10L 010KROWEK1PC0E       IF                                 + 09000     18000250               -     340911810
+SUSAP KBILK1EBGHRN36RW10L 020IZUFEK1PC0E       TF                                 + 08000          220               -     340921810
+SUSAP KBILK1EBGHRN36RW10L 030DEHLRK1PC0EY      TF                                   06200          210                     340931810
+SUSAP KBILK1EBGHRN36RW10L 040KBIL K1PA0AE      VM                     2800                                                 340941810
+SUSAP KBILK1EBGHRN36RW28R 010KROWEK1PC0E       IF                                 + 09000     18000250               -     340951810
+SUSAP KBILK1EBGHRN36RW28R 020HRDINK1PC0EY      TF                                   06700          230               -     340961810
+SUSAP KBILK1EBGHRN36RW28R 030KBIL K1PA0AE      VM                     3080                                                 340971810
+SUSAP KBILK1ECRAZI44BYRCH 010BYRCHK1PC0E       IF                                             18000                        340982304
+SUSAP KBILK1ECRAZI44BYRCH 020TYMBRK1PC0E       TF                                 + 17000                                  340992304
+SUSAP KBILK1ECRAZI44BYRCH 030CRAZIK1PC0EE      TF                                 + 16000          270               -     341002304
+SUSAP KBILK1ECRAZI44EDYTH 010EDYTHK1PC0E       IF                                             18000                        341012304
+SUSAP KBILK1ECRAZI44EDYTH 020CRAZIK1PC0EE      TF                                 + 16000          270               -     341022304
+SUSAP KBILK1ECRAZI44LOKOW 010LOKOWK1PC0E       IF                                             18000                        341032304
+SUSAP KBILK1ECRAZI44LOKOW 020CRAZIK1PC0EE      TF                                 + 16000          270               -     341042304
+SUSAP KBILK1ECRAZI46RW10L 010CRAZIK1PC0E       IF                                 + 16000     18000270               -     341052304
+SUSAP KBILK1ECRAZI46RW10L 020LRSUNK1PC0EE      TF                                   08000          230                     341062304
+SUSAP KBILK1ECRAZI46RW28R 010CRAZIK1PC0E       IF                                 + 16000     18000270               -     341072304
+SUSAP KBILK1ECRAZI46RW28R 020BBCATK1PC0EY      TF                                   08000          210                     341082304
+SUSAP KBILK1ECRAZI46RW28R 030KBIL K1PA0AE      VM                     1020                                                 341092304
+SUSAP KBILK1EKUSTR34CONUK 010CONUKK1EA0E       IF                                 + 17000     18000                        341101810
+SUSAP KBILK1EKUSTR34CONUK 020FSYTHK1PC0EE      TF                                 + 15000                                  341112102
+SUSAP KBILK1EKUSTR35      010FSYTHK1PC0E       IF                                 + 15000     18000                        341122102
+SUSAP KBILK1EKUSTR35      020KUSTRK1PC0EE      TF                                 + 10000          250               -     341131810
+SUSAP KBILK1EKUSTR36RW10L 010KUSTRK1PC0E       IF                                 + 10000     18000250               -     341141810
+SUSAP KBILK1EKUSTR36RW10L 020HYTESK1PC0EY      TF                                   08000          230               -     341151810
+SUSAP KBILK1EKUSTR36RW10L 030KBIL K1PA0AE      VM                     2800                                                 341161810
+SUSAP KBILK1EKUSTR36RW28R 010KUSTRK1PC0E       IF                                 + 10000     18000250               -     341171810
+SUSAP KBILK1EKUSTR36RW28R 020YUTURK1PC0E       TF                                                                          341181810
+SUSAP KBILK1EKUSTR36RW28R 030PILLRK1PC0EY      TF                                   06300          230                     341191810
+SUSAP KBILK1EKUSTR36RW28R 040KBIL K1PA0AE      VM                     2540                                                 341201810
+SUSAP KBILK1EYLSTN34JEKUG 010JEKUGK1PC0E       IF                                 + 15000     18000                        341211810
+SUSAP KBILK1EYLSTN34JEKUG 020YLSTNK1PC0EE      TF                                 + 15000                                  341221810
+SUSAP KBILK1EYLSTN35      010YLSTNK1PC0E       IF                                 + 15000     18000                        341231810
+SUSAP KBILK1EYLSTN35      020GRYNTK1PC0EE      TF                                 + 11000          250               -     341241810
+SUSAP KBILK1EYLSTN36RW10L 010GRYNTK1PC0E       IF                                 + 11000     18000250               -     341251810
+SUSAP KBILK1EYLSTN36RW10L 020BEAREK1PC0EE      TF                                   08000          210               -     341261810
+SUSAP KBILK1EYLSTN36RW28R 010GRYNTK1PC0E       IF                                 + 11000     18000250               -     341271810
+SUSAP KBILK1EYLSTN36RW28R 020GRYZZK1PC0EY      TF                                   09000          220               -     341281810
+SUSAP KBILK1EYLSTN36RW28R 030KBIL K1PA0AE      VM                     0440                                                 341291810
+SUSAP KBILK1FD28R  ABIL   010BIL  K1D 0V       IF                                             18000                 0  S   341301702
+SUSAP KBILK1FD28R  ABIL   020MUSTYK1PC0E       TF                                 + 06000                           0  S   341311702
+SUSAP KBILK1FD28R  ABIL   030MUSTYK1PC0EE AR   PI BIL K1      0820010003700100D   + 05700                           0  S   341321702
+SUSAP KBILK1FD28R  ANELWN 010NELWNK1EA0E  A    IF                                             18000                 0  S   341332503
+SUSAP KBILK1FD28R  ANELWN 020SUDSEK1PC0E   L   AF BIL K1      117001601602    D   + 06400                           0  S   341341702
+SUSAP KBILK1FD28R  ANELWN 030YEGULK1PC0EE BL   AF BIL K1      082001601170    D   + 05700                           0  S   341351702
+SUSAP KBILK1FD28R  APOCOV 010POCOVK1EA0E  A    IF                                             18000                 0  S   341362503
+SUSAP KBILK1FD28R  APOCOV 020YEGULK1PC0EE BR   AF BIL K1      082001603330    D   + 05700                           0  S   341371702
+SUSAP KBILK1FD28R  D      010YEGULK1PC0E  I    IF BIL K1      08200160        D   + 05700     18000                 0  S   341381702
+SUSAP KBILK1FD28R  D      020MUSTYK1PC0E  F    CF BIL K1      0820010026200060D   + 05200                 BIL   K1D 0  S   341391702
+SUSAP KBILK1FD28R  D      021WYLEDK1PC0E S     CF BIL K1      0820006926200031D   + 04260             -288          0  S   341402503
+SUSAP KBILK1FD28R  D      030LATDIK1PC0EY M    CF BIL K1      0820004626200024D     03544             -288          0  S   341412503
+SUSAP KBILK1FD28R  D      040BIL  K1D 0VYM     DF                                 + 06000                           0  S   341421702
+SUSAP KBILK1FD28R  D      050BIL  K1D 0VE  R   HM                     0720T010    + 06000                           0  S   341431702
+SUSAP KBILK1FH28RZ ABBCAT 010BBCATK1PC0E  B    IF                                   08000     18000210              A-FS   341441802
+SUSAP KBILK1FH28RZ ABBCAT 020CUBEKK1PC0E    010TF                                 + 07400                           A FS   341451802
+SUSAP KBILK1FH28RZ ABBCAT 030PICTOK1PC0EE  R010RF       0030101018    28180095    + 05000                 CFDSS K1PCA FS   341462106
+SUSAP KBILK1FH28RZ AGRYZZ 010GRYZZK1PC0E  A    IF                                   09000     18000220              A-FS   341471802
+SUSAP KBILK1FH28RZ AGRYZZ 020DOPICK1PC0E    010TF                                 + 07600                           A FS   341481802
+SUSAP KBILK1FH28RZ AGRYZZ 030YIGUDK1PC0E  B 010TF                                 + 06000                           A FS   341491802
+SUSAP KBILK1FH28RZ AGRYZZ 040PICTOK1PC0EE   010TF                                 + 05000                           A FS   341501802
+SUSAP KBILK1FH28RZ AHRDIN 010HRDINK1PC0E  A    IF                                   06700     18000230              A-FS   341511802
+SUSAP KBILK1FH28RZ AHRDIN 020YIGUDK1PC0E  B 010TF                                 + 06000                           A FS   341521802
+SUSAP KBILK1FH28RZ AHRDIN 030PICTOK1PC0EE   010TF                                 + 05000                           A FS   341531802
+SUSAP KBILK1FH28RZ APILLR 010PILLRK1PC0E  A    IF                                   06300     18000230              A-FS   341541802
+SUSAP KBILK1FH28RZ APILLR 020YIGUDK1PC0E  B 010TF                                 + 06000                           A FS   341551802
+SUSAP KBILK1FH28RZ APILLR 030PICTOK1PC0EE   010TF                                 + 05000                           A FS   341561802
+SUSAP KBILK1FH28RZ H      020PICTOK1PC1E  F    IF                                 + 05000     18000       RW28R K1PGA FS   341571802
+SUSAP KBILK1FH28RZ H      020PICTOK1PC2W                                                A031                          FS   341581802
+SUSAP KBILK1FH28RZ H      030RW28RK1PG0GY M 031TF                                   03544             -300          A FS   341591802
+SUSAP KBILK1FH28RZ H      040WIBONK1PC0EYM  010TF                                 + 05900                           A FS   341601505
+SUSAP KBILK1FH28RZ H      050WIBONK1PC0EE  R   HM                     10150050    + 05900                           A FS   341611802
+SUSAP KBILK1FI10LY ABEARE 010BEAREK1PC0E  A    IF                                   08000     18000210              0-PS   341621802
+SUSAP KBILK1FI10LY ABEARE 020WIBONK1PC0EE B 010TF IBILK1      28170132        PI  + 06000                           0 PS   341632207
+SUSAP KBILK1FI10LY ABIL   010BIL  K1D 0V       IF                                             18000                 0 DS   341641802
+SUSAP KBILK1FI10LY ABIL   020HEXOSK1PC0E       TF                                 + 06200                           0 DS   341651802
+SUSAP KBILK1FI10LY ABIL   030HEXOSK1PC0EE AR   PI IBILK1      2817007223670100PI  + 05800                           0 DS   341661802
+SUSAP KBILK1FI10LY ALRSUN 010LRSUNK1PC0E  A    IF                                   08000     18000230              0-PS   341671802
+SUSAP KBILK1FI10LY ALRSUN 020WIBONK1PC0EE B 010TF IBILK1      28170132        PI  + 06000                           0 PS   341682207
+SUSAP KBILK1FI10LY I      010WIBONK1PC0E  I    IF IBILK1      28170132        PI  J 060000530018000                 0 DS   341691802
+SUSAP KBILK1FI10LY I      020HEXOSK1PC0E  F    CF IBILK1      2817007210200060PI  H 0530005300            BIL   K1D 0 DS   341702105
+SUSAP KBILK1FI10LY I      030RW10LK1PG0GY M    CF IBILK1      2817002010200052PI    03635             -300          0 DS   341711802
+SUSAP KBILK1FI10LY I      040         0  M     CA                     1017        + 04500                           0 DS   341721802
+SUSAP KBILK1FI10LY I      050BIL  K1D 0VY  R   CFYBIL K1      0000000030200060D   + 06000                           0 DS   341732207
+SUSAP KBILK1FI10LY I      060BIL  K1D 0VE  R   HM                     3030T010    + 06000                           0 DS   341741802
+SUSAP KBILK1FI28R  AGRYZZ 010GRYZZK1PC0E  A    IF                                   09000     18000220              0-PS   341751802
+SUSAP KBILK1FI28R  AGRYZZ 020DOPICK1PC0E    010TF                                 + 07000                           0 PS   341761802
+SUSAP KBILK1FI28R  AGRYZZ 030YIGUDK1PC0EE B 010TF IBMOK1      10180099        PI  + 06000                           0 PS   341772207
+SUSAP KBILK1FI28R  AHRDIN 010HRDINK1PC0E  A    IF                                   06700     18000230              0-PS   341781802
+SUSAP KBILK1FI28R  AHRDIN 020YIGUDK1PC0EE B 010TF IBMOK1      10180099        PI  + 06000                           0 PS   341792207
+SUSAP KBILK1FI28R  APILLR 010PILLRK1PC0E  A    IF                                   06300     18000230              0-PS   341801802
+SUSAP KBILK1FI28R  APILLR 020YIGUDK1PC0EE B 010TF IBMOK1      10180099        PI  + 06000                           0 PS   341812207
+SUSAP KBILK1FI28R  ASUTLE 010SUTLEK1PC0E  A    IF                                   06000     18000                 0 DS   341821802
+SUSAP KBILK1FI28R  ASUTLE 020YIGUDK1PC0EE B    CF IBMOK1      1018009928180039PI  + 06000                           0 DS   341831802
+SUSAP KBILK1FI28R  I      010YIGUDK1PC0E  I    IF IBMOK1      10180099        PI  J 060000500018000                 0 DS   341841802
+SUSAP KBILK1FI28R  I      020PICTOK1PC0E  F    CF IBMOK1      1018006528200034PI  H 0500005000            BIL   K1D 0 DS   341852105
+SUSAP KBILK1FI28R  I      030RW28RK1PG0GY M    CF IBMOK1      1017001928200046PI    03544             -300          0 DS   341861802
+SUSAP KBILK1FI28R  I      040         0  M     CA                     2818        + 04000                           0 DS   341871802
+SUSAP KBILK1FI28R  I      050BIL  K1D 0VY  L   DF                                 + 06000                           0 DS   341881802
+SUSAP KBILK1FI28R  I      060BIL  K1D 0VE  R   HM                     0720T010    + 06000                           0 DS   341891802
+SUSAP KBILK1FL10LY ABEARE 010BEAREK1PC0E  A    IF                                   08000     18000210              0-PS   341901802
+SUSAP KBILK1FL10LY ABEARE 020WIBONK1PC0EE B 010TF IBILK1      28170132        PI  + 06000                           0 PS   341912207
+SUSAP KBILK1FL10LY ABIL   010BIL  K1D 0V       IF                                             18000                 0 DS   341921802
+SUSAP KBILK1FL10LY ABIL   020HEXOSK1PC0E       TF                                 + 06200                           0 DS   341931802
+SUSAP KBILK1FL10LY ABIL   030HEXOSK1PC0EE AR   PI IBILK1      2817007223670100PI  + 05800                           0 DS   341941802
+SUSAP KBILK1FL10LY ALRSUN 010LRSUNK1PC0E  A    IF                                   08000     18000230              0-PS   341951802
+SUSAP KBILK1FL10LY ALRSUN 020WIBONK1PC0EE B 010TF IBILK1      28170132        PI  + 06000                           0 PS   341962207
+SUSAP KBILK1FL10LY L      010WIBONK1PC0E  I    IF IBILK1      28170132        PI  + 06000     18000                 0 DS   341971802
+SUSAP KBILK1FL10LY L      020HEXOSK1PC0E  F    CF IBILK1      2817007210200060PI  + 05300                 BIL   K1D 0 DS   341981802
+SUSAP KBILK1FL10LY L      021ZOBUMK1PC0E S     CF IBILK1      2817004310200029PI  + 04360             -301          0 DS   341991802
+SUSAP KBILK1FL10LY L      030RW10LK1PG0GY M    CF IBILK1      2817002010200023PI    03635             -301          0 DS   342001802
+SUSAP KBILK1FL10LY L      040         0  M     CA                     1017        + 04500                           0 DS   342011802
+SUSAP KBILK1FL10LY L      050BIL  K1D 0VY  R   CFYBIL K1      0000000030200060D   + 06000                           0 DS   342022207
+SUSAP KBILK1FL10LY L      060BIL  K1D 0VE  R   HM                     3030T010    + 06000                           0 DS   342031802
+SUSAP KBILK1FL28R  AGRYZZ 010GRYZZK1PC0E  A    IF                                   09000     18000220              0-PS   342041802
+SUSAP KBILK1FL28R  AGRYZZ 020DOPICK1PC0E    010TF                                 + 07000                           0 PS   342051802
+SUSAP KBILK1FL28R  AGRYZZ 030YIGUDK1PC0EE B 010TF IBMOK1      10180099        PI  + 06000                           0 PS   342062207
+SUSAP KBILK1FL28R  AHRDIN 010HRDINK1PC0E  A    IF                                   06700     18000230              0-PS   342071802
+SUSAP KBILK1FL28R  AHRDIN 020YIGUDK1PC0EE B 010TF IBMOK1      10180099        PI  + 06000                           0 PS   342082207
+SUSAP KBILK1FL28R  APILLR 010PILLRK1PC0E  A    IF                                   06300     18000230              0-PS   342091802
+SUSAP KBILK1FL28R  APILLR 020YIGUDK1PC0EE B 010TF IBMOK1      10180099        PI  + 06000                           0 PS   342102207
+SUSAP KBILK1FL28R  ASUTLE 010SUTLEK1PC0E  A    IF                                   06000     18000                 0 DS   342111802
+SUSAP KBILK1FL28R  ASUTLE 020YIGUDK1PC0EE B    CF IBMOK1      1018009928180039PI  + 06000                           0 DS   342121802
+SUSAP KBILK1FL28R  L      010YIGUDK1PC0E  I    IF IBMOK1      10180099        PI  + 06000     18000                 0 DS   342131802
+SUSAP KBILK1FL28R  L      020PICTOK1PC0E  F    CF IBMOK1      1018006528200034PI  + 05000                 BIL   K1D 0 DS   342141802
+SUSAP KBILK1FL28R  L      021YICUNK1PC0E S     CF IBMOK1      1018004228200023PI  + 04260             -300          0 DS   342151802
+SUSAP KBILK1FL28R  L      030RW28RK1PG0GY M    CF IBMOK1      1017001928200023PI    03544             -300          0 DS   342161802
+SUSAP KBILK1FL28R  L      040         0  M     CA                     2818        + 04000                           0 DS   342171802
+SUSAP KBILK1FL28R  L      050BIL  K1D 0VY  L   DF                                 + 06000                           0 DS   342181802
+SUSAP KBILK1FL28R  L      060BIL  K1D 0VE  R   HM                     0720T010    + 06000                           0 DS   342191206
+SUSAP KBILK1FR07   ABIL   010BIL  K1D 0V       IF                                             18000                 A JS   342200804
+SUSAP KBILK1FR07   ABIL   020YURUBK1PC0EY   010TF                                 + 06000                           A JS   342212106
+SUSAP KBILK1FR07   ABIL   030YURUBK1PC0EE AR   HF                     07380050    + 06000                           A JS   342221802
+SUSAP KBILK1FR07   ACOLUS 010COLUSK1EA0E  A    IF                                             18000                 A JS   342230804
+SUSAP KBILK1FR07   ACOLUS 020YURUBK1PC0EE B 010TF                                 + 06000                           A JS   342242106
+SUSAP KBILK1FR07   AHAKDI 010HAKDIK1EA0E  A    IF                                             18000                 A JS   342251206
+SUSAP KBILK1FR07   AHAKDI 020YURUBK1PC0EE B 010TF                                 + 06000                           A JS   342262106
+SUSAP KBILK1FR07   AWIBMU 010WIBMUK1EA0E  A    IF                                             18000                 A JS   342271206
+SUSAP KBILK1FR07   AWIBMU 020YURUBK1PC0EE B 010TF                                 + 06000                           A JS   342282106
+SUSAP KBILK1FR07   R      010YURUBK1PC0E  I    IF                                 + 06000     18000                 A JS   342291310
+SUSAP KBILK1FR07   R      020CAPTUK1PC1E  F 010TF                                 + 05300                 RW07  K1PGA JS   342302106
+SUSAP KBILK1FR07   R      020CAPTUK1PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   342311310
+SUSAP KBILK1FR07   R      021TOLNEK1PC0E S  031TF                                 V 0434004350        -300          A JS   342322106
+SUSAP KBILK1FR07   R      030RW07 K1PG0GY M 031TF                                   03681             -300          A JS   342332106
+SUSAP KBILK1FR07   R      040         0  M     CA                     0739        + 03886                           A JS   342341802
+SUSAP KBILK1FR07   R      050MUMEEK1PC0EY   010DF                                 + 06000                           A JS   342351802
+SUSAP KBILK1FR07   R      060MUMEEK1PC0EE  R   HM                     25420050    + 06000                           A JS   342361802
+SUSAP KBILK1FR10L  ABEARE 010BEAREK1PC0E  A    IF                                   08000     18000210              A-JS   342371802
+SUSAP KBILK1FR10L  ABEARE 020WIBONK1PC0EE B 010TF                                 + 06000                           A JS   342382106
+SUSAP KBILK1FR10L  ALRSUN 010LRSUNK1PC0E  A    IF                                   08000     18000230              A-JS   342391802
+SUSAP KBILK1FR10L  ALRSUN 020WIBONK1PC0EE B 010TF                                 + 06000                           A JS   342402106
+SUSAP KBILK1FR10L  R      010WIBONK1PC0E  I    IF                                 + 06000     18000                 A JS   342411802
+SUSAP KBILK1FR10L  R      020HEXOSK1PC1E  F 010TF                                 + 05300                 RW10L K1PGA JS   342422106
+SUSAP KBILK1FR10L  R      020HEXOSK1PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   342431802
+SUSAP KBILK1FR10L  R      021ZOBUMK1PC0E S  031TF                                 V 0436004368        -300          A JS   342442106
+SUSAP KBILK1FR10L  R      030RW10LK1PG0GY M 031TF                                   03635             -300          A JS   342452106
+SUSAP KBILK1FR10L  R      040         0  M     CA                     1016        + 03785                           A JS   342461802
+SUSAP KBILK1FR10L  R      050POXRIK1PC0E    010DF                                                                   A JS   342472106
+SUSAP KBILK1FR10L  R      060KOXMYK1EA0EY   010TF                                 + 06000                           A JS   342482106
+SUSAP KBILK1FR10L  R      070KOXMYK1EA0EE  R   HM                     23810050    + 06000                           A JS   342491802
+SUSAP KBILK1FR25   ABIL   010BIL  K1D 0V       IF                                             18000                 A JS   342501206
+SUSAP KBILK1FR25   ABIL   020MUMEEK1PC0EY   010TF                                 + 06000                           A JS   342512106
+SUSAP KBILK1FR25   ABIL   030MUMEEK1PC0EE AR   HF                     25420050    + 06000                           A JS   342521802
+SUSAP KBILK1FR25   ANIBBE 010NIBBEK1EA0E  A    IF                                             18000                 A JS   342531206
+SUSAP KBILK1FR25   ANIBBE 020MUMEEK1PC0EE B 010TF                                 + 06000                           A JS   342542106
+SUSAP KBILK1FR25   ASCUDZ 010SCUDZK1EA0E  A    IF                                             18000                 A JS   342552213
+SUSAP KBILK1FR25   ASCUDZ 020MUMEEK1PC0EE B 010TF                                 + 06000                           A JS   342562213
+SUSAP KBILK1FR25   R      010MUMEEK1PC0E  I    IF                                 + 06000     18000                 A JS   342571310
+SUSAP KBILK1FR25   R      020FASOKK1PC1E  F 010TF                                 + 05200                 RW25  K1PGA JS   342582106
+SUSAP KBILK1FR25   R      020FASOKK1PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   342591310
+SUSAP KBILK1FR25   R      030RW25 K1PG0GY M 031TF                                   03570             -300          A JS   342602106
+SUSAP KBILK1FR25   R      040         0  M     CA                     2541        + 03836                           A JS   342611802
+SUSAP KBILK1FR25   R      050OLOLEK1PC0E    010DF                                                                   A JS   342621802
+SUSAP KBILK1FR25   R      060OXIVYK1EA0EY   010TF                                 + 06000                           A JS   342632106
+SUSAP KBILK1FR25   R      070OXIVYK1EA0EE  R   HM                     11100050    + 06000                           A JS   342641802
+SUSAP KBILK1FR28RY AGRYZZ 010GRYZZK1PC0E  A    IF                                   09000     18000220              A-JS   342651802
+SUSAP KBILK1FR28RY AGRYZZ 020DOPICK1PC0E    010TF                                 + 07600                           A JS   342662106
+SUSAP KBILK1FR28RY AGRYZZ 030YIGUDK1PC0EE B 010TF                                 + 06000                           A JS   342672106
+SUSAP KBILK1FR28RY AHRDIN 010HRDINK1PC0E  A    IF                                   06700     18000230              A-JS   342681802
+SUSAP KBILK1FR28RY AHRDIN 020YIGUDK1PC0EE B 010TF                                 + 06000                           A JS   342692106
+SUSAP KBILK1FR28RY AKRONA 010KRONAK1EA0E  A    IF                                             18000                 A JS   342702106
+SUSAP KBILK1FR28RY AKRONA 020YIGUDK1PC0EE B 010TF                                 + 06000                           A JS   342712106
+SUSAP KBILK1FR28RY APILLR 010PILLRK1PC0E  A    IF                                   06300     18000230              A-JS   342721802
+SUSAP KBILK1FR28RY APILLR 020YIGUDK1PC0EE B 010TF                                 + 06000                           A JS   342732106
+SUSAP KBILK1FR28RY R      010YIGUDK1PC0E  I    IF                                 + 06000     18000                 A JS   342741802
+SUSAP KBILK1FR28RY R      020PICTOK1PC1E  F 010TF                                 + 05000                 RW28R K1PGA JS   342752106
+SUSAP KBILK1FR28RY R      020PICTOK1PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   342761802
+SUSAP KBILK1FR28RY R      021YICUNK1PC0E S  031TF                                 V 0426004276        -300          A JS   342772106
+SUSAP KBILK1FR28RY R      030RW28RK1PG0GY M 031TF                                   03544             -300          A JS   342782106
+SUSAP KBILK1FR28RY R      040         0  M     CA                     2818        + 03767                           A JS   342791802
+SUSAP KBILK1FR28RY R      050WIBONK1PC0EY   010DF                                 + 05900                           A JS   342801802
+SUSAP KBILK1FR28RY R      060WIBONK1PC0EE  R   HM                     10150050    + 05900                           A JS   342811802
+SUSAP KBILK1GRW07    0055010740 N45482763W108333023         +1095103636000045075R                                          342821802
+SUSAP KBILK1GRW10L   0105181010 N45484581W108331734         +1079203584000051150IIBIL1                                     342831802
+SUSAP KBILK1GRW10R   0038001010 N45483656W108335867               03662000050075D                                          342841802
+SUSAP KBILK1GRW25    0055012540 N45483332W108321302         +1063803534000036075R                                          342851802
+SUSAP KBILK1GRW28L   0038002810 N45482271W108330883               03614000050075D                                          342861802
+SUSAP KBILK1GRW28R   0105182810 N45480739W108305944         +1049803488000056150IIBMO1                                     342871802
+SUSAP KBILK1IIBIL1   011150RW10LN45480191W1083039861017N45484487W1083300621494 11350334300E01005103572                     342881802
+SUSAP KBILK1IIBMO1   011150RW28RN45484986W1083331822818N45481315W1083110201104 09260345300E01005603488                     342891802
+SUSAP KBILK1PR07   RW07 001 0000W07A0N4548276300W10833302300+109510300N4548369555W10831235555106751072000450F4005009214310B342901802
+SUSAP KBILK1PR07   RW07 002E      +11083+11083LPV       87127                                                              342911206
+SUSAP KBILK1PR10L  RW10L001 0000W10A0N4548458100W10833173400+107920300N4548073750W10830594230106750000000506F400350322C3919342921802
+SUSAP KBILK1PR10L  RW10L002E      +10925+10925LPV       50122                                                              342931802
+SUSAP KBILK1PR25   RW25 001 0000W25A0N4548333190W10832130200+106380300N4548239775W10834196900106751072000360F40050010529B1A342941802
+SUSAP KBILK1PR25   RW25 002E      +10771+10771LPV       78028                                                              342951206
+SUSAP KBILK1PR28RY RW28R001Y0000W28A0N4548073900W10830594400+104980300N4548458100W10833173400106750000000556F400500DA3EDEA7342961802
+SUSAP KBILK1PR28RY RW28R002E      +10632+10632LPV       56222                                                              342971802
+SUSAP KBILK1SBIL  K1D                 0   0403100632531004008325                                                       M   342981206
+SUSAP KBILK1SRW07 K1PG                0   18018008325                                                                  M   342991206
+SUSAP KBILK1SRW10LK1PG                0   18018008325                                                                  M   343000804
+SUSAP KBILK1SRW25 K1PG                0   18018008325                                                                  M   343011111
+SUSAP KBILK1SRW28RK1PG                0   18018008325                                                                  M   343020804
+SUSAP KCKNK3ACKN     0     043YHN47502700W096371996E002000897         1800018000C    MNAR    CROOKSTON MUNI/KIRKWOOD FLD   503652512
+SUSAP KCKNK3CAVINE K30    W     N47585128W096495717                       E0025     NAR           AVINE                    503662605
+SUSAP KCKNK3CBEDSE K30    W     N47542106W096431247                       E0024     NAR           BEDSE                    503672605
+SUSAP KCKNK3CEHOBI K30    W     N47462823W096312910                       E0023     NAR           EHOBI                    503682512
+SUSAP KCKNK3CFAPVU K30    W     N47415666W096244718                       E0022     NAR           FAPVU                    503692504
+SUSAP KCKNK3CGABSE K30    W     N47535310W096571682                       E0026     NAR           GABSE                    503702605
+SUSAP KCKNK3CIBXEN K30    W     N47465278W096172614                       E0021     NAR           IBXEN                    503712512
+SUSAP KCKNK3CILUVE K30    W     N48034898W096423611                       E0024     NAR           ILUVE                    503722605
+SUSAP KCKNK3FR13   AAVINE 010AVINEK3PC0EE AR   HF                     13280040    + 03000     18000                 A JS   503732512
+SUSAP KCKNK3FR13   AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   503740804
+SUSAP KCKNK3FR13   AGFK   020GABSEK3PC0E  A 010TF                                 + 03000                           A JS   503752311
+SUSAP KCKNK3FR13   AGFK   030AVINEK3PC0EE B 010TF                                 + 03000                           A JS   503762311
+SUSAP KCKNK3FR13   ATVF   010TVF  K3D 0V       IF                                             18000                 A JS   503770804
+SUSAP KCKNK3FR13   ATVF   020ILUVEK3PC0E  A 010TF                                 + 03000                           A JS   503782311
+SUSAP KCKNK3FR13   ATVF   030AVINEK3PC0EE B 010TF                                 + 03000                           A JS   503792311
+SUSAP KCKNK3FR13   R      010AVINEK3PC0E  I    IF                                 + 03000     18000                 A JS   503801310
+SUSAP KCKNK3FR13   R      020BEDSEK3PC1E  F 010TF                                 + 02600                 RW13  K3PGA JS   503812311
+SUSAP KCKNK3FR13   R      020BEDSEK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   503821310
+SUSAP KCKNK3FR13   R      030RW13 K3PG0GY M 031TF                                   00935             -300          A JS   503832311
+SUSAP KCKNK3FR13   R      040         0  M     CA                     1329        + 01096                           A JS   503842512
+SUSAP KCKNK3FR13   R      050FAPVUK3PC0EY   010DF                                 + 03000                           A JS   503852311
+SUSAP KCKNK3FR13   R      060FAPVUK3PC0EE  R   HM                     31310040    + 03000                           A JS   503862512
+SUSAP KCKNK3FR31   AAKKIF 010AKKIFK3EA0E  A    IF                                             18000230              A-JS   503872512
+SUSAP KCKNK3FR31   AAKKIF 020FAPVUK3PC0EE B 010TF                                 + 03000                           A JS   503882311
+SUSAP KCKNK3FR31   AFAPVU 010FAPVUK3PC0EE AR   HF                     31310040    + 03000     18000                 A JS   503892512
+SUSAP KCKNK3FR31   ATVF   010TVF  K3D 0V       IF                                             18000                 A JS   503900804
+SUSAP KCKNK3FR31   ATVF   020IBXENK3PC0E  A 010TF                                 + 03000                           A JS   503912311
+SUSAP KCKNK3FR31   ATVF   030FAPVUK3PC0EE B 010TF                                 + 03000                           A JS   503922311
+SUSAP KCKNK3FR31   R      010FAPVUK3PC0E  I    IF                                 + 03000     18000                 A JS   503931310
+SUSAP KCKNK3FR31   R      020EHOBIK3PC1E  F 010TF                                 + 02600                 RW31  K3PGA JS   503942311
+SUSAP KCKNK3FR31   R      020EHOBIK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   503951310
+SUSAP KCKNK3FR31   R      030RW31 K3PG0GY M 031TF                                   00937             -300          A JS   503962311
+SUSAP KCKNK3FR31   R      040         0  M     CA                     3130        + 01097                           A JS   503972512
+SUSAP KCKNK3FR31   R      050AVINEK3PC0EY   010DF                                 + 03000                           A JS   503982311
+SUSAP KCKNK3FR31   R      060AVINEK3PC0EE  R   HM                     13280040    + 03000                           A JS   503992512
+SUSAP KCKNK3GRW13    0043001330 N47503966W096374245         +0245700895000040075R                                          504002512
+SUSAP KCKNK3GRW17    0029771780 N47504507W096371974               00895000050200D                                          504012512
+SUSAP KCKNK3GRW31    0043003130 N47500967W096365784         +0246300897000040075R                                          504022512
+SUSAP KCKNK3GRW35    0029773580 N47501570W096371962               00892000050200D                                          504032512
+SUSAP KCKNK3PR13   RW13 001 0000W13A0N4750396550W09637424485+024570300N4749367310W09636088705106751440000400F4003507240F816504042512
+SUSAP KCKNK3PR13   RW13 002E      +02727+02727LPV       72704                                                              504052512
+SUSAP KCKNK3PR31   RW31 001 0000W31A0N4750096695W09636578440+024630300N4751125825W09638314545106751440000400F4003502F3F3909504062512
+SUSAP KCKNK3PR31   RW31 002E      +02733+02733LPV       69304                                                              504072512
+SUSAP KCKNK3SGFK  K3D                 0   18018003025                                                                  M   504082512
+SUSAP KCKNK3SRW13 K3PG                0   18018002725                                                                  M   504090804
+SUSAP KCKNK3SRW31 K3PG                0   18018002725                                                                  M   504100804
+SUSAP KGFKK3AGFK     0     073YHN47565233W097103247E006000845         1800018000C    MNAR    GRAND FORKS INTL              002892607
+SUSAP KGFKK3CARIDE K30    W     N47570835W097191368                       E0029     NAR           ARIDE                    002902605
+SUSAP KGFKK3CBALEE K30    W     N47570858W097140537                       E0028     NAR           BALEE                    002912605
+SUSAP KGFKK3CBAYYG K30    W     N47452901W097095906                       E0028     NAR           BAYYG                    002922506
+SUSAP KGFKK3CDUCEV K30    W     N47570726W097275506                       E0030     NAR           DUCEV                    002932605
+SUSAP KGFKK3CERIXE K30    W     N47450556W097105280                       E0028     NAR           ERIXE                    002942605
+SUSAP KGFKK3CEYWUS K30    C     N48080320W096534190                       E0026     NAR           EYWUS                    002952403
+SUSAP KGFKK3CFODIB K30    W     N48090702W097105206                       E0028     NAR           FODIB                    002962504
+SUSAP KGFKK3CHOKKS K30    W     N48083833W097095766                       E0028     NAR           HOKKS                    002972506
+SUSAP KGFKK3CIGIME K30    W     N47450543W097181738                       E0029     NAR           IGIME                    002982605
+SUSAP KGFKK3CJAGBI K30    W     N47510549W097105261                       E0028     NAR           JAGBI                    002992605
+SUSAP KGFKK3CJMKNG K30    W     N47570830W097025986                       E0027     NAR           JMKNG                    003002504
+SUSAP KGFKK3CNORTT K30    W     N47514078W097095868                       E0028     NAR           NORTT                    003012506
+SUSAP KGFKK3CODIEE K30    W     N48015071W097095807                       E0028     NAR           ODIEE                    003022506
+SUSAP KGFKK3CROKKS K30    W     N47570855W097074575                       E0028     NAR           ROKKS                    003032411
+SUSAP KGFKK3CRULLO K30    W     N48023528W097105226                       E0028     NAR           RULLO                    003042504
+SUSAP KGFKK3CSSNOE K30    W     N47583866W097095826                       E0028     NAR           SSNOE                    003052506
+SUSAP KGFKK3CURBAH K30    W     N47570738W096535538                       E0026     NAR           URBAH                    003062504
+SUSAP KGFKK3CWIXAG K30    W     N48090646W097010066                       E0027     NAR           WIXAG                    003072403
+SUSAP KGFKK3CYASHR K30    W     N47544907W097095849                       E0028     NAR           YASHR                    003082506
+SUSAP KGFKK3FR09L  ABISCA 010BISCAK3EA0E  A    IF                                             18000                 A JS   003091106
+SUSAP KGFKK3FR09L  ABISCA 020DUCEVK3PC0EE B 010TF                                 + 04000                           A JS   003102004
+SUSAP KGFKK3FR09L  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   003111106
+SUSAP KGFKK3FR09L  AGFK   020DUCEVK3PC0EY   010TF                                 + 04000                           A JS   003122004
+SUSAP KGFKK3FR09L  AGFK   030DUCEVK3PC0EE AR   HF                     08380040    + 04000                           A JS   003131310
+SUSAP KGFKK3FR09L  AUNIZY 010UNIZYK3EA0E  A    IF                                             18000                 A JS   003141106
+SUSAP KGFKK3FR09L  AUNIZY 020DUCEVK3PC0EE B 010TF                                 + 04000                           A JS   003152004
+SUSAP KGFKK3FR09L  R      010DUCEVK3PC0E  I    IF                                 + 04000     18000                 A JS   003161310
+SUSAP KGFKK3FR09L  R      020ARIDEK3PC1E  F 010TF                                 + 02500                 RW09L K3PGA JS   003172004
+SUSAP KGFKK3FR09L  R      020ARIDEK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   003181310
+SUSAP KGFKK3FR09L  R      021BALEEK3PC0E S  031TF                                 V 0140001400        -300          A JS   003192411
+SUSAP KGFKK3FR09L  R      030RW09LK3PG0GY M 031TF                                   00890             -300          A JS   003202411
+SUSAP KGFKK3FR09L  R      040         0  M     CA                     0839        + 01045                           A JS   003212411
+SUSAP KGFKK3FR09L  R      050URBAHK3PC0EY   010DF                                 + 02800                           A JS   003221310
+SUSAP KGFKK3FR09L  R      060URBAHK3PC0EE  R   HM                     26420040    + 02800                           A JS   003232004
+SUSAP KGFKK3FR17L  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   003242506
+SUSAP KGFKK3FR17L  AGFK   020HOKKSK3PC0EY   010TF                                 + 02600                           A JS   003252506
+SUSAP KGFKK3FR17L  AGFK   030HOKKSK3PC0EE AR   HF                     17400040    + 02600                           A JS   003262506
+SUSAP KGFKK3FR17L  AWUTSO 010WUTSOK3EA0E  A    IF                                             18000                 A JS   003272506
+SUSAP KGFKK3FR17L  AWUTSO 020HOKKSK3PC0EE B 010TF                                 + 02600                           A JS   003282506
+SUSAP KGFKK3FR17L  R      010HOKKSK3PC0E  I    IF                                 + 02600     18000                 A JS   003292506
+SUSAP KGFKK3FR17L  R      020ODIEEK3PC1E  F 010TF                                 + 02400                 RW17L K3PGA JS   003302506
+SUSAP KGFKK3FR17L  R      020ODIEEK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   003312506
+SUSAP KGFKK3FR17L  R      021SSNOEK3PC0E S  031TF                                 V 0138001380        -300          A JS   003322506
+SUSAP KGFKK3FR17L  R      030RW17LK3PG0GY M 031TF                                   00882             -300          A JS   003332506
+SUSAP KGFKK3FR17L  R      040         0  M     CA                     1740        + 01093                           A JS   003342506
+SUSAP KGFKK3FR17L  R      050BAYYGK3PC0EY   010DF                                 + 02600                           A JS   003352506
+SUSAP KGFKK3FR17L  R      060BAYYGK3PC0EE  R   HM                     35400040    + 02600                           A JS   003362506
+SUSAP KGFKK3FR17R  AEYWUS 010EYWUSK3PC0E       IF                                             18000                 A JS   003372308
+SUSAP KGFKK3FR17R  AEYWUS 020WIXAGK3PC0E  A 010TF                                 + 02600                           A JS   003382311
+SUSAP KGFKK3FR17R  AEYWUS 030FODIBK3PC0EE B 010TF                                 + 02600                           A JS   003392311
+SUSAP KGFKK3FR17R  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   003400804
+SUSAP KGFKK3FR17R  AGFK   020FODIBK3PC0EY   010TF                                 + 02600                           A JS   003412311
+SUSAP KGFKK3FR17R  AGFK   030FODIBK3PC0EE AR   HF                     17400040    + 02600                           A JS   003421901
+SUSAP KGFKK3FR17R  AWUTSO 010WUTSOK3EA0E  A    IF                                             18000                 A JS   003430804
+SUSAP KGFKK3FR17R  AWUTSO 020FODIBK3PC0EE B 010TF                                 + 02600                           A JS   003442311
+SUSAP KGFKK3FR17R  R      010FODIBK3PC0E  I    IF                                 + 02600     18000                 A JS   003451310
+SUSAP KGFKK3FR17R  R      020RULLOK3PC1E  F 010TF                                 + 02500                 RW17R K3PGA JS   003462311
+SUSAP KGFKK3FR17R  R      020RULLOK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   003471310
+SUSAP KGFKK3FR17R  R      030RW17RK3PG0GY M 031TF                                   00896             -300          A JS   003482311
+SUSAP KGFKK3FR17R  R      040         0  M     CA                     1740        + 01043                           A JS   003491901
+SUSAP KGFKK3FR17R  R      050ERIXEK3PC0EY   010DF                                 + 02600                           A JS   003501901
+SUSAP KGFKK3FR17R  R      060ERIXEK3PC0EE  R   HM                     35400040    + 02600                           A JS   003511901
+SUSAP KGFKK3FR27R  AEYWUS 010EYWUSK3PC0E  A    IF                                             18000                 A JS   003522308
+SUSAP KGFKK3FR27R  AEYWUS 020URBAHK3PC0EE B 010TF                                 + 02800                           A JS   003532004
+SUSAP KGFKK3FR27R  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   003541106
+SUSAP KGFKK3FR27R  AGFK   020URBAHK3PC0EY   010TF                                 + 02800                           A JS   003552004
+SUSAP KGFKK3FR27R  AGFK   030URBAHK3PC0EE AR   HF                     26420040    + 02800                           A JS   003561310
+SUSAP KGFKK3FR27R  AJIXIR 010JIXIRK3EA0E  A    IF                                             18000                 A JS   003571106
+SUSAP KGFKK3FR27R  AJIXIR 020URBAHK3PC0EE B 010TF                                 + 02800                           A JS   003582004
+SUSAP KGFKK3FR27R  R      010URBAHK3PC0E  I    IF                                 + 02800     18000                 A JS   003591310
+SUSAP KGFKK3FR27R  R      020JMKNGK3PC1E  F 010TF                                 + 02400                 RW27R K3PGA JS   003602004
+SUSAP KGFKK3FR27R  R      020JMKNGK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   003612411
+SUSAP KGFKK3FR27R  R      021ROKKSK3PC0E S  031TF                                 V 0138001380        -300          A JS   003622411
+SUSAP KGFKK3FR27R  R      030RW27RK3PG0GY M 031TF                                   00887             -300          A JS   003632411
+SUSAP KGFKK3FR27R  R      040         0  M     CA                     2641        + 01043                           A JS   003642411
+SUSAP KGFKK3FR27R  R      050DUCEVK3PC0EY   010DF                                 + 04000                           A JS   003651310
+SUSAP KGFKK3FR27R  R      060DUCEVK3PC0EE  R   HM                     08380040    + 04000                           A JS   003662004
+SUSAP KGFKK3FR35L  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   003672311
+SUSAP KGFKK3FR35L  AGFK   020ERIXEK3PC0EY   020TF                                 + 02600                           A JS   003682311
+SUSAP KGFKK3FR35L  AGFK   030ERIXEK3PC0EE AR   HF                     35400040    + 02600                           A JS   003692311
+SUSAP KGFKK3FR35L  ASHELS 010SHELSK3EA0E       IF                                             18000                 A JS   003702311
+SUSAP KGFKK3FR35L  ASHELS 020JOCORK3EA0E  A 020TF                                 + 02600                           A JS   003712311
+SUSAP KGFKK3FR35L  ASHELS 030ERIXEK3PC0EE B 010TF                                 + 02600                           A JS   003722311
+SUSAP KGFKK3FR35L  AUNIZY 010UNIZYK3EA0E       IF                                             18000                 A JS   003732311
+SUSAP KGFKK3FR35L  AUNIZY 020IGIMEK3PC0E  A 020TF                                 + 03000                           A JS   003742311
+SUSAP KGFKK3FR35L  AUNIZY 030ERIXEK3PC0EE B 010TF                                 + 02600                           A JS   003752311
+SUSAP KGFKK3FR35L  R      010ERIXEK3PC0E  I    IF                                 + 02600     18000                 A JS   003762311
+SUSAP KGFKK3FR35L  R      020JAGBIK3PC1E  F 010TF                                 + 02600                 RW35L K3PGA JS   003772311
+SUSAP KGFKK3FR35L  R      020JAGBIK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   003782311
+SUSAP KGFKK3FR35L  R      030RW35LK3PG0GY M 031TF                                   00900             -300          A JS   003792311
+SUSAP KGFKK3FR35L  R      040         0  M     CA                     3540        + 01095                           A JS   003802311
+SUSAP KGFKK3FR35L  R      050FODIBK3PC0EY   010DF                                 + 02600                           A JS   003812311
+SUSAP KGFKK3FR35L  R      060FODIBK3PC0EE  R   HM                     17400040    + 02600                           A JS   003822311
+SUSAP KGFKK3FR35R  AGFK   010GFK  K3D 0V       IF                                             18000                 A JS   003832506
+SUSAP KGFKK3FR35R  AGFK   020BAYYGK3PC0EY   010TF                                 + 02600                           A JS   003842506
+SUSAP KGFKK3FR35R  AGFK   030BAYYGK3PC0EE AR   HF                     35400040    + 02600                           A JS   003852506
+SUSAP KGFKK3FR35R  AJOCOR 010JOCORK3EA0E  A    IF                                             18000                 A JS   003862506
+SUSAP KGFKK3FR35R  AJOCOR 020BAYYGK3PC0EE B 010TF                                 + 02600                           A JS   003872506
+SUSAP KGFKK3FR35R  R      010BAYYGK3PC0E  I    IF                                 + 02600     18000                 A JS   003882506
+SUSAP KGFKK3FR35R  R      020NORTTK3PC1E  F 010TF                                 + 02400                 RW35R K3PGA JS   003892506
+SUSAP KGFKK3FR35R  R      020NORTTK3PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   003902506
+SUSAP KGFKK3FR35R  R      021YASHRK3PC0E S  031TF                                 V 0140001400        -300          A JS   003912506
+SUSAP KGFKK3FR35R  R      030RW35RK3PG0GY M 031TF                                   00883             -300          A JS   003922506
+SUSAP KGFKK3FR35R  R      040         0  M     CA                     3540        + 01044                           A JS   003932506
+SUSAP KGFKK3FR35R  R      050HOKKSK3PC0EY   010DF                                 + 02600                           A JS   003942506
+SUSAP KGFKK3FR35R  R      060HOKKSK3PC0EE  R   HM                     17400040    + 02600                           A JS   003952506
+SUSAP KGFKK3GRW09L   0067010840 N47570861W097114236         +0230800845000045100R                                          003962607
+SUSAP KGFKK3GRW09R   0033000840 N47561677W097101053               00844000050060D                                          003971512
+SUSAP KGFKK3GRW17L   0039011740 N47570486W097095836         +0229800842000040075R                                          003982506
+SUSAP KGFKK3GRW17R   0073511740 N47573328W097105241         +0230200843000053150R                                          003991901
+SUSAP KGFKK3GRW27L   0033002640 N47561675W097092206               00844000050060D                                          004001706
+SUSAP KGFKK3GRW27R   0067012640 N47570861W097100393         +0230100843000044100R                                          004012607
+SUSAP KGFKK3GRW35L   0073513540 N47562074W097105246         +0230600845000061150I                                          004021903
+SUSAP KGFKK3GRW35R   0039013540 N47562636W097095840         +0230200843000040075R                                          004032506
+SUSAP KGFKK3PR09L  RW09L001 0000W09A0N4757086070W09711424435+023080300N4757085915W09709298925106750704000450F4003508CAB62DE004042411
+SUSAP KGFKK3PR09L  RW09L002E      +02576+02576LPV       58104                                                              004052411
+SUSAP KGFKK3PR17L  RW17L001 0000W17B0N4757048565W09709583565+022980300N4755358120W09709584470106751560000400F400500DF0BDDF8004062506
+SUSAP KGFKK3PR17L  RW17L002E      +02566+02566LPV       72747                                                              004072506
+SUSAP KGFKK3PR17R  RW17R001 0000W17A0N4757332835W09710524095+023020300N4756042395W09710524545106750512000531F40035034F45164004082311
+SUSAP KGFKK3PR17R  RW17R002E      +02569+02569LPV       63199                                                              004090804
+SUSAP KGFKK3PR27R  RW27R001 0000W27A0N4757085995W09710040145+023010300N4757086045W09712165655106750704000440F400350559AEABD004102411
+SUSAP KGFKK3PR27R  RW27R002E      +02569+02569LPV       78104                                                              004111106
+SUSAP KGFKK3PR35L  RW35L001 0000W35A0N4756207440W09710524570+023060300N4757497880W09710524135106750512000550F4005007C2E671A004121903
+SUSAP KGFKK3PR35L  RW35L002E      +02574+02574LPV       70313                                                              004130804
+SUSAP KGFKK3PR35R  RW35R001 0000W35B0N4756263620W09709583955+023020300N4757554060W09709583050106751560000400F4003503BA1D265004142506
+SUSAP KGFKK3PR35R  RW35R002E      +02570+02570LPV       78147                                                              004152506
+SUSAP KGFKK3SRW09LK3PG                0   18018003025                                                                  M   004162411
+SUSAP KGFKK3SRW17LK3PG                0   18018003025                                                                  M   004172506
+SUSAP KGFKK3SRW17RK3PG                0   18018003325                                                                  M   004180804
+SUSAP KGFKK3SRW27RK3PG                0   18018003025                                                                  M   004192411
+SUSAP KGFKK3SRW35LK3PG                0   18018003325                                                                  M   004200804
+SUSAP KGFKK3SRW35RK3PG                0   18018003025                                                                  M   004212506
+SUSAP KGRBK5AGRB     0     087YHN44290468W088074697W002000695         1800018000C    MNAR    GREEN BAY/AUSTIN STRAUBEL INTL048122111
+SUSAP KGRBK5CAMIDE K50    W     N44305281W087493714                       W0043     NAR           AMIDE                    048132201
+SUSAP KGRBK5CANEPE K50    W     N44405993W088080233                       W0041     NAR           ANEPE                    048142201
+SUSAP KGRBK5CCELNA K50    W     N44393288W087563578                       W0043     NAR           CELNA                    048152605
+SUSAP KGRBK5CCFFBS K50    W     N44343803W087543104                       W0043     NAR           CFFBS(CNF)               048162403
+SUSAP KGRBK5CDEPRE K50    R     N44235469W088080050                       W0041     NAR           DEPRE                    048172403
+SUSAP KGRBK5CDOBDE K50    W     N44405935W088150298                       W0040     NAR           DOBDE                    048182201
+SUSAP KGRBK5CEDUBE K50    W     N44410008W088010201                       W0042     NAR           EDUBE                    048192304
+SUSAP KGRBK5CFAMIS K50    R     N44262636W088142163                       W0040     NAR           FAMIS                    048202304
+SUSAP KGRBK5CFAVRE K50    W     N44344002W088080168                       W0041     NAR           FAVRE                    048212304
+SUSAP KGRBK5CFLANA K50    W     N44170759W088224552                       W0039     NAR           FLANA                    048222403
+SUSAP KGRBK5CFRZZN K50    W     N44233904W088080047                       W0041     NAR           FRZZN                    048232403
+SUSAP KGRBK5CHAMRO K50    W     N44351290W087530620                       W0043     NAR           HAMRO                    048242304
+SUSAP KGRBK5CJUKOB K50    R     N44295468W088055733                       W0041     NAR           JUKOB                    048252201
+SUSAP KGRBK5CKILBY K50    C     N44212667W088261623                       W0038     NAR           KILBY                    048262201
+SUSAP KGRBK5CLMMBO K50    W     N44321003W088003007                       W0042     NAR           LMMBO                    048272304
+SUSAP KGRBK5CMAZTT K50    C     N44264184W088080082                       W0041     NAR           MAZTT                    048282304
+SUSAP KGRBK5CMYZKA K50    W     N44162241W088010207                       W0042     NAR           MYZKA                    048292605
+SUSAP KGRBK5CNEROE K50    W     N44181234W087285689                       W0046     NAR           NEROE                    048302506
+SUSAP KGRBK5CNISCO K50    W     N44162157W088145717                       W0040     NAR           NISCO                    048312403
+SUSAP KGRBK5CPROST K50    R     N44313806W088014747                       W0042     NAR           PROST                    048322403
+SUSAP KGRBK5CSENNA K50    C     N44162220W088075962                       W0041     NAR           SENNA                    048332605
+SUSAP KGRBK5CSHIRM K50    W     N44254563W088294746                       W0038     NAR           SHIRM                    048342304
+SUSAP KGRBK5CTNDRA K50    W     N44262108W088143166                       W0040     NAR           TNDRA                    048352304
+SUSAP KGRBK5CWOVET K50    W     N44375785W088332136                       W0038     NAR           WOVET                    048362403
+SUSAP KGRBK5FB24   AGRB   010GRB  K5D 0V       IF                                             18000                 0 NS   048371903
+SUSAP KGRBK5FB24   AGRB   020PROSTK5PC0E       TF                                 + 02400                           0 NS   048381903
+SUSAP KGRBK5FB24   AGRB   030PROSTK5PC0EE AR   PI IGRBK5      0619003901690100PI  + 02400                           0 NS   048391903
+SUSAP KGRBK5FB24   B      010CFFBSK5PC0E  I    IF IGRBK5      06190099        PI  + 02400     18000                 0 NS   048401903
+SUSAP KGRBK5FB24   B      020PROSTK5PC0E  F    CF IGRBK5      0619003924200060PI  + 02100                 GRB   K5D 0 NS   048411903
+SUSAP KGRBK5FB24   B      030JUKOBK5PC0EY M    CF IGRBK5      0619000524200034PI    00951             -314          0 NS   048421903
+SUSAP KGRBK5FB24   B      040         0  M     CA                     2419        + 01500                           0 NS   048431903
+SUSAP KGRBK5FB24   B      050GRB  K5D 0VY  R   DF                                 + 02500                           0 NS   048441903
+SUSAP KGRBK5FB24   B      060GRB  K5D 0VE  L   HM                     1450T010    + 02500                           0 NS   048451903
+SUSAP KGRBK5FI06   AGRB   010GRB  K5D 0V       IF                                             18000                 0 NS   048461212
+SUSAP KGRBK5FI06   AGRB   020FAMISK5PC0E       TF                                 + 02400                           0 NS   048471310
+SUSAP KGRBK5FI06   AGRB   030FAMISK5PC0EE AR   PI IGRBK5      2419006519690100PI  + 02400                           0 NS   048482209
+SUSAP KGRBK5FI06   AOSH   010OSH  K5D 0V  A    FC OSH K5      0000000001100206D   + 02400     18000                 0 NS   048492108
+SUSAP KGRBK5FI06   AOSH   020KILBYK5PC0EE B    CF IGRBK5      2419016401100020PI  + 02400                           0 NS   048502108
+SUSAP KGRBK5FI06   I      010KILBYK5PC0E  I    IF IGRBK5      24190164        PI  J 024000240018000                 0 NS   048512108
+SUSAP KGRBK5FI06   I      020FAMISK5PC0E  F    CF IGRBK5      2421006506200099PI  H 0240002357        -300GR    K5PN0 NS   048522108
+SUSAP KGRBK5FI06   I      030RW06 K5PG0GY M    CF IGRBK5      2419001406200050PI    00730             -300          0 NS   048531212
+SUSAP KGRBK5FI06   I      040         0  M     CA                     0619        + 01400                           0 NS   048541212
+SUSAP KGRBK5FI06   I      050GRB  K5D 0VY  L   DF                                 + 02500                           0 NS   048551212
+SUSAP KGRBK5FI06   I      060GRB  K5D 0VE  L   HM                     1450T010    + 02500                           0 NS   048561212
+SUSAP KGRBK5FI36   AGRB   010GRB  K5D 0V       IF                                             18000                 0 NS   048571212
+SUSAP KGRBK5FI36   AGRB   020DEPREK5PC0E       TF                                 + 03100                           0 NS   048581310
+SUSAP KGRBK5FI36   AGRB   030DEPREK5PC0EE AL   PI ISGZK5      1819005822690100PI  + 02700                           0 NS   048592305
+SUSAP KGRBK5FI36   AOSH   010OSH  K5D 0V  A    FC OSH K5      0000000004500229D   + 03000     18000                 0 NS   048601212
+SUSAP KGRBK5FI36   AOSH   020SENNAK5PC0EE B    CF ISGZK5      1819013404500020PI  + 03000                           0 NS   048611310
+SUSAP KGRBK5FI36   I      010SENNAK5PC0E  I    IF ISGZK5      18190134        PI  J 030000220018000                 0 NS   048621310
+SUSAP KGRBK5FI36   I      020DEPREK5PC0E  F    CF ISGZK5      1819005800200075PI  H 0220002116        -300SG    K5PN0 NS   048631310
+SUSAP KGRBK5FI36   I      030RW36 K5PG0GY M    CF ISGZK5      1819001500200043PI    00734             -300          0 NS   048641212
+SUSAP KGRBK5FI36   I      040         0  M     CA                     0019        + 01400                           0 NS   048651212
+SUSAP KGRBK5FI36   I      050GRB  K5D 0VY      DF                                 + 02500                           0 NS   048661212
+SUSAP KGRBK5FI36   I      060GRB  K5D 0VE  L   HM                     1450T010    + 02500                           0 NS   048671212
+SUSAP KGRBK5FL06   AGRB   010GRB  K5D 0V       IF                                             18000                 0 NS   048681212
+SUSAP KGRBK5FL06   AGRB   020FAMISK5PC0E       TF                                 + 02400                           0 NS   048691310
+SUSAP KGRBK5FL06   AGRB   030FAMISK5PC0EE AR   PI IGRBK5      2419006519690100PI  + 02400                           0 NS   048702209
+SUSAP KGRBK5FL06   AOSH   010OSH  K5D 0V  A    FC OSH K5      0000000001100206D   + 02400     18000                 0 NS   048712108
+SUSAP KGRBK5FL06   AOSH   020KILBYK5PC0EE B    CF IGRBK5      2419016401100020PI  + 02400                           0 NS   048722108
+SUSAP KGRBK5FL06   L      010KILBYK5PC0E  I    IF IGRBK5      24190164        PI  + 02400     18000                 0 NS   048732108
+SUSAP KGRBK5FL06   L      020FAMISK5PC0E  F    CF IGRBK5      2421006506200099PI  + 02400                 GR    K5PN0 NS   048742108
+SUSAP KGRBK5FL06   L      030RW06 K5PG0GY M    CF IGRBK5      2419001406200050PI    00730             -313          0 NS   048752108
+SUSAP KGRBK5FL06   L      040         0  M     CA                     0619        + 01400                           0 NS   048761212
+SUSAP KGRBK5FL06   L      050GRB  K5D 0VY  L   DF                                 + 02500                           0 NS   048771212
+SUSAP KGRBK5FL06   L      060GRB  K5D 0VE  L   HM                     1450T010    + 02500                           0 NS   048781212
+SUSAP KGRBK5FL36   AGRB   010GRB  K5D 0V       IF                                             18000                 0 NS   048791212
+SUSAP KGRBK5FL36   AGRB   020DEPREK5PC0E       TF                                 + 03100                           0 NS   048801310
+SUSAP KGRBK5FL36   AGRB   030DEPREK5PC0EE AL   PI ISGZK5      1819005822690100PI  + 02700                           0 NS   048812305
+SUSAP KGRBK5FL36   AOSH   010OSH  K5D 0V  A    FC OSH K5      0000000004500229D   + 03000     18000                 0 NS   048821212
+SUSAP KGRBK5FL36   AOSH   020SENNAK5PC0EE B    CF ISGZK5      1819013404500020PI  + 03000                           0 NS   048831310
+SUSAP KGRBK5FL36   L      010SENNAK5PC0E  I    IF ISGZK5      18190134        PI  + 03000     18000                 0 NS   048841310
+SUSAP KGRBK5FL36   L      020DEPREK5PC0E  F    CF ISGZK5      1819005800200075PI  + 02200                 SG    K5PN0 NS   048851310
+SUSAP KGRBK5FL36   L      021MAZTTK5PC0E S     CF ISGZK5      1819003000200028PI  + 01200             -322          0 NS   048861310
+SUSAP KGRBK5FL36   L      030RW36 K5PG0GY M    CF ISGZK5      1819001500200015PI    00734             -322          0 NS   048871212
+SUSAP KGRBK5FL36   L      040         0  M     CA                     0019        + 01400                           0 NS   048881212
+SUSAP KGRBK5FL36   L      050GRB  K5D 0VY      DF                                 + 02500                           0 NS   048891212
+SUSAP KGRBK5FL36   L      060GRB  K5D 0VE  L   HM                     1450T010    + 02500                           0 NS   048901212
+SUSAP KGRBK5FR06   ABIPID 010BIPIDK5EA0E       IF                                             18000                 A JS   048910804
+SUSAP KGRBK5FR06   ABIPID 020SHIRMK5PC0E  A 010TF                                 + 02600                           A JS   048922106
+SUSAP KGRBK5FR06   ABIPID 030KILBYK5PC0EE B 010TF                                 + 02500                           A JS   048932106
+SUSAP KGRBK5FR06   AGRB   010GRB  K5D 0V       IF                                             18000                 A JS   048940804
+SUSAP KGRBK5FR06   AGRB   020KILBYK5PC0EY   010TF                                 + 02500                           A JS   048952106
+SUSAP KGRBK5FR06   AGRB   030KILBYK5PC0EE AR   HF                     06170040    + 02500                           A JS   048961310
+SUSAP KGRBK5FR06   AOSH   010OSH  K5D 0V       IF                                             18000                 A JS   048970804
+SUSAP KGRBK5FR06   AOSH   020FLANAK5PC0E  A 010TF                                 + 02600                           A JS   048982106
+SUSAP KGRBK5FR06   AOSH   030KILBYK5PC0EE B 010TF                                 + 02500                           A JS   048992106
+SUSAP KGRBK5FR06   R      010KILBYK5PC0E  I    IF                                 + 02500     18000                 A JS   049001310
+SUSAP KGRBK5FR06   R      020TNDRAK5PC1E  F 010TF                                 + 02400                 RW06  K5PGA JS   049012106
+SUSAP KGRBK5FR06   R      020TNDRAK5PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   049021310
+SUSAP KGRBK5FR06   R      030RW06 K5PG0GY M 031TF                                   00730             -300          A JS   049032106
+SUSAP KGRBK5FR06   R      040         0  M     CA                     0618        + 00892                           A JS   049042106
+SUSAP KGRBK5FR06   R      050HAMROK5PC0EY   010DF                                 + 02500                           A JS   049052106
+SUSAP KGRBK5FR06   R      060HAMROK5PC0EE  R   HM                     24210040    + 02500                           A JS   049062106
+SUSAP KGRBK5FR18   AAGOMA 010AGOMAK5EA0E       IF                                             18000                 A JS   049070909
+SUSAP KGRBK5FR18   AAGOMA 020EDUBEK5PC0E  A 010TF                                 + 02500                           A JS   049082106
+SUSAP KGRBK5FR18   AAGOMA 030ANEPEK5PC0EE B 010TF                                 + 02500                           A JS   049092106
+SUSAP KGRBK5FR18   ASHOOD 010SHOODK5EA0E       IF                                             18000                 A JS   049100909
+SUSAP KGRBK5FR18   ASHOOD 020ANEPEK5PC0EY   010TF                                 + 02500                           A JS   049112106
+SUSAP KGRBK5FR18   ASHOOD 030ANEPEK5PC0EE AR   HF                     18190040    + 02500                           A JS   049121310
+SUSAP KGRBK5FR18   AWOVET 010WOVETK5PC0E       IF                                             18000                 A JS   049132213
+SUSAP KGRBK5FR18   AWOVET 020DOBDEK5PC0E  A 010TF                                 + 02500                           A JS   049142106
+SUSAP KGRBK5FR18   AWOVET 030ANEPEK5PC0EE B 010TF                                 + 02500                           A JS   049152106
+SUSAP KGRBK5FR18   R      010ANEPEK5PC0E  I    IF                                 + 02500     18000                 A JS   049161310
+SUSAP KGRBK5FR18   R      020FAVREK5PC1E  F 010TF                                 + 02400                 RW18  K5PGA JS   049172106
+SUSAP KGRBK5FR18   R      020FAVREK5PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   049181310
+SUSAP KGRBK5FR18   R      030RW18 K5PG0GY M 031TF                                   00745             -300          A JS   049192106
+SUSAP KGRBK5FR18   R      040         0  M     CA                     1819        + 00979                           A JS   049201113
+SUSAP KGRBK5FR18   R      050SENNAK5PC0EY   010DF                                 + 02500                           A JS   049211310
+SUSAP KGRBK5FR18   R      060SENNAK5PC0EE  R   HM                     00190040    + 02500                           A JS   049222106
+SUSAP KGRBK5FR24   ABECKY 010BECKYK5EA0E       IF                                             18000                 A JS   049230804
+SUSAP KGRBK5FR24   ABECKY 020HAMROK5PC0EY   010TF                                 + 02500                           A JS   049242106
+SUSAP KGRBK5FR24   ABECKY 030HAMROK5PC0EE AR   HF                     24210040    + 02500                           A JS   049251310
+SUSAP KGRBK5FR24   ANEROE 010NEROEK5PC0E       IF                                             18000                 A JS   049262506
+SUSAP KGRBK5FR24   ANEROE 020AMIDEK5PC0E  A 010TF                                 + 02500                           A JS   049272106
+SUSAP KGRBK5FR24   ANEROE 030HAMROK5PC0EE B 010TF                                 + 02500                           A JS   049282106
+SUSAP KGRBK5FR24   ASPRYS 010SPRYSK5EA0E       IF                                             18000                 A JS   049290804
+SUSAP KGRBK5FR24   ASPRYS 020CELNAK5PC0E  A 010TF                                 + 02500                           A JS   049302106
+SUSAP KGRBK5FR24   ASPRYS 030HAMROK5PC0EE B 010TF                                 + 02500                           A JS   049312106
+SUSAP KGRBK5FR24   R      010HAMROK5PC0E  I    IF                                 + 02500     18000                 A JS   049321310
+SUSAP KGRBK5FR24   R      020LMMBOK5PC1E  F 010TF                                 + 02400                 RW24  K5PGA JS   049332106
+SUSAP KGRBK5FR24   R      020LMMBOK5PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   049341310
+SUSAP KGRBK5FR24   R      030RW24 K5PG0GY M 031TF                                   00731             -300          A JS   049352106
+SUSAP KGRBK5FR24   R      040         0  M     CA                     2420        + 00970                           A JS   049362106
+SUSAP KGRBK5FR24   R      050KILBYK5PC0EY   010DF                                 + 02500                           A JS   049372106
+SUSAP KGRBK5FR24   R      060KILBYK5PC0EE  R   HM                     06170040    + 02500                           A JS   049382106
+SUSAP KGRBK5FR36   AGRB   010GRB  K5D 0V       IF                                             18000                 A JS   049390804
+SUSAP KGRBK5FR36   AGRB   020SENNAK5PC0EY   010TF                                 + 02500                           A JS   049402106
+SUSAP KGRBK5FR36   AGRB   030SENNAK5PC0EE AR   HF                     00190040    + 02500                           A JS   049411310
+SUSAP KGRBK5FR36   AOSH   010OSH  K5D 0V       IF                                             18000                 A JS   049420804
+SUSAP KGRBK5FR36   AOSH   020NISCOK5PC0E  A 010TF                                 + 03000                           A JS   049432106
+SUSAP KGRBK5FR36   AOSH   030SENNAK5PC0EE B 010TF                                 + 02500                           A JS   049442106
+SUSAP KGRBK5FR36   ARABEE 010RABEEK5EA0E       IF                                             18000                 A JS   049450804
+SUSAP KGRBK5FR36   ARABEE 020MYZKAK5PC0E  A 010TF                                 + 03100                           A JS   049462106
+SUSAP KGRBK5FR36   ARABEE 030SENNAK5PC0EE B 010TF                                 + 02500                           A JS   049472106
+SUSAP KGRBK5FR36   R      010SENNAK5PC0E  I    IF                                 + 02500     18000                 A JS   049481310
+SUSAP KGRBK5FR36   R      020FRZZNK5PC1E  F 010TF                                 + 02200                 RW36  K5PGA JS   049492106
+SUSAP KGRBK5FR36   R      020FRZZNK5PC2WALPV       ALNAV/VNAV ALNAV                                                   JS   049501310
+SUSAP KGRBK5FR36   R      021MAZTTK5PC0E S  031TF                                 V 0120001214        -300          A JS   049512106
+SUSAP KGRBK5FR36   R      030RW36 K5PG0GY M 031TF                                   00734             -300          A JS   049522106
+SUSAP KGRBK5FR36   R      040         0  M     CA                     0019        + 00884                           A JS   049530910
+SUSAP KGRBK5FR36   R      050ANEPEK5PC0EY   010DF                                 + 02500                           A JS   049541310
+SUSAP KGRBK5FR36   R      060ANEPEK5PC0EE  R   HM                     18190040    + 02500                           A JS   049552106
+SUSAP KGRBK5GRW06    0077000620 N44285680W088081697         +0174700692000038150IIGRB1                                     049561903
+SUSAP KGRBK5GRW18    0087001820 N44293281W088080115         +0175500695049950150R                                          049572106
+SUSAP KGRBK5GRW24    0077002420 N44293491W088064506         +0171500682000050150R                                          049581903
+SUSAP KGRBK5GRW36    0087000020 N44281184W088080100         +0172300684000050150IISGZ1                                     049592106
+SUSAP KGRBK5IIGRB1   010950RW06 N44293984W0880633140619N44285710W0880805260998 07500460300W00203800685                     049601903
+SUSAP KGRBK5IISGZ1   010990RW36 N44294377W0880801170019N44282220W0880805160611 10500431300W00205000675                     049612305
+SUSAP KGRBK5PR06   RW06 001 0000W06A0N4428568000W08808169665+017470300N4429414535W08806292600106500400000379F400350A0145326049622106
+SUSAP KGRBK5PR06   RW06 002E      +02109+02109LPV       63015                                                              049632106
+SUSAP KGRBK5PR18   RW18 001 0000W18A0N4429328000W08808011500+017550300N4428037145W08808009875106750248000500F4005006D803256049642106
+SUSAP KGRBK5PR18   RW18 002E      +02117+02117LPV       42802                                                              049650804
+SUSAP KGRBK5PR24   RW24 001 0000W24A0N4429349060W08806450570+017150300N4428502500W08808327600106750400000501F400500B4D4D26B049660910
+SUSAP KGRBK5PR24   RW24 002E      +02077+02077LPV       99515                                                              049670910
+SUSAP KGRBK5PR36   RW36 001 0000W36A0N4428118370W08808010025+017230300N4429377400W08808011700106750000000496F4003507688B4FF049682003
+SUSAP KGRBK5PR36   RW36 002E      +02085+02085LPV       42902                                                              049690910
+SUSAP KGRBK5SGR   K5PN                0   18018003125                                                                  M   049701212
+SUSAP KGRBK5SGRB  K5D                 0   1802700252527018003125                                                       M   049711903
+SUSAP KGRBK5SRW06 K5PG                0   18018003125                                                                  M   049720804
+SUSAP KGRBK5SRW18 K5PG                0   18018003125                                                                  M   049730909
+SUSAP KGRBK5SRW24 K5PG                0   18018003125                                                                  M   049740804
+SUSAP KGRBK5SRW36 K5PG                0   18018003125                                                                  M   049750804
+SUSAP KGRBK5SSG   K5PN                0   18018003125                                                                  M   049761212
+SUSAP KNIDK2ANID     0     111NHN35410740W117414261E014002288         1800018000M    MNAR    CHINA LAKE NAWS (ARMITAGE FLD)710842410
+SUSAP KNIDK2GRW03    0100000280 N35403226W117423027               02284000050200D                                          710852506
+SUSAP KNIDK2GRW08    0111990760 N35410038W117430920               02288000045200V                                          710862410
+SUSAP KNIDK2GRW14    0090141400 N35415553W117413551               02203000052200V                                          710871703
+SUSAP KNIDK2GRW21    0100002080 N35414544W117410874               02201000057200V                                          710882506
+SUSAP KNIDK2GRW26    0111992560 N35405888W117405346               02232000046200V                                          710892410
+SUSAP KNIDK2GRW32    0090143200 N35403532W117404785               02241000050200V                                          710901703

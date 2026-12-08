@@ -1,0 +1,106 @@
+package dev.frostline.ui
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import dev.frostline.core.engine.Calculator
+import dev.frostline.core.engine.Method
+import kotlin.math.roundToInt
+
+const val MIN_TEMP = -60
+const val MAX_TEMP = 15
+
+/** Temperature in whole degrees: a big readout, ± buttons for the last degree, a slider to get close. */
+@Composable
+fun TemperatureControl(tempC: Int, onChange: (Int) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Reported temperature", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    Calculator.temp(tempC),
+                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = if (tempC <= 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                )
+            }
+            FilledTonalIconButton(onClick = { onChange((tempC - 1).coerceAtLeast(MIN_TEMP)) }) { Icon(Icons.Default.Remove, "Colder") }
+            Spacer(Modifier.width(8.dp))
+            FilledTonalIconButton(onClick = { onChange((tempC + 1).coerceAtMost(MAX_TEMP)) }) { Icon(Icons.Default.Add, "Warmer") }
+        }
+        Slider(
+            value = tempC.toFloat(),
+            onValueChange = { onChange(it.roundToInt()) },
+            valueRange = MIN_TEMP.toFloat()..MAX_TEMP.toFloat(),
+        )
+    }
+}
+
+@Composable
+fun MethodSelector(method: Method, onChange: (Method) -> Unit, modifier: Modifier = Modifier) {
+    val options = listOf(Method.FIH_TABLE to "FIH table", Method.ICAO_FORMULA to "ICAO formula")
+    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
+        options.forEachIndexed { i, (m, label) ->
+            SegmentedButton(
+                selected = method == m,
+                onClick = { onChange(m) },
+                shape = SegmentedButtonDefaults.itemShape(i, options.size),
+            ) { Text(label) }
+        }
+    }
+}
+
+/** One line of arithmetic per row, in a quiet monospaced block. */
+@Composable
+fun WorkSteps(steps: List<String>, visible: Boolean, modifier: Modifier = Modifier) {
+    AnimatedVisibility(visible) {
+        Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.small, modifier = modifier.fillMaxWidth().padding(top = 8.dp)) {
+            Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                steps.forEach {
+                    Text(it, style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SectionLabel(text: String, modifier: Modifier = Modifier) {
+    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = modifier.padding(top = 4.dp, bottom = 6.dp))
+}
+
+/** A small rounded tag ("Advise ATC", "Inside the FAF"). */
+@Composable
+fun Tag(text: String, container: Color = MaterialTheme.colorScheme.secondaryContainer, content: Color = MaterialTheme.colorScheme.onSecondaryContainer) {
+    Surface(color = container, contentColor = content, shape = MaterialTheme.shapes.extraSmall) {
+        Text(text, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+    }
+}
+
+@Composable
+fun Dot(color: Color) {
+    Surface(color = color, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.size(8.dp)) {}
+}
