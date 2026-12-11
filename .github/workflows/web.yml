@@ -39,7 +39,7 @@ jobs:
           origin="https://unpiloted0852.github.io"
           cycle=$(jq -r '.cycles[0].ident' site/data/cycles.json)
           pdf=$(jq -r '.[0][6][0][1]' site/data/$cycle/airports.json)
-          for url in "https://aeronav.faa.gov/d-tpp/$cycle/$pdf" "https://api.weather.gov/stations/KASE/observations/latest"; do
+          for url in "https://aeronav.faa.gov/d-tpp/$cycle/$pdf" "https://api.weather.gov/stations/KASE/observations/latest" "https://aip.dfs.de/MilAIP/scripts/getAmdtData.php?amdt=0"; do
             echo "== $url"
             curl -s -o /dev/null -D - -H "Origin: $origin" -H "User-Agent: Frostline-web-check" "$url" | grep -iE '^(HTTP/|access-control-|content-type)' || true
           done
