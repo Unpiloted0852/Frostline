@@ -39,6 +39,19 @@ Always check the result against the chart. You are responsible for the altitudes
 Download the APK from [Releases](https://github.com/Unpiloted0852/Frostline/releases/latest).
 The app checks for new versions itself (button in the top bar).
 
+## Web version (iPhone and any browser)
+
+`web/` is a web page with the same calculator (FIH table, ICAO formula, CENOR) and the FAA approach
+corrections: pick an airport and an approach, enter the DA/MDA from the chart, and get every coded
+altitude and MSA with the Table 4.4 decision, the corrected value and the ATC call. It reads the
+altitudes from the FAA's coded data (CIFP) rather than from the chart, and opens the chart itself from
+the FAA's site instead of drawing on it. CENOR approach charts are not included (copyright). It can be
+added to the home screen and works offline once loaded. METARs come from the National Weather Service
+API (api.weather.gov), US stations only.
+
+The `Web` workflow rebuilds the FAA data every day (`tools/build-data.mjs`) and publishes the page on
+GitHub Pages from `main`. Test the engine with `node --test web/test/engine.test.mjs`.
+
 ## Build
 
 ```

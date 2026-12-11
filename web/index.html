@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Frostline</title>
+  <meta name="description" content="Cold temperature altitude corrections for instrument approaches: FIH table, ICAO formula and CENOR, with AFMAN 11-202V3 Table 4.4 for FAA approaches.">
+  <meta name="theme-color" content="#F6FAFE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1621" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Frostline">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Frostline</h1>
+    <span id="cycle" class="muted small"></span>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#/calc" id="tab-calc">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v4h10V4H7zm0 7v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v6h2v-6h-2zM7 15v2h2v-2H7zm4 0v2h2v-2h-2z"/></svg>
+      <span>Calculator</span>
+    </a>
+    <a href="#/approaches" id="tab-apr">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19v-2zm7.18-5.73 4.35 1.16 5.31 1.42a1.5 1.5 0 0 0 .78-2.9l-5.31-1.42-2.76-9.02-1.93-.52v8.28L5.15 9.94l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.44z"/></svg>
+      <span>Approaches</span>
+    </a>
+  </nav>
+
+  <noscript><p class="card">Frostline needs JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

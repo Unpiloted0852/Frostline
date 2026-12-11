@@ -1,0 +1,89 @@
+# Builds the Frostline web page (web/) with fresh FAA data, and publishes it on GitHub Pages from
+# main. Other branches only build it, check it and keep a preview with screenshots.
+name: Web
+
+on:
+  push:
+    branches: [main, web]
+    paths: ["web/**", "tools/**", ".github/workflows/web.yml"]
+  schedule:
+    - cron: "17 9 * * *" # daily, to pick up each new 28-day FAA cycle
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test
+        run: node --test web/test/engine.test.mjs
+      - name: Build FAA data
+        run: node tools/build-data.mjs site
+      - name: Add the page
+        run: |
+          cp -r web/index.html web/style.css web/sw.js web/manifest.webmanifest web/js web/icons site/
+          echo "Site size: $(du -sh site | cut -f1), $(find site -type f | wc -l) files"
+      - name: Check the FAA and NWS servers allow the page's requests
+        continue-on-error: true
+        run: |
+          origin="https://unpiloted0852.github.io"
+          cycle=$(jq -r '.cycles[0].ident' site/data/cycles.json)
+          pdf=$(jq -r '.[0][6][0][1]' site/data/$cycle/airports.json)
+          for url in "https://aeronav.faa.gov/d-tpp/$cycle/$pdf" "https://api.weather.gov/stations/KASE/observations/latest"; do
+            echo "== $url"
+            curl -s -o /dev/null -D - -H "Origin: $origin" -H "User-Agent: Frostline-web-check" "$url" | grep -iE '^(HTTP/|access-control-|content-type)' || true
+          done
+      - name: Screenshots
+        if: github.ref != 'refs/heads/main'
+        run: |
+          cd site && python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 1
+          cycle=$(jq -r '.cycles[0].ident' site/data/cycles.json)
+          pdf=$(jq -r '.[] | select(.[0]=="ASE") | .[6][0][1]' site/data/$cycle/airports.json)
+          mkdir -p shots
+          shot() {
+            google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars $3 \
+              --window-size=400,1400 --virtual-time-budget=8000 --screenshot="shots/$1.png" "http://localhost:8080/$2" 2>/dev/null
+          }
+          shot calculator "#/calc"
+          shot calculator-dark "#/calc" --force-dark-mode
+          shot airports "#/approaches"
+          shot airport "#/apt/ASE"
+          shot approach "#/apt/ASE/$pdf"
+          ls -l shots
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: preview
+          path: |
+            shots
+            site
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
