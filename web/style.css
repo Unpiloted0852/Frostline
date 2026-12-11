@@ -168,7 +168,6 @@ button.chip:disabled { opacity: .45; }
 .fact-row { padding: 10px 0 2px; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 20%, transparent); }
 .chart-frame { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
 .chart-frame canvas.chart { display: block; width: 100%; height: auto; }
-.chart-buttons { position: absolute; top: 8px; right: 8px; display: flex; gap: 8px; }
 button.round { width: 40px; height: 40px; padding: 0; border-radius: 50%; justify-content: center; font-size: 20px; background: var(--chip); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .alt-head { display: flex; gap: 10px; align-items: center; }
 .alt-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -177,5 +176,27 @@ button.round { width: 40px; height: 40px; padding: 0; border-radius: 50%; justif
 .alt-card { padding: 12px 14px; }
 .viewer { position: fixed; inset: 0; z-index: 50; background: #fff; display: flex; flex-direction: column; }
 .viewer-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
-.viewer-scroll img { display: block; width: 100%; height: auto; }
-.viewer-bar { position: absolute; top: calc(env(safe-area-inset-top) + 10px); right: 10px; display: flex; gap: 8px; }
+.viewer-scroll img { display: block; width: 100%; height: auto; margin: 0 auto; }
+.viewer-bar { order: -1; display: flex; justify-content: flex-end; gap: 8px; padding: calc(env(safe-area-inset-top) + 8px) 10px 8px; border-bottom: 1px solid #d5dde5; background: #fff; }
+
+/* The chart screen: one column on a phone, in the app's order. */
+.chart-screen, .cs-head, .cs-list { display: flex; flex-direction: column; gap: 12px; }
+.cs-chart { display: flex; flex-direction: column; gap: 8px; }
+.chart-bar { display: flex; gap: 8px; align-items: center; }
+.chart-bar .seg { flex: 1; margin-top: 0; }
+.chart-bar button.round { flex: none; box-shadow: none; }
+
+/* A computer screen: the chart stays in view beside the settings and the list. */
+@media (min-width: 1100px) {
+  main:has(.chart-screen) { max-width: 1500px; }
+  .chart-screen {
+    display: grid; align-items: start; gap: 12px 28px;
+    grid-template-columns: minmax(400px, 480px) minmax(0, 1fr);
+    grid-template-areas: "head chart" "list chart";
+  }
+  .cs-head { grid-area: head; }
+  .cs-list { grid-area: list; }
+  .cs-chart { grid-area: chart; position: sticky; top: 64px; }
+  .cs-chart .chart-frame { display: flex; justify-content: center; }
+  .cs-chart .chart-frame canvas.chart { width: auto; max-width: 100%; max-height: calc(100vh - 200px); }
+}

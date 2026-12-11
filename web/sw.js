@@ -1,6 +1,6 @@
 // Frostline offline support: the page itself works offline once opened; FAA data is kept as it is
 // read, per cycle. Bump VERSION when the page's files change.
-const VERSION = "frostline-web-2";
+const VERSION = "frostline-web-3";
 const SHELL = ["./", "index.html", "style.css", "manifest.webmanifest", "js/app.js", "js/engine.js", "js/cifp.js", "js/rules.js", "js/plan.js", "js/config.js",
   "js/chart/text.js", "js/chart/raster.js", "js/chart/reader.js", "js/chart/planner.js", "js/chart/annotator.js", "js/chart/work.js",
   "icons/icon-192.png", "icons/apple-touch-icon.png"];

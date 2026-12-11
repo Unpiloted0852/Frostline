@@ -52,6 +52,8 @@ const store = {
 
 const intOrNull = (s) => (/^\s*-?\d+\s*$/.test(String(s ?? "")) ? parseInt(s, 10) : null);
 const view = () => document.getElementById("view");
+/** replaceChildren that skips the null and false that conditional children leave. */
+const put = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter((x) => x != null && x !== false && x !== ""));
 
 function numberField(label, value, onInput, { suffix = "ft", placeholder = "", hint = null, allowNegative = true } = {}) {
   const input = h("input", {
@@ -700,7 +702,7 @@ function chartScreen(a, chart, airport, approaches, open) {
     if (shown === c) return;
     shown = c;
     c.className = "chart";
-    picture.replaceChildren(c, h("div.chart-buttons", shareButton, fullButton));
+    picture.replaceChildren(c);
   }
 
   function fullScreen() {
@@ -708,7 +710,9 @@ function chartScreen(a, chart, airport, approaches, open) {
     const img = h("img", { alt: "Approach chart", src: src.toDataURL("image/png") });
     let zoom = 1;
     const box = h("div.viewer-scroll", img);
-    const setZoom = (z) => { zoom = Math.max(1, Math.min(6, z)); img.style.width = `${zoom * 100}%`; };
+    // Zoom 1 shows the whole chart: its width fits the screen, or its height on a wide screen.
+    const fit = () => Math.min(1, (box.clientHeight / src.height) * src.width / Math.max(1, box.clientWidth));
+    const setZoom = (z) => { zoom = Math.max(1, Math.min(8, z)); img.style.width = `${zoom * fit() * 100}%`; };
     const close = () => { overlay.remove(); document.body.style.overflow = ""; };
     const overlay = h("div.viewer",
       box,
@@ -737,6 +741,7 @@ function chartScreen(a, chart, airport, approaches, open) {
     box.addEventListener("pointercancel", end);
     document.body.style.overflow = "hidden";
     document.body.append(overlay);
+    setZoom(1);
   }
 
   async function shareChart() {
@@ -801,14 +806,14 @@ function chartScreen(a, chart, airport, approaches, open) {
     }
     if (id !== evalId) return;
     // The chips and what goes with them.
-    chips.replaceChildren(
+    put(chips,
       open.fieldElevationFt != null && chip(s.choice === "field", `${a.ident} · ${ft(open.fieldElevationFt)} ft`, () => { s.choice = "field"; rebuilt(); }),
       note && chip(s.choice === "remote", remote?.elevationFt != null ? `${remote.icao} · ${ft(remote.elevationFt)} ft (remote)` : `${note.ident} (remote)`,
         () => { s.choice = "remote"; rebuilt(); }, remote?.elevationFt == null),
       chip(s.choice === "other", "Other", () => { s.choice = "other"; rebuilt(); }));
     if (!sourceBits.childElementCount || sourceBits.dataset.choice !== s.choice) {
       sourceBits.dataset.choice = s.choice;
-      sourceBits.replaceChildren(
+      put(sourceBits,
         s.choice === "other" && numberField("Altimeter source elevation", s.other, (v) => { s.other = v; save(); refresh(); }),
         s.choice === "remote" && note && h("div.small.muted", { style: "margin-top:4px" },
           `The chart's remote altimeter note is applied to the DA/MDA first, then the result is corrected from ${remote?.icao ?? note.ident}'s elevation (AFMAN 11-202V3 4.52.2).`),
@@ -886,19 +891,23 @@ function chartScreen(a, chart, airport, approaches, open) {
   refresh();
   showPicture();
 
-  return [
-    cycleNote(),
-    h("div", h("a", { href: `#/apt/${encodeURIComponent(a.ident)}` }, `‹ ${a.ident}`)),
-    h("div.card",
-      h("h2", { style: "margin:0" }, chart.title),
-      h("div.small.muted", `${a.ident} · ${titleCase(a.name)} · cycle ${data.cycle.ident}`)),
-    conditions,
-    decision,
-    warnings,
-    h("div", toggle, h("div", { style: "height:8px" }), picture),
-    list,
-    h("footer.note", "Frostline reads the altitudes from the chart and checks them against the FAA's coded procedure. Compare the list with the chart before you fly it."),
-  ];
+  // One column on a phone, in the app's order; on a wide screen the chart stays beside the rest.
+  return h("div.chart-screen",
+    h("div.cs-head",
+      cycleNote(),
+      h("div", h("a", { href: `#/apt/${encodeURIComponent(a.ident)}` }, `‹ ${a.ident}`)),
+      h("div.card",
+        h("h2", { style: "margin:0" }, chart.title),
+        h("div.small.muted", `${a.ident} · ${titleCase(a.name)} · cycle ${data.cycle.ident}`)),
+      conditions,
+      decision,
+      warnings),
+    h("div.cs-chart",
+      h("div.chart-bar", toggle, shareButton, fullButton),
+      picture),
+    h("div.cs-list",
+      list,
+      h("footer.note", "Frostline reads the altitudes from the chart and checks them against the FAA's coded procedure. Compare the list with the chart before you fly it.")));
 }
 
 // --- Routing ---------------------------------------------------------------------------------------------
