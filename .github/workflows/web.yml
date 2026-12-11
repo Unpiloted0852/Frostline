@@ -61,6 +61,13 @@ jobs:
           shot airport "#/apt/ASE"
           shot approach "#/apt/ASE/$pdf"
           ls -l shots
+          # The text each view shows, as a check that the page works
+          for route in "#/calc" "#/apt/ASE" "#/apt/ASE/$pdf"; do
+            echo "===== $route"
+            google-chrome --headless=new --no-sandbox --disable-gpu --enable-logging=stderr --v=0 --virtual-time-budget=8000 --dump-dom "http://localhost:8080/$route" 2>/tmp/err.txt \
+              | python3 -c 'import sys,re,html; t=re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>","",sys.stdin.read()); t=re.sub(r"<(/div|/h2|/p|br|/li|/a|/summary|/label|/button)[^>]*>","\n",t); print("\n".join(l.strip() for l in html.unescape(re.sub(r"<[^>]+>"," ",t)).splitlines() if l.strip())[:6000])'
+            grep -iE 'CONSOLE|Uncaught' /tmp/err.txt | head -20 || true
+          done
       - uses: actions/upload-artifact@v4
         if: github.ref != 'refs/heads/main'
         with:
