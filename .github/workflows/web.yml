@@ -5,7 +5,7 @@ name: Web
 on:
   push:
     branches: [main, web]
-    paths: ["web/**", "tools/**", ".github/workflows/web.yml"]
+    paths: ["web/**", "tools/**", "core/**", ".github/workflows/web.yml"]
   schedule:
     - cron: "17 9 * * *" # daily, to pick up each new 28-day FAA cycle
   workflow_dispatch:
@@ -26,12 +26,15 @@ jobs:
         with:
           node-version: 22
       - name: Test
-        run: node --test web/test/engine.test.mjs
+        run: |
+          cd web
+          npm install --no-save --no-audit --no-fund pdfjs-dist@4.10.38 @napi-rs/canvas@0.1.65
+          node --test test/*.test.mjs
       - name: Build FAA data
         run: node tools/build-data.mjs site
       - name: Add the page
         run: |
-          cp -r web/index.html web/style.css web/sw.js web/manifest.webmanifest web/js web/icons site/
+          cp -r web/index.html web/style.css web/sw.js web/manifest.webmanifest web/js web/icons web/vendor site/
           echo "Site size: $(du -sh site | cut -f1), $(find site -type f | wc -l) files"
       - name: Check the FAA and NWS servers allow the page's requests
         continue-on-error: true
@@ -81,6 +84,27 @@ jobs:
         with:
           path: site
 
+
+  # The web port of the chart reader against the app's own (core/), chart by chart. Only reports.
+  parity:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The app's reading
+        run: ./gradlew -q :core:test --tests '*WebReference*' -Dweb.reference=$PWD/ref.json -Dweb.glyphs=$PWD/glyphs
+      - name: Compare
+        run: |
+          cd web
+          npm install --no-save --no-audit --no-fund pdfjs-dist@4.10.38 @napi-rs/canvas@0.1.65
+          node test/parity.mjs ../ref.json ../glyphs
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build

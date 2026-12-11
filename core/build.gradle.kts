@@ -24,6 +24,9 @@ dependencies {
 // Opt-in sweep over a folder of charts: ./gradlew :core:test --tests '*ChartSweep*' -Dsweep.dir=...
 tasks.withType<Test>().configureEach {
     System.getProperty("sweep.dir")?.let { systemProperty("sweep.dir", it) }
+    // The web version's parity check (web/test/parity.mjs) reads what WebReference writes.
+    System.getProperty("web.reference")?.let { systemProperty("web.reference", it) }
+    System.getProperty("web.glyphs")?.let { systemProperty("web.glyphs", it) }
     System.getProperty("cenor.volume")?.let { systemProperty("cenor.volume", it) }
     System.getProperty("cenor.mins")?.let { systemProperty("cenor.mins", it) }
     System.getProperty("cenor.page")?.let { systemProperty("cenor.page", it) }

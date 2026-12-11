@@ -8,3 +8,6 @@ local.properties
 
 # CENOR FLIP charts are under the CENOR nations' copyright: kept locally for tests, never published.
 core/src/test/resources/cenor/
+
+# The web tests install pdf.js and a canvas here
+web/node_modules
