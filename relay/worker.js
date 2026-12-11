@@ -6,6 +6,7 @@
 // Set up (free Cloudflare account): Workers & Pages > Create application > the Hello World
 // template > Deploy. Then Edit code, replace everything with this file, and Deploy again. The
 // Worker's address (https://NAME.SUBDOMAIN.workers.dev) goes in web/js/config.js as CHART_RELAY.
+// Or, signed in with `npx wrangler login`, run `npx wrangler deploy` in this folder (wrangler.toml).
 
 const ALLOWED_ORIGINS = ["https://unpiloted0852.github.io"];
 const CHART = /^\/d-tpp\/(\d{4})\/([0-9A-Z]{1,20}\.PDF)$/;

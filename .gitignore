@@ -11,3 +11,6 @@ core/src/test/resources/cenor/
 
 # The web tests install pdf.js and a canvas here
 web/node_modules
+
+# Wrangler's local state when deploying the chart relay
+relay/.wrangler/

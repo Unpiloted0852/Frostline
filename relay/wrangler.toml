@@ -1,0 +1,5 @@
+# Deploy: npx wrangler deploy (from this folder, signed in to the Cloudflare account that runs it)
+name = "frostline-charts"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
