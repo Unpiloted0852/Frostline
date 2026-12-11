@@ -11,13 +11,16 @@ const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome
 const sizes = { phone: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, computer: { width: 1440, height: 900 } };
 const routes = { calc: "#/calc", airports: "#/approaches", airport: "#/apt/ASE", chart: `#/apt/ASE/${pdf}` };
 
-for (const [size, viewport] of Object.entries(sizes)) {
-  for (const [name, route] of Object.entries(routes)) {
+const runs = [...Object.keys(sizes).flatMap((size) => Object.keys(routes).map((name) => [size, name, false])), ["phone", "chart", true]];
+for (const [size0, name, dark] of runs) {
+  const viewport = sizes[size0], route = routes[name], size = dark ? `${size0}-dark` : size0;
+  {
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     await page.setViewport(viewport);
+    if (dark) await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);
     await page.goto(`${base}/${route}`, { waitUntil: "networkidle0" });
     if (name === "chart") {
       await page.waitForSelector(".chart-frame canvas", { timeout: 60000 }).catch(() => errors.push("the chart was not drawn within 60 s"));
