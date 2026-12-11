@@ -49,14 +49,18 @@ jobs:
       - name: Screenshots
         if: github.ref != 'refs/heads/main'
         run: |
-          cd site && python3 -m http.server 8080 >/dev/null 2>&1 &
-          sleep 1
           cycle=$(jq -r '.cycles[0].ident' site/data/cycles.json)
           pdf=$(jq -r '.[] | select(.[0]=="ASE") | .[6][0][1]' site/data/$cycle/airports.json)
+          # The preview serves the chart itself, in place of the relay the live page uses.
+          mkdir -p preview/d-tpp/$cycle && cp -r site/. preview/
+          curl -sfo preview/d-tpp/$cycle/$pdf -A "Frostline-web-check" "https://aeronav.faa.gov/d-tpp/$cycle/$pdf"
+          sed -i 's#^export const CHART_RELAY = .*#export const CHART_RELAY = "http://localhost:8080";#' preview/js/config.js
+          (cd preview && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 1
           mkdir -p shots
           shot() {
             google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars $3 \
-              --window-size=400,1400 --virtual-time-budget=8000 --screenshot="shots/$1.png" "http://localhost:8080/$2" 2>/dev/null
+              --window-size=400,2400 --virtual-time-budget=30000 --screenshot="shots/$1.png" "http://localhost:8080/$2" 2>/dev/null
           }
           shot calculator "#/calc"
           shot calculator-dark "#/calc" --force-dark-mode
@@ -64,11 +68,13 @@ jobs:
           shot airport "#/apt/ASE"
           shot approach "#/apt/ASE/$pdf"
           ls -l shots
+          # The approach screenshot in the log, for checking the look where the artifact can't be downloaded
+          echo "PNG-BEGIN"; base64 -w0 shots/approach.png; echo; echo "PNG-END"
           # The text each view shows, as a check that the page works
           for route in "#/calc" "#/apt/ASE" "#/apt/ASE/$pdf"; do
             echo "===== $route"
-            google-chrome --headless=new --no-sandbox --disable-gpu --enable-logging=stderr --v=0 --virtual-time-budget=8000 --dump-dom "http://localhost:8080/$route" 2>/tmp/err.txt \
-              | python3 -c 'import sys,re,html; t=re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>","",sys.stdin.read()); t=re.sub(r"<(/div|/h2|/p|br|/li|/a|/summary|/label|/button)[^>]*>","\n",t); print("\n".join(l.strip() for l in html.unescape(re.sub(r"<[^>]+>"," ",t)).splitlines() if l.strip())[:6000])'
+            google-chrome --headless=new --no-sandbox --disable-gpu --enable-logging=stderr --v=0 --virtual-time-budget=30000 --dump-dom "http://localhost:8080/$route" 2>/tmp/err.txt \
+              | python3 -c 'import sys,re,html; t=re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>","",sys.stdin.read()); t=re.sub(r"<(/div|/h2|/p|br|/li|/a|/summary|/label|/button)[^>]*>","\n",t); print("\n".join(l.strip() for l in html.unescape(re.sub(r"<[^>]+>"," ",t)).splitlines() if l.strip())[:9000])'
             grep -iE 'CONSOLE|Uncaught' /tmp/err.txt | head -20 || true
           done
       - uses: actions/upload-artifact@v4

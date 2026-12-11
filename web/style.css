@@ -151,3 +151,31 @@ details[open] > summary { display: none; }
 ul.reasons { margin: 6px 0 0; padding-left: 20px; }
 footer.note { font-size: 13px; color: var(--muted); padding: 4px; }
 a { color: var(--primary); }
+
+/* The chart screen */
+button.link { background: transparent; color: var(--primary); padding: 2px 4px; font-size: 13px; font-weight: 600; border-radius: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+button.chip { background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 14px; font-weight: 550; }
+button.chip.on { background: var(--chip); border-color: transparent; }
+button.chip.on::before { content: "✓ "; }
+button.chip:disabled { opacity: .45; }
+.decision { border: none; }
+.decision.all { background: var(--warn-bg); color: var(--warn); }
+.decision.faf { background: var(--chip); color: var(--text); }
+.decision.none { background: var(--soft); color: var(--text); }
+.decision button.text { color: inherit; text-decoration: underline; padding: 8px 0 0; font-size: 14px; }
+.decision-facts { margin-top: 6px; }
+.fact-row { padding: 10px 0 2px; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 20%, transparent); }
+.chart-frame { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+.chart-frame canvas.chart { display: block; width: 100%; height: auto; }
+.chart-buttons { position: absolute; top: 8px; right: 8px; display: flex; gap: 8px; }
+button.round { width: 40px; height: 40px; padding: 0; border-radius: 50%; justify-content: center; font-size: 20px; background: var(--chip); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.alt-head { display: flex; gap: 10px; align-items: center; }
+.alt-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.alt-context { margin-top: 2px; color: var(--muted); font-size: 15px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.alt-value { font-size: 19px; font-weight: 650; white-space: nowrap; }
+.alt-card { padding: 12px 14px; }
+.viewer { position: fixed; inset: 0; z-index: 50; background: #fff; display: flex; flex-direction: column; }
+.viewer-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+.viewer-scroll img { display: block; width: 100%; height: auto; }
+.viewer-bar { position: absolute; top: calc(env(safe-area-inset-top) + 10px); right: 10px; display: flex; gap: 8px; }

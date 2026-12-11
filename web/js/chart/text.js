@@ -113,9 +113,12 @@ const mul = (m, n) => [
   m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5],
 ];
 
-/** PDFBox TextPosition.getDir(): the text direction rounded to 0, 90, 180 or 270. */
+/**
+ * PDFBox TextPosition.getDir(): the text direction rounded to 0, 90, 180 or 270. PDFBox 2.0 reads
+ * its "a" from scaleY and its "d" from scaleX, so the two are swapped here to match it.
+ */
 function dirOf(m) {
-  const [a, b, c, d] = m;
+  const [d, b, c, a] = m;
   if (a > 0 && Math.abs(b) < d && Math.abs(c) < a && d > 0) return 0;
   if (a < 0 && Math.abs(b) < Math.abs(d) && Math.abs(c) < Math.abs(a) && d < 0) return 180;
   if (Math.abs(a) < Math.abs(c) && b > 0 && c < 0 && Math.abs(d) < b) return 90;

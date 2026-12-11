@@ -4,6 +4,9 @@ import { calculate, ft, temp, Method, METHOD_LABEL } from "./engine.js";
 import { Cycle, parseAirport, matchApproaches } from "./cifp.js";
 import { mountainousAreaAt, Scope } from "./rules.js";
 import { plan, Role } from "./plan.js";
+import { CHART_RELAY } from "./config.js";
+import { AltitudeKind, KIND_LABEL, KIND_ORDER } from "./chart/reader.js";
+import { ChartRole } from "./chart/planner.js";
 
 const MIN_TEMP = -60;
 const MAX_TEMP = 15;
@@ -396,6 +399,16 @@ async function approachView(ident, pdf, renderedBy) {
   const airport = await cifpAirport(a.icao, a.faaId);
   if (renderedBy !== renderId) return []; // the user moved on while this loaded
   const approaches = airport ? matchApproaches(chart.title, airport.approaches) : [];
+  const key = `${data.cycle.ident}/${pdf}`;
+  const opened = charts.get(key);
+  if (opened?.open && !opened.open.outlined) return chartScreen(a, chart, airport, approaches, opened.open);
+  if (!opened && CHART_RELAY) openFromRelay(key, a, chart, airport, approaches);
+  return codedView(a, chart, airport, approaches, charts.get(key));
+}
+
+/** The approach from the FAA coded data alone, with the pilot's own minimums: when the chart can't be read. */
+function codedView(a, chart, airport, approaches, opened) {
+  const pdf = chart.pdf;
   const { s, save } = chartState(`${data.cycle.ident}/${pdf}`);
   const chartUrl = new Cycle(Date.parse(data.cycle.effective + "T00:00:00Z")).chartUrl(pdf);
 
@@ -542,13 +555,349 @@ async function approachView(ident, pdf, renderedBy) {
     h("div.card",
       h("h2", chart.title),
       h("div.small.muted", `${a.ident} · ${titleCase(a.name)} · cycle ${data.cycle.ident}`),
-      h("div.chart-link", h("a.button.quiet", { href: chartUrl, target: "_blank", rel: "noopener" }, "Open the FAA chart (PDF)")),
+      chartOpener(a, chart, airport, approaches, opened, chartUrl),
       !airport && h("p.small.warn", { style: "padding:8px;border-radius:8px" }, "This airport isn't in the FAA coded data (CIFP). Enter the altitudes from the chart."),
       airport && !approaches.length && h("p.small.warn", { style: "padding:8px;border-radius:8px" }, "This chart has no FAA coded procedure (military and copter charts often don't). Enter its altitudes from the chart below.")),
     conditions,
     results,
     minimumsCard,
     h("footer.note", "The list comes from the FAA's coded data (CIFP) for this approach and all its transitions, so the chart may show fewer. Check each one against the chart and add any the chart shows that aren't here. You are responsible for the altitudes you fly."),
+  ];
+}
+
+// --- The chart, read and corrected as in the app --------------------------------------------------------
+
+/** Opened charts by cycle/pdf: { loading } | { open } | { error }. Kept for the visit. */
+const charts = new Map();
+let pdfjsModule = null;
+
+async function pdfjs() {
+  if (!pdfjsModule) {
+    pdfjsModule = await import("../vendor/pdfjs/pdf.min.mjs");
+    pdfjsModule.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
+  }
+  return pdfjsModule;
+}
+
+const makeCanvas = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
+
+async function openChartBytes(key, bytes, chart, airport, approaches) {
+  charts.set(key, { loading: "Reading the chart…" });
+  render();
+  try {
+    const [lib, work] = await Promise.all([pdfjs(), import("./chart/work.js")]);
+    const open = await work.openChart(lib, bytes, {
+      makeCanvas, airport, approaches,
+      standardFontDataUrl: new URL("../vendor/pdfjs/standard_fonts/", import.meta.url).href,
+    });
+    charts.set(key, { open, work });
+  } catch (e) {
+    charts.set(key, { error: `Couldn't read the chart: ${e.message || e}` });
+  }
+  render();
+}
+
+/** The chart PDF through the relay, kept in the browser's cache for offline use. */
+async function openFromRelay(key, a, chart, airport, approaches) {
+  charts.set(key, { loading: "Getting the chart…" });
+  const url = `${CHART_RELAY.replace(/\/+$/, "")}/d-tpp/${data.cycle.ident}/${encodeURIComponent(chart.pdf)}`;
+  try {
+    let r = null;
+    const cache = "caches" in self ? await caches.open("frostline-charts") : null;
+    if (cache) r = await cache.match(url);
+    if (!r) {
+      r = await fetch(url);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (cache) await cache.put(url, r.clone());
+    }
+    await openChartBytes(key, new Uint8Array(await r.arrayBuffer()), chart, airport, approaches);
+  } catch (e) {
+    charts.set(key, { error: navigator.onLine ? "Couldn't get the chart from the FAA. Open it below and pick the file, or try again." : "You're offline and this chart hasn't been opened before." });
+    render();
+  }
+}
+
+/** The card part that gets the chart: progress, an error, or a way to open the PDF as a file. */
+function chartOpener(a, chart, airport, approaches, opened, chartUrl) {
+  const key = `${data.cycle.ident}/${chart.pdf}`;
+  const pick = h("input", { type: "file", accept: "application/pdf,.pdf", style: "display:none",
+    onchange: async (e) => {
+      const f = e.target.files?.[0];
+      if (f) openChartBytes(key, new Uint8Array(await f.arrayBuffer()), chart, airport, approaches);
+    } });
+  return h("div",
+    opened?.loading && h("p.small.muted", { style: "margin:10px 0 0" }, opened.loading),
+    opened?.error && h("p.small.warn", { style: "padding:8px;border-radius:8px;margin:10px 0 0" }, opened.error),
+    opened?.open?.outlined && h("p.small.warn", { style: "padding:8px;border-radius:8px;margin:10px 0 0" },
+      "This chart's lettering is drawn as outlines, which the web version can't read yet. The list below comes from the FAA coded data."),
+    !opened?.loading && !opened?.open && h("p.small.muted", { style: "margin:10px 0 0" },
+      CHART_RELAY ? "" : "To see the corrections drawn on the chart: open the FAA chart, save the PDF to your phone, then pick it here."),
+    h("div.chart-link", { style: "display:flex;gap:8px;flex-wrap:wrap" },
+      h("a.button.quiet", { href: chartUrl, target: "_blank", rel: "noopener" }, "Open the FAA chart (PDF)"),
+      !opened?.loading && !opened?.open && h("button.quiet", { type: "button", onclick: () => pick.click() }, "Pick the chart file"),
+      CHART_RELAY && opened?.error && h("button.quiet", { type: "button", onclick: () => { charts.delete(key); render(); } }, "Try again")),
+    pick);
+}
+
+const SCOPE_TITLE = {
+  [Scope.ALL]: ["Correct all altitudes", "all"],
+  [Scope.INSIDE_FAF_OR_BELOW_1000]: ["Correct inside the FAF and below 1,000 ft", "faf"],
+  [Scope.NONE]: ["No correction required", "none"],
+};
+
+/** What a chart's altitude is, for the list: the role first, then the line of minimums or kind. */
+function chartScreen(a, chart, airport, approaches, open) {
+  const key = `${data.cycle.ident}/${chart.pdf}`;
+  const { work } = charts.get(key);
+  const all = store.get("chartScreen", {});
+  const s = all[key] || { choice: open.fieldElevationFt != null ? "field" : "other", other: "", mountainous: null, high: null, original: false, facts: false };
+  const save = () => { const now = store.get("chartScreen", {}); now[key] = s; const k = Object.keys(now); if (k.length > 40) delete now[k[0]]; store.set("chartScreen", now); };
+  const rebuilt = () => { save(); render(); };
+
+  const station = a.icao || null;
+  const metarLine = h("div.small.muted", metar.station === station ? metar.text : "");
+  const tempControl = temperatureControl(state.tempC, setTemp, station && h("button.link", { type: "button",
+    onclick: async (e) => {
+      e.target.textContent = "· …";
+      const r = await fetchMetar(station);
+      e.target.textContent = "· METAR";
+      metarLine.textContent = r.text;
+      if (r.tempC != null) tempControl.set(r.tempC);
+    } }, "· METAR"));
+
+  // The remote altimeter source the chart's note names, and its elevation from the CIFP.
+  const remoteLabel = h("span");
+  let remote = null;
+  const chips = h("div.chips");
+  const sourceBits = h("div");
+  const chip = (on, label, onclick, disabled = false) => h("button.chip" + (on ? ".on" : ""), { type: "button", disabled, "aria-pressed": String(on), onclick }, label);
+
+  const conditions = h("div.card",
+    tempControl, metarLine,
+    segmented([[Method.FIH_TABLE, "FIH table"], [Method.ICAO_FORMULA, "ICAO formula"]], state.method === Method.CENOR ? Method.FIH_TABLE : state.method,
+      (m) => { state.method = m; store.set("method", m); render(); }),
+    h("div.small.muted", { style: "margin:12px 0 4px;font-weight:600" }, "Altimeter setting from"),
+    chips, sourceBits);
+
+  const decision = h("div");
+  const warnings = h("div", { style: "display:flex;flex-direction:column;gap:12px" });
+  const picture = h("div.chart-frame", { role: "button", "aria-label": "Show the chart full screen" });
+  const list = h("div", { style: "display:flex;flex-direction:column;gap:10px" });
+  let shown = null; // the canvas on screen
+  let annotatedCanvas = null;
+
+  const toggle = segmented([["corrected", "Corrected"], ["original", "Original"]], s.original ? "original" : "corrected", (v) => {
+    s.original = v === "original"; save();
+    toggle.querySelectorAll("button").forEach((b, i) => { const on = (i === 1) === s.original; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    showPicture();
+  });
+  const shareButton = h("button.round", { type: "button", "aria-label": "Share the corrected chart", onclick: (e) => { e.stopPropagation(); shareChart(); } }, "⇪");
+  const fullButton = h("button.round", { type: "button", "aria-label": "Full screen", onclick: (e) => { e.stopPropagation(); fullScreen(); } }, "⤢");
+  picture.addEventListener("click", () => fullScreen());
+
+  function showPicture() {
+    const c = s.original || !annotatedCanvas ? open.original : annotatedCanvas;
+    if (shown === c) return;
+    shown = c;
+    c.className = "chart";
+    picture.replaceChildren(c, h("div.chart-buttons", shareButton, fullButton));
+  }
+
+  function fullScreen() {
+    const src = shown;
+    const img = h("img", { alt: "Approach chart", src: src.toDataURL("image/png") });
+    let zoom = 1;
+    const box = h("div.viewer-scroll", img);
+    const setZoom = (z) => { zoom = Math.max(1, Math.min(6, z)); img.style.width = `${zoom * 100}%`; };
+    const close = () => { overlay.remove(); document.body.style.overflow = ""; };
+    const overlay = h("div.viewer",
+      box,
+      h("div.viewer-bar",
+        h("button.round", { type: "button", "aria-label": "Zoom out", onclick: () => setZoom(zoom / 1.5) }, "−"),
+        h("button.round", { type: "button", "aria-label": "Zoom in", onclick: () => setZoom(zoom * 1.5) }, "+"),
+        h("button.round", { type: "button", "aria-label": "Close", onclick: close }, "✕")));
+    // Pinch to zoom, keeping the point between the fingers in place.
+    const touches = new Map();
+    let start = null;
+    box.addEventListener("pointerdown", (e) => { touches.set(e.pointerId, e); });
+    box.addEventListener("pointermove", (e) => {
+      if (!touches.has(e.pointerId)) return;
+      touches.set(e.pointerId, e);
+      if (touches.size !== 2) return;
+      const [p, q] = [...touches.values()];
+      const d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY);
+      const mx = (p.clientX + q.clientX) / 2, my = (p.clientY + q.clientY) / 2;
+      if (!start) { start = { d, zoom, x: (box.scrollLeft + mx) / zoom, y: (box.scrollTop + my) / zoom }; return; }
+      setZoom(start.zoom * d / start.d);
+      box.scrollLeft = start.x * zoom - mx;
+      box.scrollTop = start.y * zoom - my;
+    });
+    const end = (e) => { touches.delete(e.pointerId); if (touches.size < 2) start = null; };
+    box.addEventListener("pointerup", end);
+    box.addEventListener("pointercancel", end);
+    document.body.style.overflow = "hidden";
+    document.body.append(overlay);
+  }
+
+  async function shareChart() {
+    const c = annotatedCanvas || open.original;
+    const blob = await new Promise((res) => c.toBlob(res, "image/png"));
+    const name = `${a.ident} ${chart.title} ${temp(state.tempC)}.png`.replace(/[\\/:*?"<>|]/g, "-");
+    const file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: `${a.ident} ${chart.title}` }); } catch { /* cancelled */ }
+      return;
+    }
+    const link = h("a", { href: URL.createObjectURL(blob), download: name });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  }
+
+  function factRow(title, fact, override, set) {
+    const found = fact.value == null ? "Unknown" : fact.value ? "Yes" : "No";
+    return h("div.fact-row",
+      h("div", { style: "font-weight:550" }, title),
+      h("div.small", override == null ? `${found}: ${fact.source}` : `Set by you (Frostline found: ${found.toLowerCase()})`),
+      h("div.chips", { style: "margin-top:6px" },
+        chip(override == null, "As found", () => { set(null); rebuilt(); }),
+        chip(override === true, "Yes", () => { set(true); rebuilt(); }),
+        chip(override === false, "No", () => { set(false); rebuilt(); })));
+  }
+
+  function altitudeCard(x, places) {
+    const c = x.calculation;
+    const stepsList = c ? [...(x.baseFt !== x.found.feet ? [`Remote altimeter note: ${ft(x.found.feet)} → ${ft(x.baseFt)} ft`] : []), ...c.steps] : null;
+    const head = h("div.alt-head",
+      h("div", { style: "min-width:0;flex:1" },
+        h("div.alt-tags", h("span.badge", x.role),
+          x.found.kind !== AltitudeKind.CHARTED && h("span.small.muted", x.found.minimumsLine ?? KIND_LABEL[x.found.kind]),
+          places > 1 && h("span.small.muted", `${places} places on the chart`)),
+        h("div.alt-context", x.found.context)),
+      h("div", { style: "text-align:right" },
+        x.corrected
+          ? [h("div.alt-value.red", ft(x.correctedFt)),
+            h("div.small.muted", `${ft(x.found.feet)}${x.baseFt !== x.found.feet ? ` → ${ft(x.baseFt)}` : ""} + ${ft(c.correctionFt)}`)]
+          : h("div.alt-value.muted", ft(x.found.feet))));
+    return h("div.card.alt-card",
+      head,
+      h("div.small.muted", { style: "margin-top:4px" }, x.why),
+      x.adviseAtc && h("div", { style: "margin-top:6px" }, h("span.badge.atc", "Advise ATC")),
+      stepsList && steps(stepsList));
+  }
+
+  let timer = null;
+  let evalId = 0;
+  refresh = () => {
+    clearTimeout(timer);
+    timer = setTimeout(evaluateNow, 180); // let the slider settle
+  };
+
+  async function evaluateNow() {
+    const id = ++evalId;
+    const note = open.reading?.remoteAltimeter ?? null;
+    if (note && remote?.ident !== note.ident) {
+      const ra = await cifpAirport(findAirport(note.ident)?.icao, note.ident);
+      remote = ra ? { ident: note.ident, icao: ra.icao, elevationFt: ra.elevationFt } : { ident: note.ident, icao: null, elevationFt: null };
+    }
+    if (id !== evalId) return;
+    // The chips and what goes with them.
+    chips.replaceChildren(
+      open.fieldElevationFt != null && chip(s.choice === "field", `${a.ident} · ${ft(open.fieldElevationFt)} ft`, () => { s.choice = "field"; rebuilt(); }),
+      note && chip(s.choice === "remote", remote?.elevationFt != null ? `${remote.icao} · ${ft(remote.elevationFt)} ft (remote)` : `${note.ident} (remote)`,
+        () => { s.choice = "remote"; rebuilt(); }, remote?.elevationFt == null),
+      chip(s.choice === "other", "Other", () => { s.choice = "other"; rebuilt(); }));
+    if (!sourceBits.childElementCount || sourceBits.dataset.choice !== s.choice) {
+      sourceBits.dataset.choice = s.choice;
+      sourceBits.replaceChildren(
+        s.choice === "other" && numberField("Altimeter source elevation", s.other, (v) => { s.other = v; save(); refresh(); }),
+        s.choice === "remote" && note && h("div.small.muted", { style: "margin-top:4px" },
+          `The chart's remote altimeter note is applied to the DA/MDA first, then the result is corrected from ${remote?.icao ?? note.ident}'s elevation (AFMAN 11-202V3 4.52.2).`),
+        open.fieldElevationFt == null && h("div.small.red", { style: "margin-top:4px" },
+          "This airport isn't in the FAA coded data and its elevation isn't printed where Frostline could read it: enter it above."));
+    }
+    let source = null;
+    if (s.choice === "field" && open.fieldElevationFt != null) source = { name: a.ident, elevationFt: open.fieldElevationFt, isRemote: false };
+    else if (s.choice === "remote" && remote?.elevationFt != null) source = { name: remote.icao, elevationFt: remote.elevationFt, isRemote: true };
+    else if (s.choice === "other" && intOrNull(s.other) != null) source = { name: "Other source", elevationFt: intOrNull(s.other), isRemote: true };
+    if (!source) {
+      decision.replaceChildren(h("p.muted", { style: "margin:0 4px" }, "Choose the altimeter source to see corrections."));
+      warnings.replaceChildren(); list.replaceChildren();
+      if (!shown) showPicture();
+      return;
+    }
+    const input = { tempC: state.tempC, method: state.method === Method.CENOR ? Method.FIH_TABLE : state.method, source,
+      applyRemoteNote: s.choice === "remote", mountainousOverride: s.mountainous, highIntermediateOverride: s.high };
+    let result;
+    try {
+      result = work.evaluate(open, input);
+    } catch (e) {
+      decision.replaceChildren(h("div.card.warn", `Couldn't work the chart: ${e.message || e}`));
+      return;
+    }
+    if (id !== evalId) return;
+    const firstRead = !open.reading;
+    open.reading = result.reading;
+    if (firstRead && result.reading.remoteAltimeter) refresh(); // add the remote source's chip
+    const p = result.plan;
+
+    const [title, tone] = SCOPE_TITLE[p.decision.scope];
+    const openSteps = new Set([...list.querySelectorAll("details[open]")].map((d) => d.dataset.key));
+    decision.replaceChildren(h("div.card.decision." + tone,
+      h("div", { style: "font-size:17px;font-weight:650" }, title),
+      h("div.small", { style: "opacity:.8" }, "AFMAN 11-202V3 Table 4.4"),
+      p.decision.reasons.map((r) => h("div", { style: "margin-top:2px" }, r)),
+      h("button.text", { type: "button", onclick: () => { s.facts = !s.facts; rebuilt(); } }, s.facts ? "Hide the facts" : "The facts behind this"),
+      s.facts && h("div.decision-facts",
+        factRow("Designated mountainous area (14 CFR 95)", p.facts.mountainous, s.mountainous, (v) => { s.mountainous = v; }),
+        factRow("Procedure turn or intermediate altitude 3,000 ft or more above the source", p.facts.highIntermediate, s.high, (v) => { s.high = v; }),
+        p.facts.snowflakeTempC != null && h("div", `Cold temperature airport: snowflake ${temp(p.facts.snowflakeTempC)}`))));
+    warnings.replaceChildren(...p.warnings.map((w) => h("div.card.warn", w)));
+
+    const old = annotatedCanvas;
+    annotatedCanvas = work.annotated(open, result);
+    shown = null;
+    showPicture();
+    if (old) { old.width = 0; old.height = 0; } // let Safari free it now
+
+    // The same altitude printed in the plan view and the profile is one line here.
+    const roles = Object.values(ChartRole);
+    const order = (x, y) => roles.indexOf(x.role) - roles.indexOf(y.role) || KIND_ORDER.indexOf(x.found.kind) - KIND_ORDER.indexOf(y.found.kind) ||
+      (x.role === ChartRole.MINIMUM ? x.found.feet - y.found.feet : y.found.feet - x.found.feet);
+    const grouped = (items) => {
+      const groups = new Map();
+      for (const x of [...items].sort(order)) {
+        const k = JSON.stringify([x.found.feet, x.baseFt, x.role, x.found.kind, x.found.minimumsLine, x.correctedFt, x.why]);
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(x);
+      }
+      return [...groups.values()];
+    };
+    const corrected = grouped(p.altitudes.filter((x) => x.corrected));
+    const rest = grouped(p.altitudes.filter((x) => !x.corrected));
+    const card = (g, i) => { const el = altitudeCard(g[0], g.length); const d = el.querySelector("details"); if (d) { d.dataset.key = `${g[0].found.feet}/${g[0].role}/${i}`; d.open = openSteps.has(d.dataset.key); } return el; };
+    list.replaceChildren(...[
+      h("div.section", `Corrected · ${corrected.length}`),
+      !corrected.length && p.altitudes.length && h("p.muted", { style: "margin:0 4px" }, `Nothing on this chart needs correcting at ${temp(state.tempC)}.`),
+      corrected.map((g, i) => card(g, i)),
+      rest.length && h("div.section", `Not corrected · ${rest.length}`),
+      rest.map((g, i) => card(g, i + corrected.length)),
+    ].flat(Infinity).filter((x) => x != null && x !== false && x !== 0));
+  }
+  refresh();
+  showPicture();
+
+  return [
+    cycleNote(),
+    h("div", h("a", { href: `#/apt/${encodeURIComponent(a.ident)}` }, `‹ ${a.ident}`)),
+    h("div.card",
+      h("h2", { style: "margin:0" }, chart.title),
+      h("div.small.muted", `${a.ident} · ${titleCase(a.name)} · cycle ${data.cycle.ident}`)),
+    conditions,
+    decision,
+    warnings,
+    h("div", toggle, h("div", { style: "height:8px" }), picture),
+    list,
+    h("footer.note", "Frostline reads the altitudes from the chart and checks them against the FAA's coded procedure. Compare the list with the chart before you fly it."),
   ];
 }
 
