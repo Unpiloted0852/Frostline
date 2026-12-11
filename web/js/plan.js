@@ -83,7 +83,7 @@ export function plan(input) {
   for (const [feet, list] of [...byValue].sort((a, b) => b[0] - a[0])) {
     const segments = new Set(list.map((c) => c.segment));
     const role = (BY_SEGMENT.find(([s]) => segments.has(s)) || [null, Role.UNKNOWN])[1];
-    const where = [...new Set(list.map((c) => (c.transition && c.segment !== Segment.MISSED ? `${c.fix} (${c.transition})` : c.fix)).filter(Boolean))];
+    const where = [...new Set(list.map((c) => (c.transition && c.transition !== c.fix && c.segment !== Segment.MISSED ? `${c.fix} (${c.transition})` : c.fix)).filter(Boolean))];
     items.push({ feet, label: null, role, where, isMaximum: list.every((c) => c.isMaximum) });
   }
 
