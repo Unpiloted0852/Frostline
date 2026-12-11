@@ -84,16 +84,17 @@ export function buildRuns(page) {
     if (g.text === "") continue;
     const p = glyphs[glyphs.length - 1];
     if (p) {
-      const sameDir = p.dirX * g.dirX + p.dirY * g.dirY > 0.995;
-      const sameSize = Math.abs(p.size - g.size) <= 0.2 * Math.max(p.size, g.size);
-      const ex = g.x - (p.x + p.dirX * p.advance);
-      const ey = g.y - (p.y + p.dirY * p.advance);
-      const along = ex * p.dirX + ey * p.dirY;
-      const perp = -ex * p.dirY + ey * p.dirX;
+      // In single precision, as the app's Kotlin does, so that ties fall the same way.
+      const sameDir = F(F(p.dirX * g.dirX) + F(p.dirY * g.dirY)) > F(0.995);
       const s = Math.max(p.size, g.size);
-      if (!sameDir || !sameSize || Math.abs(perp) > 0.3 * s || along < -0.35 * s || along > 1.0 * s) {
+      const sameSize = Math.abs(F(p.size - g.size)) <= F(F(0.2) * s);
+      const ex = F(g.x - F(p.x + F(p.dirX * p.advance)));
+      const ey = F(g.y - F(p.y + F(p.dirY * p.advance)));
+      const along = F(F(ex * p.dirX) + F(ey * p.dirY));
+      const perp = F(F(-ex * p.dirY) + F(ey * p.dirX));
+      if (!sameDir || !sameSize || Math.abs(perp) > F(F(0.3) * s) || along < F(F(-0.35) * s) || along > F(F(1.0) * s)) {
         flush();
-      } else if (along > 0.2 * s && !isBlank(g.text) && !text.endsWith(" ")) {
+      } else if (along > F(F(0.2) * s) && !isBlank(g.text) && !text.endsWith(" ")) {
         text += " "; map.push(-1);
       }
     }
@@ -111,6 +112,13 @@ const mul = (m, n) => [
   m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3],
   m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3],
   m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5],
+];
+
+const F = Math.fround;
+/** The linear parts of two matrices multiplied in single precision, as PDFBox's Matrix does. */
+const fmul = (m, n) => [
+  F(F(m[0] * n[0]) + F(m[1] * n[2])), F(F(m[0] * n[1]) + F(m[1] * n[3])),
+  F(F(m[2] * n[0]) + F(m[3] * n[2])), F(F(m[2] * n[1]) + F(m[3] * n[3])),
 ];
 
 /**
@@ -214,12 +222,15 @@ export async function readPage(pdfPage, OPS, AnnotationMode) {
         tx = g.width * fs * fm[0] * st.hScale; // PDFBox's next position leaves out char/word spacing
       }
       const next = mul([1, 0, 0, 1, tx, ty], mul(tmNow, st.ctm));
-      const a = trm[0], b = trm[1];
-      const len = Math.hypot(a, b);
+      // Direction and size as PDFBox works them out, in single precision, so that sizes on the
+      // edge of a test in buildRuns (a degree sign 1.25 times its digits) fall the same way.
+      const lin = fmul(fmul([F(F(fs) * F(st.hScale)), 0, 0, F(fs)], st.tm.slice(0, 4).map(F)), st.ctm.slice(0, 4).map(F));
+      const a = lin[0], b = lin[1];
+      const len = F(Math.hypot(a, b));
       if (len > 0) {
         const dir = dirOf(trm);
         const width = dir === 90 || dir === 270 ? Math.abs(next[5] - trm[5]) : Math.abs(next[4] - trm[4]);
-        glyphs.push(new Glyph(g.unicode ?? "", trm[4], trm[5], a / len, b / len, len, width));
+        glyphs.push(new Glyph(g.unicode ?? "", F(trm[4]), F(trm[5]), F(a / len), F(b / len), len, F(width)));
       }
       // Advance as pdf.js and the PDF spec do: width plus char and word spacing, scaled.
       if (vertical) st.y += ty;
