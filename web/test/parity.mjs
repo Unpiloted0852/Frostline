@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { run } from "./samples.mjs";
 import { ChartRole } from "../js/chart/planner.js";
 import { layout } from "../js/chart/annotator.js";
-import { buildRuns } from "../js/chart/text.js";
+import { buildRuns, Glyph } from "../js/chart/text.js";
 
 const [refFile, glyphDir] = process.argv.slice(2);
 const roleName = (label) => Object.keys(ChartRole).find((k) => ChartRole[k] === label);
@@ -65,6 +65,18 @@ for (const line of readFileSync(refFile, "utf8").split("\n").filter(Boolean)) {
       }
     }
     if (off || app.length !== g.length) say(`${ref.file}: ${off} glyphs differ (app ${app.length}, web ${g.length}); first: ${first}`);
+    // Runs built from the app's own glyphs, to tell a glyph difference from a grouping one.
+    const appGlyphs = app.map(([t, x, y, dx, dy, size, adv]) => new Glyph(t, +x, +y, +dx, +dy, +size, +adv));
+    const fromApp = buildRuns({ glyphs: appGlyphs }).map(String), fromWeb = buildRuns(r.page).map(String);
+    if (fromApp.length !== ref.runs) say(`${ref.file}: runs from the app's glyphs ${fromApp.length}, app ${ref.runs}`);
+    const k = fromApp.findIndex((t, i) => t !== fromWeb[i]);
+    if (k >= 0) {
+      say(`${ref.file}: run #${k} app-glyphs ${JSON.stringify(fromApp.slice(k, k + 3))} / web ${JSON.stringify(fromWeb.slice(k, k + 3))}`);
+      for (const t of [fromApp[k], fromWeb[k]]) {
+        const i = appGlyphs.findIndex((g, j) => g.text === t?.[0] && appGlyphs.slice(j, j + 3).map((h) => h.text).join("") === t.slice(0, 3));
+        if (i >= 0) for (let j = Math.max(0, i - 2); j < i + 6 && j < g.length; j++) console.log(`     #${j} app ${app[j].join(" ")} | web ${g[j].text} ${g[j].x.toFixed(3)} ${g[j].y.toFixed(3)} ${g[j].dirX.toFixed(4)} ${g[j].dirY.toFixed(4)} ${g[j].size.toFixed(3)} ${g[j].advance.toFixed(3)}`);
+      }
+    }
   }
 }
 console.log(diffs ? `${diffs} differences` : "The web port matches the app on every sample chart.");
