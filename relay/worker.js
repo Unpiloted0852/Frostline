@@ -3,8 +3,9 @@
 // the page asks this Worker instead. It only fetches chart PDFs from aeronav.faa.gov, and only for
 // the Frostline page, so it can't be used as an open proxy.
 //
-// Set up (free Cloudflare account): Workers & Pages > Create > Create Worker, name it, Deploy,
-// then Edit code, replace everything with this file, and Deploy again.
+// Set up (free Cloudflare account): Workers & Pages > Create application > the Hello World
+// template > Deploy. Then Edit code, replace everything with this file, and Deploy again. The
+// Worker's address (https://NAME.SUBDOMAIN.workers.dev) goes in web/js/config.js as CHART_RELAY.
 
 const ALLOWED_ORIGINS = ["https://unpiloted0852.github.io"];
 const CHART = /^\/d-tpp\/(\d{4})\/([0-9A-Z]{1,20}\.PDF)$/;
